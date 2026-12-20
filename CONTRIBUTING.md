@@ -1,6 +1,6 @@
 # Contributing to Undakit
 
-Undakit is a config-driven application engine — define your data model in YAML and get a database and a REST API. The admin UI (Studio) lives in a separate repository. We welcome contributions of all kinds.
+Undakit is a config-driven application engine — define your data model in YAML and get a database and a REST API. The web workspace, Android app, and TypeScript client SDK live together in the `undakit-clients` repository. We welcome contributions of all kinds.
 
 ## What You Need Installed
 
@@ -10,7 +10,7 @@ Undakit is a config-driven application engine — define your data model in YAML
 | **Docker** | 27+ | Runs MySQL for development | [docker.com](https://docker.com) |
 | **MySQL** | 8.0 | Database engine (runs in Docker for dev) | Comes with Docker |
 
-That's it for this repository. Docker gives you MySQL without installing it locally. The UI is a separate repository and has its own toolchain (see below).
+That's it for this repository. Docker gives you MySQL without installing it locally. The clients are maintained in one repository; each component keeps its own toolchain.
 
 ### Verify Your Setup
 
@@ -23,7 +23,7 @@ docker ps       # Docker running
 
 ### The Engine and Its Clients
 
-This repository is the **Engine**: a single, API-only Go binary. It serves no UI files. The user interface (Studio), the cloud control plane, the mobile app and the website are separate repositories that talk to the Engine over HTTP.
+This repository is the **Engine**: a single, API-only Go binary. It serves no UI files. The web workspace, Kotlin mobile app, and TypeScript client SDK are grouped in `undakit-clients`. Cloud and the public marketing website remain separate. The web and mobile clients talk to the Engine over HTTP; the SDK packages Engine client and extension APIs.
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -39,18 +39,16 @@ This repository is the **Engine**: a single, API-only Go binary. It serves no UI
               │ (partial coverage)│
               └───────────────────┘
 
- Clients (separate repositories, same /api contract):
-   undakit-ui (Studio)  ·  undakit-cloud  ·  undakit-mobile-app  ·  undakit-website  ·  undakit-ts-extension-sdk
+ Client repository (same Engine /api contract):
+   undakit-clients/{web,mobile,sdk}  ·  undakit-cloud  ·  undakit-website
 ```
 
 | Repository | What it is |
 |---|---|
 | `undakit-engine` (this repo) | Engine: Go module and nested `sdk/` module, `config/` packs, `contract/` wire-contract source of truth |
-| `undakit-ui` | Studio, the React workspace and admin UI (Bun + Vite). Proxies `/api` to the Engine |
+| `undakit-clients` | One repository: `web/` (React workspace), `mobile/` (Kotlin Android app), `sdk/` (TypeScript client and extension SDK) |
 | `undakit-cloud` | Control plane: marketplace, signup, provisioning, customer portal |
-| `undakit-mobile-app` | Android client (Kotlin, Compose), offline-first |
 | `undakit-website` | Public marketing site |
-| `undakit-ts-extension-sdk` | TypeScript SDK and extension tooling |
 
 The wire contract is generated here with `go run ./contract/gen -write` and copied to the clients with `scripts/sync-contract-consumers.py` (set `UNDAKIT_PROJECTS_ROOT` to a scratch directory unless you intend to update your real sibling clones).
 
@@ -98,7 +96,7 @@ make restart              # Same, and kills the old server first
 make test                 # Go and SDK tests
 ```
 
-To see changes in a browser, run Studio from the undakit-ui repository against this Engine (`bun install && bun run dev`, which proxies `/api` to `:8000`).
+To see changes in a browser, run the web app from the undakit-clients repository against this Engine (`bun install && bun run dev`, which proxies `/api` to `:8000`).
 
 ### Project Structure
 
@@ -146,12 +144,12 @@ See `docs/architecture/` for the full package inventory.
 | You want to... | Change this |
 |---------------|-------------|
 | Add a new API endpoint | Add the handler beside its owning API domain and register it in the appropriate route group in `internal/api/router.go` |
-| Add a new field type | `internal/doctype/parser.go` — `validateFieldType`; `internal/db/dialect_*.go` — `ColumnType`; `internal/api/schema.go` — `FieldToJSONSchema`; then the renderer in undakit-ui |
+| Add a new field type | `internal/doctype/parser.go` — `validateFieldType`; `internal/db/dialect_*.go` — `ColumnType`; `internal/api/schema.go` — `FieldToJSONSchema`; then the renderer in undakit-clients |
 | Add a new field property | `internal/doctype/doctype.go` — add to `Field` struct (yaml/json tags make it a known key automatically); `internal/configstore/store.go` — add to `_undakit_field` INSERT/SELECT + `internal/db/dialect_*.go` ALTER column; regenerate the contract if it is part of the wire types |
 | Change how data is stored | `internal/configstore/store.go` — DB schema and queries; `internal/doctype/` — struct definitions |
-| Add a new constraint type | `internal/doctype/validation.go` — add validation logic; then the constraint editor in undakit-ui |
+| Add a new constraint type | `internal/doctype/validation.go` — add validation logic; then the constraint editor in undakit-clients |
 | Change the wire contract | `contract/*.go`, then `go run ./contract/gen -write` and `scripts/sync-contract-consumers.py` |
-| Change anything visual | The undakit-ui repository (Studio), not this one |
+| Change anything visual | The undakit-clients repository (Studio), not this one |
 
 ## Testing
 
@@ -161,7 +159,7 @@ make test                           # Go tests plus the nested sdk/ module
 make check-contracts                # Generated contract and fixture checks
 ```
 
-Set `UNDAKIT_UI_ROOT` to a undakit-ui checkout to also run the Engine/Studio parity tests in `internal/doctype/reference_validation_test.go`; they are skipped otherwise.
+Set `UNDAKIT_UI_ROOT` to a undakit-clients checkout to also run the Engine/Studio parity tests in `internal/doctype/reference_validation_test.go`; they are skipped otherwise.
 
 ## Pull Requests
 
@@ -179,7 +177,7 @@ Set `UNDAKIT_UI_ROOT` to a undakit-ui checkout to also run the Engine/Studio par
 
 **MySQL connection refused** — Run `docker compose up -d mysql` and wait ~5s for it to be ready. Password is `undakit123` for root.
 
-**No UI at `/workspace`** — Expected: the Engine no longer serves a UI. Run Studio from the undakit-ui repository.
+**No UI at `/workspace`** — Expected: the Engine no longer serves a UI. Run the web app from the undakit-clients repository.
 
 ## Go Code Review Checklist
 

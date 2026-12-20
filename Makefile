@@ -11,7 +11,7 @@ ADMIN_PASS ?=
 TAG ?= v0.1.0
 
 ## Build
-build: build-go                    ## Build the Go binary (the UI is the separate undakit-ui repo)
+build: build-go                    ## Build the Go binary (the UI is the separate undakit-clients repo)
 
 VERSION ?= $(shell cat VERSION 2>/dev/null || echo "dev")
 LDFLAGS += -X github.com/senumi-systems/undakit-engine/internal/cli.Version=$(VERSION)

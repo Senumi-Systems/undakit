@@ -94,7 +94,7 @@ services:
 
   workspace:
     build:
-      context: ${UNDAKIT_UI_SOURCE:-../../../undakit-studio-mvp}
+      context: ${UNDAKIT_UI_SOURCE:-../../../undakit-clients/web}
       dockerfile: Dockerfile
     restart: unless-stopped
     environment:

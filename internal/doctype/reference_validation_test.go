@@ -120,7 +120,7 @@ func TestHistoricalSnapshotRequiresDeclaredSchemaAndValidatesWithoutProvider(t *
 
 // uiSource reads a file from the standalone UI repository, which no longer lives in this one. The
 // UI/Engine parity tests are opt-in: set UNDAKIT_UI_ROOT to a checkout of the UI (for example
-// ../undakit-studio-mvp) to run them; without it they are skipped so the Engine tests are self-contained.
+// ../undakit-clients/web) to run them; without it they are skipped so the Engine tests are self-contained.
 func uiSource(t *testing.T, rel ...string) []byte {
 	t.Helper()
 	root := os.Getenv("UNDAKIT_UI_ROOT")

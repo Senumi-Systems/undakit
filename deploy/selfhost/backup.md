@@ -2,7 +2,7 @@
 
 This Compose example uses a dedicated MySQL 8.4.11 server and the named
 `mysql_data` and `engine_sites` volumes. The standalone UI image is built from
-the sibling `undakit-studio-mvp` checkout. Keep database dumps and file archives
+the sibling `undakit-clients/web` checkout. Keep database dumps and file archives
 off the database host, encrypt them before upload, restrict access, and test
 restores on an isolated target.
 

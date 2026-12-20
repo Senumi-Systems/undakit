@@ -16,16 +16,17 @@ from datetime import date
 ENGINE = Path(__file__).resolve().parents[1]
 PROJECTS = Path(os.environ.get("UNDAKIT_PROJECTS_ROOT", ENGINE.parent)).resolve()
 CONSUMERS = {
-    "undakit-studio-mvp/src/generated/engine-v2.ts": PROJECTS / "undakit-studio-mvp/src/generated/engine-v2.ts",
-    "undakit-ts-sdk/src/generated/engine-v2.ts": PROJECTS / "undakit-ts-sdk/src/generated/engine-v2.ts",
+    "undakit-clients/web/src/generated/engine-v2.ts": PROJECTS / "undakit-clients/web/src/generated/engine-v2.ts",
+    "undakit-clients/sdk/src/generated/engine-v2.ts": PROJECTS / "undakit-clients/sdk/src/generated/engine-v2.ts",
 }
-ANDROID = PROJECTS / "undakit-mobile"
+CLIENTS = PROJECTS / "undakit-clients"
+ANDROID = CLIENTS / "mobile"
 ANDROID_SCHEMA = ANDROID / "app/src/main/assets/contracts/engine-v2.json"
 ANDROID_MANIFEST = ANDROID / "app/src/main/java/com/undakit/mobile/generated/EngineContractManifest.kt"
 CLOUD_MANIFEST = PROJECTS / "undakit-cloud/contract-fixtures/engine-v2-manifest.json"
 MANIFESTS = (
-    PROJECTS / "undakit-studio-mvp/src/generated/engine-v2.manifest.ts",
-    PROJECTS / "undakit-ts-sdk/src/generated/manifest.ts",
+    CLIENTS / "web/src/generated/engine-v2.manifest.ts",
+    CLIENTS / "sdk/src/generated/manifest.ts",
 )
 FIXTURE_MANIFEST = ENGINE / "docs/architecture/contract-fixture-manifest.json"
 SOURCE_TYPESCRIPT = ENGINE / "contract/generated/engine-v2.ts"
@@ -123,17 +124,16 @@ def expected_files(update_snapshot_date: bool) -> dict[Path, bytes]:
             raise ValueError(f"fixture digest does not match manifest: {source_fixture}")
         for consumer in fixture["consumers"]:
             repository, _, relative = consumer.partition("/")
-            if repository not in {"undakit-engine", "undakit-cloud", "undakit-studio-mvp", "undakit-ts-sdk", "undakit-mobile-app"} or not relative:
+            if repository not in {"undakit-engine", "undakit-cloud", "undakit-clients"} or not relative:
                 raise ValueError(f"invalid fixture consumer path: {consumer}")
             if repository == "undakit-engine":
                 destination = ENGINE / relative
             else:
-                local_repository = "undakit-mobile" if repository == "undakit-mobile-app" else repository
-                destination = PROJECTS / local_repository / relative
+                destination = PROJECTS / repository / relative
             files[destination] = contents
     consumer_fields = {
-        "studio_copy": "undakit-studio-mvp/src/generated/engine-v2.ts",
-        "sdk_copy": "undakit-ts-sdk/src/generated/engine-v2.ts",
+        "studio_copy": "undakit-clients/web/src/generated/engine-v2.ts",
+        "sdk_copy": "undakit-clients/sdk/src/generated/engine-v2.ts",
     }
     for contract_entry in fixture_manifest["engine_contracts"]:
         version = contract_entry["version"]
@@ -148,9 +148,9 @@ def expected_files(update_snapshot_date: bool) -> dict[Path, bytes]:
         for field, manifest_path in consumer_fields.items():
             contract_entry[field] = manifest_path
             contract_entry[f"{field}_sha256"] = artifact_hash
-        contract_entry["android_schema"] = "undakit-mobile-app/app/src/main/assets/contracts/engine-v2.json"
+        contract_entry["android_schema"] = "undakit-clients/mobile/app/src/main/assets/contracts/engine-v2.json"
         contract_entry["android_schema_sha256"] = schema_hash
-        contract_entry["android_manifest"] = "undakit-mobile-app/app/src/main/java/com/undakit/mobile/generated/EngineContractManifest.kt"
+        contract_entry["android_manifest"] = "undakit-clients/mobile/app/src/main/java/com/undakit/mobile/generated/EngineContractManifest.kt"
         contract_entry["android_manifest_sha256"] = sha256(android_manifest)
         contract_entry["cloud_manifest"] = "undakit-cloud/contract-fixtures/engine-v2-manifest.json"
         contract_entry["cloud_manifest_sha256"] = sha256(cloud_manifest)

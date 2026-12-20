@@ -1,9 +1,9 @@
 # Local self-hosted Compose example
 
-This example runs one Engine, the standalone `undakit-ui` workspace, and a
+This example runs one Engine, the standalone `undakit-clients` workspace, and a
 dedicated MySQL 8.4.11 database. It does not require Cloud, NATS, Redis,
 Kubernetes, or a pooler. The workspace checkout is expected at
-`../undakit-studio-mvp`; set `UNDAKIT_UI_SOURCE` in `.env` when the checkouts are
+`../undakit-clients/web`; set `UNDAKIT_UI_SOURCE` in `.env` when the checkouts are
 elsewhere.
 
 The Engine stores local attachment blobs and metadata below `/sites`, backed by

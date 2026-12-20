@@ -108,7 +108,7 @@ The `schema.AnalyzeImpact()` function compares old vs new doctype, counts affect
 
 - Kernel and contract surfaces are real and should be treated as the current base layer.
 - Workflow runtime and reconciliation primitives exist, but they are smaller than the RFC target.
-- The frontend is the standalone React-based Studio (undakit-ui), not part of this repository.
+- The frontend is the standalone React-based Studio (undakit-clients), not part of this repository.
 - Docs should distinguish implemented behavior from aspirational RFC sections.
 - PostgreSQL and LibSQL feature coverage is partial. For SQL changes, verify the affected dialect paths with the relevant integration tests; do not infer full parity from the dialect interface alone.
 
@@ -209,7 +209,7 @@ Database errors are parsed via `db.Dialect.ParseError()` — dialect-neutral:
 
 ### Frontend Chat Widget
 
-Implemented in Studio (undakit-ui): `src/components/chat/ChatWidget.tsx` (floating panel) and `useChat.ts`, which restores the context-scoped transcript and sends new turns through `POST /api/v1/ai/chat` using the shared API client. The Engine contract is the chat endpoint above.
+Implemented in Studio (undakit-clients): `src/components/chat/ChatWidget.tsx` (floating panel) and `useChat.ts`, which restores the context-scoped transcript and sends new turns through `POST /api/v1/ai/chat` using the shared API client. The Engine contract is the chat endpoint above.
 
 ### MCP Server (`internal/mcp/server.go`)
 

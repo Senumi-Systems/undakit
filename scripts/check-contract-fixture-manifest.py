@@ -14,9 +14,7 @@ PROJECTS = Path(os.environ.get("UNDAKIT_PROJECTS_ROOT", ENGINE.parent)).resolve(
 REPOS = {
     "undakit-engine": ENGINE,
     "undakit-cloud": PROJECTS / "undakit-cloud",
-    "undakit-studio-mvp": PROJECTS / "undakit-studio-mvp",
-    "undakit-ts-sdk": PROJECTS / "undakit-ts-sdk",
-    "undakit-mobile-app": PROJECTS / "undakit-mobile",
+    "undakit-clients": PROJECTS / "undakit-clients",
 }
 MANIFEST = ENGINE / "docs/architecture/contract-fixture-manifest.json"
 

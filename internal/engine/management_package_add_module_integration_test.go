@@ -32,7 +32,7 @@ import (
 
 // TestCharacterizeAddModuleToProvisionedTenant pins what happens TODAY when a
 // module is added to a tenant provisioned from a composed template (undakit#362,
-// tracker undakit-ui#106). It measures and asserts current behavior and fixes
+// tracker undakit-clients#106). It measures and asserts current behavior and fixes
 // nothing. Each "undakit#363" assertion is a known gap that the design for
 // independently installable packages (option C, undakit#363) will change; the test
 // is meant to turn red when it does, and must then be updated, not skipped.

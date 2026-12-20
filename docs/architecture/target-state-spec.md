@@ -1749,8 +1749,8 @@ go test -tags=integration ./tests/integration/... ./requests/... ./workflow/... 
 # Nested Go SDK module separately.
 (cd sdk && go test ./...)
 # Consumer commands from their actual package manifests.
-(cd ../undakit-studio-mvp && bun run test && bun run build && bun run lint)
-(cd ../undakit-ts-sdk && bun run test && bun run build && bun run lint)
+(cd ../undakit-clients/web && bun run test && bun run build && bun run lint)
+(cd ../undakit-clients/sdk && bun run test && bun run build && bun run lint)
 (cd ../undakit-cloud && go test ./... && go vet ./...)
 ```
 

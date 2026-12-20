@@ -84,15 +84,13 @@ This repository is the **Engine only**: a single Go binary built from `cmd/undak
 | Repository | Local clone | What it is |
 |---|---|---|
 | `undakit-engine` (this repo) | Any local checkout path | Engine: Go module `github.com/senumi-systems/undakit-engine`, nested Go module `sdk/`, `config/` packs, `contract/` source of truth for the wire contract |
-| `undakit-ui` | Separate repository | Studio workspace and admin UI. Serves itself and proxies `/api` to the Engine |
+| `undakit-clients` | `~/projects/undakit-clients` | Client monorepo: `web/` (React workspace), `mobile/` (Kotlin app), `sdk/` (TypeScript SDK) |
 | `undakit-cloud` | `~/projects/undakit-cloud` | Control plane: marketplace, signup, provisioning, customer portal (`web/`) |
-| `undakit-mobile-app` | `~/projects/undakit-mobile` | Android client (Kotlin, Jetpack Compose), offline-first |
 | `undakit-website` | `~/projects/undakit-website` | Public marketing site |
-| `undakit-ts-extension-sdk` | `~/projects/undakit-ts-sdk` | TypeScript SDK and extension tooling |
 
 The Engine's wire contract is generated here (`go run ./contract/gen -write`, output in `contract/generated/` and `contract/schema/`) and copied into the consumer repositories with `scripts/sync-contract-consumers.py`. Fixtures are in `contract-fixtures/` and catalogued in `docs/architecture/contract-fixture-manifest.json`.
 
-Studio-specific behaviour (routes, admin pages, chat widget, component library) is documented in the undakit-ui repository, not here. The Engine-side surfaces Studio calls are the REST API (`/api/v1`), the v2 request/module/offline routes (`/api/v2`), and the OpenAPI document at `/api/swagger-ui`.
+Web-specific behaviour (routes, admin pages, chat widget, component library) is documented in the undakit-clients repository, not here. The Engine-side surfaces Studio calls are the REST API (`/api/v1`), the v2 request/module/offline routes (`/api/v2`), and the OpenAPI document at `/api/swagger-ui`.
 
 
 ## Code Quality

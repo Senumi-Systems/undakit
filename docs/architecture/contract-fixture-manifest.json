@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "snapshot_date": "2026-12-19",
+  "snapshot_date": "2026-12-20",
   "release_status": "unreleased-working-tree-snapshot",
   "fixtures": [
     {
@@ -9,7 +9,7 @@
       "consumers": [
         "undakit-engine/contract-fixtures/organizational-runtime-v1.json",
         "undakit-cloud/contract-fixtures/organizational-runtime-v1.json",
-        "undakit-studio-mvp/contract-fixtures/organizational-runtime-v1.json"
+        "undakit-clients/web/contract-fixtures/organizational-runtime-v1.json"
       ]
     },
     {
@@ -25,8 +25,8 @@
       "consumers": [
         "undakit-engine/contract-fixtures/site-directory-v2.json",
         "undakit-cloud/contract-fixtures/site-directory-v2.json",
-        "undakit-studio-mvp/contract-fixtures/site-directory-v2.json",
-        "undakit-ts-sdk/contract-fixtures/site-directory-v2.json"
+        "undakit-clients/web/contract-fixtures/site-directory-v2.json",
+        "undakit-clients/sdk/contract-fixtures/site-directory-v2.json"
       ]
     },
     {
@@ -35,9 +35,9 @@
       "consumers": [
         "undakit-engine/contract-fixtures/client-contracts-v2.json",
         "undakit-cloud/contract-fixtures/client-contracts-v2.json",
-        "undakit-studio-mvp/contract-fixtures/client-contracts-v2.json",
-        "undakit-ts-sdk/contract-fixtures/client-contracts-v2.json",
-        "undakit-mobile-app/app/src/test/resources/contract-fixtures/client-contracts-v2.json"
+        "undakit-clients/web/contract-fixtures/client-contracts-v2.json",
+        "undakit-clients/sdk/contract-fixtures/client-contracts-v2.json",
+        "undakit-clients/mobile/app/src/test/resources/contract-fixtures/client-contracts-v2.json"
       ]
     },
     {
@@ -59,26 +59,26 @@
     {
       "version": "v1",
       "schema": "undakit-engine/contract/schema/engine-v1.json",
-      "schema_sha256": "e079826683bd1173d3fda4d1669419a8ba21b351ad92ade67849b0313d339454",
+      "schema_sha256": "556a77ac6c755c737aa1f043350ca122bc90d0ff80260832ab7711855ccecf2f",
       "typescript": "undakit-engine/contract/generated/engine-v1.ts",
-      "typescript_sha256": "5c380f46b8e0c8ea7bca6ff0982aa725dad111fc9151f01afc2c0a6ce70fde99"
+      "typescript_sha256": "d219c57928e9538043f6bbd1eb8f6609fc543a5243863257954b0c37556349a4"
     },
     {
       "version": "v2",
       "schema": "undakit-engine/contract/schema/engine-v2.json",
-      "schema_sha256": "d0fc28184847ab024525fb3860b63e67976aa282c187d77ca3735feb77980a05",
+      "schema_sha256": "8a8667ecc55545a10bcf176b643c75c98e9845d28669e38bc97d7069245120da",
       "typescript": "undakit-engine/contract/generated/engine-v2.ts",
-      "typescript_sha256": "3e410ff41c09005234aea7ba2d7d33900dce8562e1926f385b0cb19185c00488",
-      "studio_copy": "undakit-studio-mvp/src/generated/engine-v2.ts",
-      "studio_copy_sha256": "3e410ff41c09005234aea7ba2d7d33900dce8562e1926f385b0cb19185c00488",
-      "sdk_copy": "undakit-ts-sdk/src/generated/engine-v2.ts",
-      "sdk_copy_sha256": "3e410ff41c09005234aea7ba2d7d33900dce8562e1926f385b0cb19185c00488",
-      "android_schema": "undakit-mobile-app/app/src/main/assets/contracts/engine-v2.json",
-      "android_schema_sha256": "d0fc28184847ab024525fb3860b63e67976aa282c187d77ca3735feb77980a05",
-      "android_manifest": "undakit-mobile-app/app/src/main/java/com/undakit/mobile/generated/EngineContractManifest.kt",
-      "android_manifest_sha256": "6db60aa56ff51a637642d0bff121a16716cf7dafa9168e6eb212c9967e077f56",
+      "typescript_sha256": "adeb8cf80d659d6309bda2f9c1bbe7c699a7e22b30d431bbb3d2576f72240b28",
+      "studio_copy": "undakit-clients/web/src/generated/engine-v2.ts",
+      "studio_copy_sha256": "adeb8cf80d659d6309bda2f9c1bbe7c699a7e22b30d431bbb3d2576f72240b28",
+      "sdk_copy": "undakit-clients/sdk/src/generated/engine-v2.ts",
+      "sdk_copy_sha256": "adeb8cf80d659d6309bda2f9c1bbe7c699a7e22b30d431bbb3d2576f72240b28",
+      "android_schema": "undakit-clients/mobile/app/src/main/assets/contracts/engine-v2.json",
+      "android_schema_sha256": "8a8667ecc55545a10bcf176b643c75c98e9845d28669e38bc97d7069245120da",
+      "android_manifest": "undakit-clients/mobile/app/src/main/java/com/undakit/mobile/generated/EngineContractManifest.kt",
+      "android_manifest_sha256": "13ea839879c3dcfc6d772e7a3582b6660e338037c0a2a6eb3469d75e1c70c55e",
       "cloud_manifest": "undakit-cloud/contract-fixtures/engine-v2-manifest.json",
-      "cloud_manifest_sha256": "6a2aa5e29cd8c6d102bfc91a70d337eddbdb9d93fa7c86e257fc060c53ecdd4f"
+      "cloud_manifest_sha256": "7bf8ae955e53a14b6ce1ebdef4ce7819dcffe5edd6d4de1302134d3b5feaf7ae"
     }
   ]
 }

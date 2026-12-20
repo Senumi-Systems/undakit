@@ -2,7 +2,7 @@
 
 ## v1.0.0 — 2026-11-13
 
-The Engine is API-only: the UI is deployed separately from undakit-ui, and the Docker image and release workflow build only the Go binary.
+The Engine is API-only: the UI is deployed separately from undakit-clients, and the Docker image and release workflow build only the Go binary.
 
 ### Features
 - Config packs for Selling (pos-base: till sessions that must be open to sell, closed with a cash count, multi-currency, mobile-money payments, owner dashboard), Stock, Buying and Books
