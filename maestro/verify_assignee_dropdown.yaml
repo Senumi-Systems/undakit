@@ -1,0 +1,4 @@
+appId: com.undakit.mobile
+---
+- tapOn: Assignee input
+- waitForAnimationToEnd

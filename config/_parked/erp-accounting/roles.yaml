@@ -1,0 +1,3 @@
+- name: Accountant
+  workspace_access: true
+  description: Keeps the books (accounts, periods and journal entries).

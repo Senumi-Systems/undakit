@@ -1,0 +1,6 @@
+- name: Event Coordinator
+  workspace_access: true
+  description: Creates and manages events.
+- name: Administrator
+  workspace_access: true
+  description: Full system access.

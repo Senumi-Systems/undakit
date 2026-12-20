@@ -1,0 +1,26 @@
+- doctype: Account
+  role: Accountant
+  read: true
+  write: true
+  create: true
+  delete: false
+- doctype: Accounting Period
+  role: Accountant
+  read: true
+  write: true
+  create: true
+  delete: false
+- doctype: Journal Line
+  role: Accountant
+  read: true
+  write: true
+  create: true
+  delete: false
+- doctype: Journal Entry
+  role: Accountant
+  read: true
+  write: true
+  create: true
+  delete: false
+  submit: true
+  report: true

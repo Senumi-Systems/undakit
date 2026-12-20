@@ -1,0 +1,51 @@
+name: Currency
+module: Setup
+title_field: code
+search_fields: code, currency_name
+sort_field: code
+sort_order: ASC
+description: >-
+  A currency other than the shop's own that it can sell, take payment or spend
+  in. The shop's own (base) currency is chosen once, in Settings, and is not
+  listed here. Rates are typed in by a person; nothing here reads a rate feed.
+
+fields:
+  - fieldname: code
+    fieldtype: Data
+    label: Code
+    description: Three-letter code, for example KES or USD.
+    reqd: true
+    unique: true
+    in_list_view: true
+    search_index: true
+    constraints:
+      - type: regex
+        pattern: "^[A-Z]{3}$"
+        message: "Use a three-letter capital code, for example KES."
+  - fieldname: currency_name
+    fieldtype: Data
+    label: Name
+    reqd: true
+    in_list_view: true
+  - fieldname: symbol
+    fieldtype: Data
+    label: Symbol
+  - fieldname: rate_to_base
+    fieldtype: Float
+    label: Rate to base
+    description: How much of the shop's own currency (set in Settings) one unit of this currency is worth today. Type it in by hand.
+    reqd: true
+    default: "1"
+    in_list_view: true
+    constraints:
+      - type: min
+        value: 0.000001
+        message: "The rate must be more than zero."
+  - fieldname: rate_updated_on
+    fieldtype: Date
+    label: Rate updated on
+  - fieldname: enabled
+    fieldtype: Check
+    label: In use
+    default: "1"
+    in_list_view: true

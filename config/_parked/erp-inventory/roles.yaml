@@ -1,0 +1,3 @@
+- name: Stock Manager
+  workspace_access: true
+  description: Records stock adjustments and reviews stock changes.

@@ -1,0 +1,11 @@
+- name: Support Agent
+  workspace_access: true
+  description: Creates and manages own tickets.
+
+- name: Support Manager
+  workspace_access: true
+  description: Manages all tickets and team workload.
+
+- name: Administrator
+  workspace_access: true
+  description: Full system access.

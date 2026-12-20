@@ -1,0 +1,6 @@
+- name: Recruiter
+  workspace_access: true
+  description: Manages job openings and candidates.
+- name: Administrator
+  workspace_access: true
+  description: Full system access.

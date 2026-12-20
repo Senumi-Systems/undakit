@@ -1,0 +1,6 @@
+- name: Property Manager
+  workspace_access: true
+  description: Manages properties, tenants, and leases.
+- name: Administrator
+  workspace_access: true
+  description: Full system access.

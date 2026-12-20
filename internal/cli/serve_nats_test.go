@@ -1,0 +1,45 @@
+package cli
+
+import (
+	"encoding/json"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/senumi-systems/undakit-engine/contract"
+	"github.com/senumi-systems/undakit-engine/internal/engine"
+)
+
+func TestOutboxSideEffectSubjectExcludesRealtimeNamespace(t *testing.T) {
+	got := engine.OutboxSideEffectSubject("undakit")
+	if got != "undakit.undakit.>" {
+		t.Fatalf("outbox subject = %q", got)
+	}
+	if strings.HasPrefix("undakit.realtime.site.changes", strings.TrimSuffix(got, ">")) {
+		t.Fatalf("outbox subject %q also matches realtime messages", got)
+	}
+}
+
+func TestDecodeOutboxDeliveryRequiresCanonicalEnvelope(t *testing.T) {
+	if _, err := engine.DecodeOutboxDelivery(contract.Delivery{Data: json.RawMessage(`{"type":"change","site":"demo"}`)}); err == nil {
+		t.Fatal("raw realtime payload was accepted as an outbox event")
+	}
+
+	envelope := contract.EventEnvelope{
+		ID: "event-1", Type: "undakit.invoice.after_insert", Version: 1,
+		Sequence: "41",
+		Source:   "undakit.kernel", Site: "demo", AggregateType: "Invoice", AggregateID: "INV-1",
+		OccurredAt: time.Now().UTC(), Data: json.RawMessage(`{"data":{"status":"Draft"}}`),
+	}
+	body, err := json.Marshal(envelope)
+	if err != nil {
+		t.Fatal(err)
+	}
+	event, err := engine.DecodeOutboxDelivery(contract.Delivery{Data: body})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if event.ID != envelope.ID || event.Sequence != "41" || event.Site != "demo" || event.Doctype != "Invoice" || event.DocName != "INV-1" {
+		t.Fatalf("unexpected decoded event: %#v", event)
+	}
+}

@@ -1,0 +1,73 @@
+name: Stock Adjustment
+module: Stock
+append_only: true
+title_field: reference
+search_fields: reference, reason
+sort_field: creation
+sort_order: DESC
+description: >-
+  A change to a product's stock with a reason. Type how many; the reason decides
+  whether stock goes up or down. Saving it changes the product's stock in the
+  same step, from any screen or the API. It cannot be edited afterwards; fix a
+  mistake with another adjustment.
+quantity_effect:
+  target_doctype: Product
+  target_quantity_field: stock_qty
+  source_record_field: product
+  delta_field: delta
+  reason_field: reason
+  reason_directions:
+    Opening balance: increase
+    Found: increase
+    Damaged: decrease
+    Lost or stolen: decrease
+  ledger:
+    doctype: Stock Movement
+    target_field: product
+    change_field: quantity_change
+    balance_field: balance_after
+    source_doctype_field: source_doctype
+    source_name_field: source_name
+    reason_field: reason
+
+fields:
+  - fieldname: reference
+    fieldtype: Data
+    label: Reference
+    default_to_name: true
+    description: Leave blank to use this record's number.
+    unique: true
+    in_list_view: true
+  - fieldname: product
+    fieldtype: Link
+    options: Product
+    label: Product
+    reqd: true
+    in_list_view: true
+    in_standard_filter: true
+  - fieldname: delta
+    fieldtype: Float
+    label: Quantity
+    description: How many. The reason decides the direction. Opening balance and Found add stock; Damaged and Lost or stolen remove it. For Count correction and Other, type a minus sign to remove stock. Stock cannot go below zero.
+    reqd: true
+    in_list_view: true
+  - fieldname: reason
+    fieldtype: Select
+    label: Reason
+    options: |
+      Opening balance
+      Count correction
+      Damaged
+      Lost or stolen
+      Found
+      Other
+    reqd: true
+    in_list_view: true
+    in_standard_filter: true
+  - fieldname: note
+    fieldtype: Text
+    label: Note
+  - fieldname: adjusted_by
+    fieldtype: User
+    label: Adjusted by
+    read_only: true

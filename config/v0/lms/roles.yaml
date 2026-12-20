@@ -1,0 +1,6 @@
+- name: Instructor
+  workspace_access: true
+  description: Creates and manages courses and content.
+- name: Administrator
+  workspace_access: true
+  description: Full system access.

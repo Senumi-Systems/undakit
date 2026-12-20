@@ -1,0 +1,15 @@
+name: Ticket Workspace
+route: /internal-requests
+type: workspace
+layout: two_panel
+label: Tickets
+module: Tickets
+components:
+  - id: ticket_queue
+    type: record_table
+    region: main
+    position: 0
+    source_doctype: Internal Request
+    label: Tickets
+    desktop_columns: [name, title, creation, status, assignee]
+    mobile_columns: [title, status, assignee]

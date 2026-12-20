@@ -1,0 +1,11 @@
+- name: Field Technician
+  workspace_access: true
+  description: Creates and manages their own work orders.
+
+- name: Service Manager
+  workspace_access: true
+  description: Approves work orders and manages all field operations.
+
+- name: Administrator
+  workspace_access: true
+  description: Full system access.

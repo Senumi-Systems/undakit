@@ -1,0 +1,6 @@
+- name: Contract Manager
+  workspace_access: true
+  description: Creates and manages contracts.
+- name: Administrator
+  workspace_access: true
+  description: Full system access.

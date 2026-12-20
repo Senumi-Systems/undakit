@@ -1,0 +1,24 @@
+---
+name: Project Task
+module: Projects
+is_child_table: true
+fields:
+  - fieldname: task_name
+    fieldtype: Data
+    label: Task Name
+    reqd: true
+    in_list_view: true
+  - fieldname: assigned_to
+    fieldtype: Link
+    label: Assigned To
+    options: Employee
+    in_list_view: true
+  - fieldname: estimated_hours
+    fieldtype: Float
+    label: Estimated Hours
+  - fieldname: actual_hours
+    fieldtype: Float
+    label: Actual Hours
+  - fieldname: completed
+    fieldtype: Check
+    label: Completed

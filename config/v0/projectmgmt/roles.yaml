@@ -1,0 +1,11 @@
+- name: Team Member
+  workspace_access: true
+  description: Creates and updates tasks.
+
+- name: Project Manager
+  workspace_access: true
+  description: Manages projects and team assignments.
+
+- name: Administrator
+  workspace_access: true
+  description: Full system access.

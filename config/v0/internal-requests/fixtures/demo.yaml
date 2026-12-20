@@ -1,0 +1,6 @@
+pack: internal-requests
+seed_mode: demo
+records:
+  - doctype: Internal Request
+    title: Demo ticket
+    status: Open

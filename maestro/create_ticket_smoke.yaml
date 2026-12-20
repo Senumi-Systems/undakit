@@ -1,0 +1,5 @@
+appId: com.undakit.mobile
+---
+- assertVisible: 0 records
+- tapOn: + New
+- waitForAnimationToEnd

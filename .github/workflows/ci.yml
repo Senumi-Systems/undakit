@@ -1,0 +1,437 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  contract-conformance:
+    name: Cross-repository contract conformance
+    # Consumer repositories move under Senumi Systems separately. Keep this
+    # explicit until the Cloud, UI, SDK, and mobile checkouts are available.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      UNDAKIT_PROJECTS_ROOT: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Require repository-scoped read-only access to private contract consumers
+        env:
+          UNDAKIT_CLOUD_READONLY_DEPLOY_KEY: ${{ secrets.UNDAKIT_CLOUD_READONLY_DEPLOY_KEY }}
+          UNDAKIT_UI_READONLY_DEPLOY_KEY: ${{ secrets.UNDAKIT_UI_READONLY_DEPLOY_KEY }}
+        run: |
+          if [ -z "$UNDAKIT_CLOUD_READONLY_DEPLOY_KEY" ] || [ -z "$UNDAKIT_UI_READONLY_DEPLOY_KEY" ]; then
+            echo "::error::Configure read-only deploy-key secrets for undakit-cloud and undakit-ui."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          repository: Senumi-Systems/undakit-cloud
+          # Consumer revision that carries the synced contract; bump it when a consumer syncs a newer one.
+          ref: 44226ad11aa31ff484086b63660f89f687872b46
+          path: undakit-cloud
+          ssh-key: ${{ secrets.UNDAKIT_CLOUD_READONLY_DEPLOY_KEY }}
+      - uses: actions/checkout@v4
+        with:
+          repository: Senumi-Systems/undakit-ui
+          # Consumer revision that carries the synced contract; bump it when a consumer syncs a newer one.
+          ref: 10d571a46e910f5887de783b1ef5d29d2ba4e047
+          path: undakit-studio-mvp
+          ssh-key: ${{ secrets.UNDAKIT_UI_READONLY_DEPLOY_KEY }}
+      - uses: actions/checkout@v4
+        with:
+          repository: Senumi-Systems/undakit-ts-extension-sdk
+          # Consumer revision that carries the synced contract; bump it when a consumer syncs a newer one.
+          ref: 0a2e2c1e4e75bba44f1ef8c119239adddf05fc8a
+          path: undakit-ts-sdk
+      - uses: actions/checkout@v4
+        with:
+          repository: Senumi-Systems/undakit-mobile-app
+          # Consumer revision that carries the synced contract; bump it when a consumer syncs a newer one.
+          ref: 6b3860a89671b5c3e35421cf105e2e849007b89c
+          path: undakit-mobile
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - name: Restore Go build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+          restore-keys: |
+            gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-
+            gobuild-${{ runner.os }}-${{ github.job }}-
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Verify producer generation and every consumer pin
+        run: |
+          ln -s "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/undakit"
+          go run ./contract/gen -check
+          python3 scripts/check-public-api-signatures.py
+          python3 scripts/sync-contract-consumers.py --check
+          python3 scripts/check-contract-fixture-manifest.py
+      - name: Verify architecture import graph
+        run: |
+          python3 scripts/architecture-import-graph.py --check
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest scripts/test_check_consumer_import_boundaries.py
+          python3 scripts/check-consumer-import-boundaries.py
+      - name: Decode shared Engine fixtures in the TypeScript SDK
+        run: |
+          cd undakit-ts-sdk
+          bun install --frozen-lockfile
+          bun test src/contract-fixtures.test.ts
+          bun run build
+      - name: Compile Cloud API consumer
+        run: cd undakit-cloud && go test ./internal/tenantclient ./internal/platform -run '^$'
+      - name: Build Studio contract consumer
+        run: |
+          cd undakit-studio-mvp
+          bun install --frozen-lockfile
+          bun run build
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compile Android contract consumer
+        run: cd undakit-mobile && ./gradlew :app:compileDebugKotlin
+      - name: Save Go build cache
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+
+  go-unit:
+    name: Go unit ${{ matrix.shard }}/3
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - name: Restore Go build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ matrix.shard }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+          restore-keys: |
+            gobuild-${{ runner.os }}-${{ github.job }}-${{ matrix.shard }}-${{ hashFiles('**/go.sum') }}-
+            gobuild-${{ runner.os }}-${{ github.job }}-${{ matrix.shard }}-
+
+      # Same flags as the former single Test step; only the package list differs per shard.
+      - name: Test (shard ${{ matrix.shard }}/3)
+        env:
+          UNDAKIT_UNIT_SHARD: ${{ matrix.shard }}/3
+        run: |
+          pkgs="$(scripts/ci-unit-shard.sh)"
+          echo "$pkgs"
+          go test $pkgs -v -count=1
+
+      - name: Save Go build cache
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ matrix.shard }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+
+  go-checks:
+    name: Go checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - name: Restore Go build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+          restore-keys: |
+            gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-
+            gobuild-${{ runner.os }}-${{ github.job }}-
+
+      - name: Verify domain import boundary gate
+        run: go test ./internal/application -run 'TestDomainPackagesDoNotImportOtherDomainInternals|TestDomainImportGateRejectsViolationFixture' -count=1
+
+      - name: Check generated contracts
+        run: |
+          go run ./contract/gen -check
+          python3 scripts/check-public-api-signatures.py
+
+      - name: Test Go SDK module
+        run: cd sdk && go test ./... -count=1
+
+      - name: Vet Go SDK module
+        run: cd sdk && go vet ./...
+
+      - name: Build
+        run: go build -o /dev/null ./cmd/undakit
+
+      # goja is the fallback runtime behind -tags gojascript for one release; remove with it.
+      - name: Test goja fallback runtime
+        run: go test -tags gojascript ./internal/script/... -count=1
+
+      - name: Test release tooling
+        run: make release-test
+
+      - name: Save Go build cache
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+
+  # Gate for the unit shards and Go checks. Required check name: Go.
+  go:
+    name: Go
+    if: always()
+    needs: [go-unit, go-checks]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every Go job to succeed
+        env:
+          UNIT: ${{ needs.go-unit.result }}
+          CHECKS: ${{ needs.go-checks.result }}
+        run: |
+          if [ "$UNIT" != "success" ] || [ "$CHECKS" != "success" ]; then
+            echo "::error::go-unit=$UNIT go-checks=$CHECKS"
+            exit 1
+          fi
+
+  lint-vet:
+    name: Lint vet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - name: Restore Go build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+          restore-keys: |
+            gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-
+            gobuild-${{ runner.os }}-${{ github.job }}-
+
+      # Full-repository vet. golangci below only checks changed lines.
+      - name: Vet (all packages)
+        run: go vet ./...
+
+      - name: Save Go build cache
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+
+  lint-static:
+    name: Lint static
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - name: Restore Go build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+          restore-keys: |
+            gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-
+            gobuild-${{ runner.os }}-${{ github.job }}-
+
+      # Build the tool with the repository's Go version (a prebuilt golangci-lint compiled with an
+      # older Go refuses to load a module that targets a newer one). Cached: installs only on a miss.
+      - name: Cache golangci-lint binary
+        id: golangci-bin
+        uses: actions/cache@v4
+        with:
+          path: ~/go/bin/golangci-lint
+          key: lint-tool-golangci-lint-v1.64.8-go1.25-${{ runner.os }}
+
+      - name: Install golangci-lint
+        if: steps.golangci-bin.outputs.cache-hit != 'true'
+        run: go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.64.8
+
+      - name: Cache golangci-lint results
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/golangci-lint
+          key: golangci-${{ runner.os }}-${{ github.job }}-${{ hashFiles('.golangci.yml', '**/go.sum') }}-${{ github.sha }}
+          restore-keys: |
+            golangci-${{ runner.os }}-${{ github.job }}-${{ hashFiles('.golangci.yml', '**/go.sum') }}-
+            golangci-${{ runner.os }}-${{ github.job }}-
+
+      # Correctness, security and API-hygiene linters (.golangci.yml) on every line the PR changes.
+      - name: Static analysis (changed lines)
+        if: github.event_name == 'pull_request'
+        run: golangci-lint run --new-from-rev=origin/${{ github.base_ref }}
+
+      - name: Save Go build cache
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+
+  lint-ratchets:
+    name: Lint ratchets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: false
+      - name: Restore Go build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+          restore-keys: |
+            gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-
+            gobuild-${{ runner.os }}-${{ github.job }}-
+
+      # The complexity ratchet runs golangci-lint; the dead-code ratchet runs deadcode. Both are
+      # cached by pinned version and go-version, so each installs only on a cache miss.
+      - name: Cache golangci-lint binary
+        id: golangci-bin
+        uses: actions/cache@v4
+        with:
+          path: ~/go/bin/golangci-lint
+          key: lint-tool-golangci-lint-v1.64.8-go1.25-${{ runner.os }}
+
+      - name: Install golangci-lint
+        if: steps.golangci-bin.outputs.cache-hit != 'true'
+        run: go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.64.8
+
+      - name: Cache deadcode binary
+        id: deadcode-bin
+        uses: actions/cache@v4
+        with:
+          path: ~/go/bin/deadcode
+          key: lint-tool-deadcode-v0.52.0-go1.25-${{ runner.os }}
+
+      - name: Install deadcode
+        if: steps.deadcode-bin.outputs.cache-hit != 'true'
+        run: go install golang.org/x/tools/cmd/deadcode@v0.52.0
+
+      # God functions: no function may become newly over the complexity/length limits, and no function
+      # already over them may get worse (.lint-baseline/complexity.json only ever shrinks).
+      - name: Function complexity ratchet
+        run: python3 scripts/complexity-ratchet.py
+
+      # Dead code: no function may become unreachable from the binary and cmd/ tools
+      # (.lint-baseline/deadcode.txt only ever shrinks).
+      - name: Dead code ratchet
+        run: python3 scripts/deadcode-ratchet.py
+
+      # Free functions that validate or test a bare primitive are methods of a missing type
+      # (.lint-baseline/primitive-funcs.txt only ever shrinks).
+      - name: Primitive-function ratchet
+        run: make primitive-funcs-ratchet
+
+      # Functions take at most 5 parameters (ctx included, receiver not); more inputs go in one options struct
+      # (.lint-baseline/params.json only ever shrinks).
+      - name: Parameter-count ratchet
+        run: make params-ratchet
+
+      - name: Save Go build cache
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: gobuild-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
+
+  # The vendored QuickJS reactor must be the output of the pinned sources (quickjs-ng v0.18.0, wasi-sdk 34.0).
+  wasm-build:
+    name: WASM build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache wasi-sdk download
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/undakit-wasi-sdk
+          key: wasi-sdk-34.0-b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4
+      - name: Build qjs.wasm from pinned sources
+        run: internal/script/qjs/build/build.sh "$RUNNER_TEMP/qjs-build" "$RUNNER_TEMP/qjs.wasm"
+      - name: Compare with vendored qjs.wasm
+        run: |
+          built=$(sha256sum "$RUNNER_TEMP/qjs.wasm" | cut -d' ' -f1)
+          vendored=$(sha256sum internal/script/qjs/testdata/qjs.wasm | cut -d' ' -f1)
+          if [ "$built" != "$vendored" ]; then
+            echo "::error::qjs.wasm is not the build of the pinned sources; rebuild with internal/script/qjs/build/build.sh"
+            echo "built=$built vendored=$vendored"
+            exit 1
+          fi
+          echo "qjs.wasm matches the pinned build: $built"
+
+  # Gate for the vet, static and ratchet jobs. Required check name: Lint.
+  lint:
+    name: Lint
+    if: always()
+    needs: [lint-vet, lint-static, lint-ratchets]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every Lint job to succeed
+        env:
+          VET: ${{ needs.lint-vet.result }}
+          STATIC: ${{ needs.lint-static.result }}
+          RATCHETS: ${{ needs.lint-ratchets.result }}
+        run: |
+          if [ "$VET" != "success" ] || [ "$STATIC" != "success" ] || [ "$RATCHETS" != "success" ]; then
+            echo "::error::lint-vet=$VET lint-static=$STATIC lint-ratchets=$RATCHETS"
+            exit 1
+          fi

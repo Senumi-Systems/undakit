@@ -1,0 +1,5 @@
+appId: com.undakit.mobile
+---
+- assertVisible: Internal Requests Uat Workspace
+- tapOn: Requests
+- waitForAnimationToEnd

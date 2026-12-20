@@ -1,0 +1,6 @@
+- name: Billing Clerk
+  workspace_access: true
+  description: Creates and manages invoices.
+- name: Administrator
+  workspace_access: true
+  description: Full system access.

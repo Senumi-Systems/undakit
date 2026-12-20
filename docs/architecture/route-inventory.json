@@ -1,0 +1,1633 @@
+{
+  "format": 1,
+  "generator": "cmd/route-inventory",
+  "route_composition": "cli/serve.go API/auth/public/request registration functions; DocType and host routing are data/runtime dependent",
+  "registered_routes": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/auth.registerPasswordLoginRoute.func1"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/auth.registerAuthRoutes.func1"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/auth.registerAuthRoutes.func2"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/providers",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/auth.registerSignInDiscovery.func1"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboards",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.list-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboards/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.describe-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboards/:name/override",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.resetOverride-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/dashboards/:name/override",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.saveOverride-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dashboards/:name/pins",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.addPin-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dashboards/:name/pins/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.removePin-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/explore/catalog",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.registerExploreRoutes.func1"
+    },
+    {
+      "method": "GET",
+      "path": "/api/explore/reports",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.list-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/explore/reports",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.create-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/explore/reports/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.remove-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/explore/reports/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.get-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/explore/reports/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.update-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/explore/reports/:id/copy",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.copy-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/files/*path",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleFileDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/files/*path",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleFileServe-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/import",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleImport-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/channel/chat",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelChat-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/channel/managed-client/revoke",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleManagedChannelClientRevoke-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/channel/managed-client/rotate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleManagedChannelClientRotate-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/channel/mutate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelMutate-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/channel/query",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelQuery-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/channel/sessions/issue",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelSessionIssue-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/internal/channel/sessions/revoke",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelSessionRevoke-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/internal/channel/tools",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelTools-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/internal/site/identity",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleManagedSiteIdentity-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/kernel/:command",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleKernelOperation-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/kernel/_registry",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleKernelRegistry-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/method/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleMethod-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/method/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleMethod-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/metrics",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.metricsAPI.list-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/metrics/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.metricsAPI.describe-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/metrics/drill",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.metricsAPI.drill-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/metrics/query",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.metricsAPI.query-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/modules/:module/projections/:projection",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublishedModuleProjection-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/modules/:module/projections/:projection/rebuild",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleRebuildPublishedModuleProjection-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/modules/:module/queries/:query",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublishedModuleQuery-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/modules/reconciliation/findings",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleBusinessReconciliationSummary-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/modules/reconciliation/runs",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleBusinessReconciliationRun-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/modules/reconciliation/runs/:owner/:rule/:run",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleBusinessReconciliationRead-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/modules/reconciliation/runs/:owner/:rule/:run/repair",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleBusinessReconciliationRepair-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/modules/reconciliation/runs/:owner/:rule/:run/waive",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleBusinessReconciliationWaive-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/openapi.json",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleOpenAPI-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/page-manifests",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePageManifestByRoute-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentRequest-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentGet-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/print-formats",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.RegisterRoutesOnGroup.NewPrintListHandler.func3"
+    },
+    {
+      "method": "GET",
+      "path": "/api/print-formats/:format_name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.RegisterRoutesOnGroup.NewPrintMetaHandler.func4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/print/:format_name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.RegisterRoutesOnGroup.NewPrintHandler.func2"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/files/*path",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicFileServe-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/resource/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicList-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/resource/:doctype/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicGet-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/resource/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleList-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/resource/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/resource/:doctype/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/resource/:doctype/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleGet-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/resource/:doctype/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/resource/:doctype/:name/history",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleRecordHistory-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/swagger-ui",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSwaggerUI-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/agents",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentManifests-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/agents/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentManifest-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/agents/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentManifest-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/agents/:id/effective-permissions",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentEffectivePermissions-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/agents/:id/runs",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentRuns-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/agents/:id/runs",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentRuns-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/audit",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemAudit-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/auth/policy",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAuthPolicy-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/auth/policy",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAuthPolicyUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/auth/providers",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAuthProviderList-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/system/auth/providers/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAuthProviderDelete-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/auth/providers/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAuthProviderPut-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/branding",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemBranding-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/config/diff",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigDiff-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/config/drafts",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigurationDraft-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/config/dry-run",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigurationDryRun-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/config/import",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigImport-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/config/validate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigurationValidate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/config/versions",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersions-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/config/versions/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersion-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/config/versions/:id/activate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionActivate-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/config/versions/:id/discard",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionDiscard-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/config/versions/:id/preview",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionPreview-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/config/versions/:id/rollback",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionRollback-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/config/versions/:id/rollback-preview",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionRollbackPreview-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/config/versions/:id/snapshot",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionSnapshot-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/config/versions/active/snapshot",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleActiveConfigSnapshot-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/config/versions/head/snapshot",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigHeadSnapshot-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/system/doctype/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/doctype/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctype-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/doctype/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/doctype/:doctype/references",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeReferences-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/doctype/dry-run",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeDryRun-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/doctype/validate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeValidate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/doctypes",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypes-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/experience",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemBranding-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/experience",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemExperienceUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/extension",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionList-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/extension",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/system/extension/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/extension/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionGet-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/extension/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/extension/:name/deliveries",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionDeliveries-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/extension/:name/replay",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionReplay-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/extension/:name/rotate-secret",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionRotateSecret-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/graph",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemGraph-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/navigation",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemNavigation-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/page-manifests",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPageManifests-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/page-manifests",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPageManifestCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/system/page-manifests/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPageManifestDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/page-manifests/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPageManifest-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/page-manifests/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPageManifestUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/permissions",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPermissions-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/permissions",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPermissionsSave-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/permissions/catalog",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentPermissionCatalog-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/realtime",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemRealtime-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/roles",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemRoles-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/roles",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemRoleCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/system/roles/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemRoleDelete-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/roles/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemRoleUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/script",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptList-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/script",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/system/script/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/script/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptGet-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/script/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/script/:name/executions",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptExecutions-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/script/:name/validate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptValidate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/secrets",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSecretList-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/secrets",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSecretSet-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/system/secrets/:key",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSecretDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/settings",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSiteSettings-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/settings",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSiteSettingsUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/user-directory",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUserDirectory-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/users",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUserList-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/users/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUserGet-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/users/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUserUpdate-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/upload",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUpload-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicView-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicCreate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ai/approvals",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAIListApprovals-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/approvals/:id/grant",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAIGrantApproval-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ai/chat",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAIChatConversation-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/chat",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChat-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/retention/cleanup",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAIRetentionCleanup-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ai/runs",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAIListRuns-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ai/runs/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAIRunDetail-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/runs/:id/cancel",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAICancel-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ai/runs/:id/resume",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAIResume-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/oidc/:provider/start",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/auth.(*OIDCLogin).Register.func2"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/oidc/callback",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/auth.(*OIDCLogin).Register.func3"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dashboards",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.list-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dashboards/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.describe-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/dashboards/:name/override",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.resetOverride-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/dashboards/:name/override",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.saveOverride-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/dashboards/:name/pins",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.addPin-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/dashboards/:name/pins/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.dashboardsAPI.removePin-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/explore/catalog",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.registerExploreRoutes.func1"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/explore/reports",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.list-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/explore/reports",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.create-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/explore/reports/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.remove-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/explore/reports/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.get-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/explore/reports/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.update-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/explore/reports/:id/copy",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.reportsAPI.copy-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/files/*path",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleFileDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/files/*path",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleFileServe-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/import",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleImport-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/internal/channel/chat",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelChat-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/internal/channel/managed-client/revoke",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleManagedChannelClientRevoke-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/internal/channel/managed-client/rotate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleManagedChannelClientRotate-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/internal/channel/mutate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelMutate-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/internal/channel/query",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelQuery-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/internal/channel/sessions/issue",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelSessionIssue-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/internal/channel/sessions/revoke",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelSessionRevoke-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/internal/channel/tools",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleChannelTools-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/internal/site/identity",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleManagedSiteIdentity-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/kernel/:command",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleKernelOperation-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/kernel/_registry",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleKernelRegistry-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/method/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleMethod-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/method/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleMethod-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/metrics",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.metricsAPI.list-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/metrics/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.metricsAPI.describe-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/metrics/drill",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.metricsAPI.drill-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/metrics/query",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.metricsAPI.query-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/modules/:module/projections/:projection",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublishedModuleProjection-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/modules/:module/projections/:projection/rebuild",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleRebuildPublishedModuleProjection-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/modules/:module/queries/:query",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublishedModuleQuery-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/modules/reconciliation/findings",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleBusinessReconciliationSummary-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/modules/reconciliation/runs",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleBusinessReconciliationRun-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/modules/reconciliation/runs/:owner/:rule/:run",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleBusinessReconciliationRead-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/modules/reconciliation/runs/:owner/:rule/:run/repair",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleBusinessReconciliationRepair-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/modules/reconciliation/runs/:owner/:rule/:run/waive",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleBusinessReconciliationWaive-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/openapi.json",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleOpenAPI-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/page-manifests",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePageManifestByRoute-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentRequest-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentGet-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/print-formats",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.RegisterRoutesOnGroup.NewPrintListHandler.func3"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/print-formats/:format_name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.RegisterRoutesOnGroup.NewPrintMetaHandler.func4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/print/:format_name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.RegisterRoutesOnGroup.NewPrintHandler.func2"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/files/*path",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicFileServe-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/resource/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicList-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/resource/:doctype/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicGet-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/resource/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleList-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/resource/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/resource/:doctype/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/resource/:doctype/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleGet-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/resource/:doctype/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/resource/:doctype/:name/history",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleRecordHistory-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/swagger-ui",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSwaggerUI-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/agents",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentManifests-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/agents/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentManifest-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/agents/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentManifest-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/agents/:id/effective-permissions",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentEffectivePermissions-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/agents/:id/runs",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentRuns-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/agents/:id/runs",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentRuns-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/audit",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemAudit-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/auth/policy",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAuthPolicy-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/auth/policy",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAuthPolicyUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/auth/providers",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAuthProviderList-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/system/auth/providers/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAuthProviderDelete-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/auth/providers/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAuthProviderPut-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/branding",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemBranding-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/config/diff",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigDiff-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/config/drafts",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigurationDraft-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/config/dry-run",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigurationDryRun-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/config/import",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigImport-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/config/validate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigurationValidate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/config/versions",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersions-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/config/versions/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersion-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/config/versions/:id/activate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionActivate-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/config/versions/:id/discard",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionDiscard-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/config/versions/:id/preview",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionPreview-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/config/versions/:id/rollback",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionRollback-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/config/versions/:id/rollback-preview",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionRollbackPreview-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/config/versions/:id/snapshot",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigVersionSnapshot-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/config/versions/active/snapshot",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleActiveConfigSnapshot-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/config/versions/head/snapshot",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleConfigHeadSnapshot-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/system/doctype/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/doctype/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctype-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/doctype/:doctype",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/doctype/:doctype/references",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeReferences-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/doctype/dry-run",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeDryRun-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/doctype/validate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypeValidate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/doctypes",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypes-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/experience",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemBranding-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/experience",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemExperienceUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/extension",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionList-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/extension",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/system/extension/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/extension/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionGet-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/extension/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/extension/:name/deliveries",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionDeliveries-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/extension/:name/replay",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionReplay-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/extension/:name/rotate-secret",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExtensionRotateSecret-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/graph",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemGraph-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/navigation",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemNavigation-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/page-manifests",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPageManifests-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/page-manifests",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPageManifestCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/system/page-manifests/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPageManifestDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/page-manifests/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPageManifest-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/page-manifests/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPageManifestUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/permissions",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPermissions-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/permissions",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemPermissionsSave-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/permissions/catalog",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleAgentPermissionCatalog-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/realtime",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemRealtime-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/roles",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemRoles-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/roles",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemRoleCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/system/roles/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemRoleDelete-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/roles/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemRoleUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/script",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptList-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/script",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptCreate-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/system/script/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/script/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptGet-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/script/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/script/:name/executions",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptExecutions-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/script/:name/validate",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleScriptValidate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/secrets",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSecretList-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/secrets",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSecretSet-fm"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/system/secrets/:key",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSecretDelete-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/settings",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSiteSettings-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/settings",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSiteSettingsUpdate-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/user-directory",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUserDirectory-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/users",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUserList-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/users/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUserGet-fm"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/system/users/:name",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUserUpdate-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/upload",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUpload-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/v",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicView-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/v",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicCreate-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/view/action/:actionId",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleViewAction-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks/mpesa/stk",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleMPesaSTKCallback-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks/mpesa/stk/:token",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleMPesaSTKCallback-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks/payments/:provider/:token",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentCallback-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/requests",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*requestHandler).list-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/requests",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*requestHandler).submit-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/requests/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*requestHandler).get-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/requests/:id/cancel",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*requestHandler).cancel-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/requests/:id/history",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*requestHandler).history-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/requests/:id/read",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*requestHandler).markRead-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/requests/:id/reassignments",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*requestHandler).reassign-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/requests/:id/responses",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*requestHandler).respond-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/requests/:id/responses/:decision",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*requestHandler).response-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/view/action/:actionId",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleViewAction-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/webhooks/mpesa/stk",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleMPesaSTKCallback-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/webhooks/mpesa/stk/:token",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleMPesaSTKCallback-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/webhooks/payments/:provider/:token",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentCallback-fm"
+    }
+  ],
+  "conditional_routes": [
+    {
+      "method": "POST",
+      "path": "/_undakit/admin/reload-site",
+      "condition": "always mounted; requires UNDAKIT_INTEGRATION_TOKEN at request time",
+      "source": "cli/serve.go"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ping",
+      "condition": "always mounted",
+      "source": "cli/serve.go"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ping",
+      "condition": "always mounted",
+      "source": "cli/serve.go"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "condition": "always mounted",
+      "source": "cli/serve.go"
+    },
+    {
+      "method": "GET",
+      "path": "/readyz",
+      "condition": "always mounted",
+      "source": "cli/serve.go"
+    },
+    {
+      "method": "POST",
+      "path": "/api/console/login",
+      "condition": "system guard configured",
+      "source": "cli/serve.go"
+    },
+    {
+      "method": "POST",
+      "path": "/api/console/change-password",
+      "condition": "system guard configured",
+      "source": "cli/serve.go"
+    },
+    {
+      "method": "GET",
+      "path": "/api/console/sites",
+      "condition": "system guard configured",
+      "source": "cli/serve.go"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/console/sites/:name",
+      "condition": "system guard configured",
+      "source": "cli/serve.go"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/console/sites/:name",
+      "condition": "system guard configured",
+      "source": "cli/serve.go"
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/v2/tenants/:id",
+      "condition": "UNDAKIT_INTEGRATION_TOKEN and valid UNDAKIT_ENGINE_DEPLOYMENT_ID configured",
+      "source": "api/management_inspect.go; cli/serve.go"
+    },
+    {
+      "method": "GET",
+      "path": "/api/management/v2/tenants/resolve",
+      "condition": "UNDAKIT_INTEGRATION_TOKEN and valid UNDAKIT_ENGINE_DEPLOYMENT_ID configured",
+      "source": "api/management_inspect.go; cli/serve.go"
+    }
+  ],
+  "fallback_routes": [
+    {
+      "behavior": "Serve SPA for /workspace, /console, /assets and /s/:site/*; unmatched paths return 404",
+      "condition": "embedded SPA index.html is present",
+      "source": "workspace/spa.go; cli/serve.go"
+    },
+    {
+      "behavior": "Register server-rendered /workspace routes and path-site routing",
+      "condition": "embedded SPA index.html is absent",
+      "source": "workspace/handler.go; net/site_router.go; cli/serve.go"
+    }
+  ]
+}

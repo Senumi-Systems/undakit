@@ -1,0 +1,2648 @@
+{
+ "comment": "Functions over the limits in .golangci-complexity.yml. This file may only shrink; see scripts/complexity-ratchet.py.",
+ "functions": {
+  "contract/gen::addV2SemanticRules": {
+   "cognitive": 32,
+   "cyclomatic": 23,
+   "statements": 82
+  },
+  "contract/gen::generateTypeScript": {
+   "cognitive": 46,
+   "cyclomatic": 24,
+   "statements": 75
+  },
+  "contract/gen::main": {
+   "cognitive": 20
+  },
+  "contract/gen::schemaType": {
+   "cognitive": 51,
+   "cyclomatic": 25,
+   "statements": 67
+  },
+  "contract/gen::taggedUnionSchema": {
+   "cognitive": 37,
+   "cyclomatic": 21,
+   "statements": 49
+  },
+  "contract::(ApplicationCatalog).Validate": {
+   "cognitive": 75,
+   "cyclomatic": 91
+  },
+  "contract::(CapabilityLease).Validate": {
+   "cyclomatic": 17
+  },
+  "contract::(CheckoutOperationContract).Validate": {
+   "cyclomatic": 18
+  },
+  "contract::(ConfigurationSurfaceBinding).Validate": {
+   "cyclomatic": 28
+  },
+  "contract::(EventEnvelope).Validate": {
+   "cyclomatic": 17
+  },
+  "contract::(LineEntryLayout).Validate": {
+   "cognitive": 25,
+   "cyclomatic": 23
+  },
+  "contract::(ModuleDescriptor).Validate": {
+   "cognitive": 168,
+   "cyclomatic": 113
+  },
+  "contract::(OfflineCapabilities).Validate": {
+   "cyclomatic": 36
+  },
+  "contract::(OfflineIntent).Validate": {
+   "cyclomatic": 18
+  },
+  "contract::(OfflineSnapshotPage).Validate": {
+   "cyclomatic": 16
+  },
+  "contract::(OperationReceipt).Validate": {
+   "cognitive": 20,
+   "cyclomatic": 31
+  },
+  "contract::(PageManifest).Validate": {
+   "cognitive": 20
+  },
+  "contract::(PinnedDispatch).Validate": {
+   "cyclomatic": 17
+  },
+  "contract::(ProjectionDefinition).Validate": {
+   "cognitive": 17,
+   "cyclomatic": 30
+  },
+  "contract::(QueryReplayPage).Validate": {
+   "cognitive": 33,
+   "cyclomatic": 27
+  },
+  "contract::(QueryResult).Validate": {
+   "cognitive": 22,
+   "cyclomatic": 22
+  },
+  "contract::OrderByCausation": {
+   "cognitive": 19
+  },
+  "contract::OrderModuleExtensions": {
+   "cognitive": 160,
+   "cyclomatic": 81,
+   "statements": 125
+  },
+  "contract::PackDigest": {
+   "cognitive": 17,
+   "statements": 41
+  },
+  "contract::PlanComposition": {
+   "cognitive": 74,
+   "cyclomatic": 35,
+   "statements": 77
+  },
+  "contract::Validate": {
+   "statements": 143
+  },
+  "contract::ValidateApplyPackage": {
+   "cognitive": 20,
+   "cyclomatic": 20
+  },
+  "contract::ValidateInstalledPackages": {
+   "cognitive": 42,
+   "cyclomatic": 26
+  },
+  "contract::ValidateManifestPackRefs": {
+   "cognitive": 34,
+   "cyclomatic": 27
+  },
+  "contract::ValidateModuleSet": {
+   "cognitive": 48,
+   "cyclomatic": 22
+  },
+  "contract::ValidateProvisionTenant": {
+   "cognitive": 20,
+   "cyclomatic": 20
+  },
+  "contract::ValidateScheduledJobDefinitions": {
+   "cognitive": 28,
+   "cyclomatic": 25
+  },
+  "contract::ValidateSubmitRequest": {
+   "cognitive": 18
+  },
+  "contract::ValidateTenantDescriptorV2": {
+   "cognitive": 18,
+   "cyclomatic": 19
+  },
+  "contract::appendCanonicalPackageJSON": {
+   "cognitive": 27,
+   "cyclomatic": 19
+  },
+  "contract::topologicalModuleOrder": {
+   "cognitive": 20
+  },
+  "contract::validIdentifiers": {
+   "cognitive": 17
+  },
+  "contract::validPackageFileType": {
+   "cognitive": 16,
+   "cyclomatic": 26
+  },
+  "contract::validateLocalSchemaReferences": {
+   "cognitive": 31
+  },
+  "internal/api/ai::EnsureAIRunTables": {
+   "lines": 181
+  },
+  "internal/api/ai::HandleChat": {
+   "cognitive": 77,
+   "cyclomatic": 36,
+   "statements": 55
+  },
+  "internal/api/ai::ValidateProviderProfile": {
+   "cyclomatic": 16
+  },
+  "internal/api/ai::aiBundleChildFieldGuide": {
+   "cognitive": 28
+  },
+  "internal/api/ai::buildAIMutationBundle": {
+   "cognitive": 83,
+   "cyclomatic": 45,
+   "statements": 70
+  },
+  "internal/api/ai::buildSystemFunctions": {
+   "lines": 316
+  },
+  "internal/api/ai::executeAIMutationBundle": {
+   "cognitive": 24,
+   "cyclomatic": 20,
+   "statements": 50
+  },
+  "internal/api/ai::executeCreateDoctypeDraft": {
+   "cognitive": 16
+  },
+  "internal/api/ai::executeScriptCreate": {
+   "cognitive": 20,
+   "cyclomatic": 18,
+   "statements": 41
+  },
+  "internal/api/ai::executeSingleTool": {
+   "cognitive": 17,
+   "cyclomatic": 28,
+   "statements": 73
+  },
+  "internal/api/ai::executeToolCallsForAI": {
+   "lines": 105
+  },
+  "internal/api/ai::executeUpdateDoctypeDraft": {
+   "cognitive": 16
+  },
+  "internal/api/ai::summarizeCompacted": {
+   "cognitive": 19
+  },
+  "internal/api/ai::validateAndCoerceFilter": {
+   "cognitive": 20
+  },
+  "internal/api::(*ConsoleHandler).HandleCreateSite": {
+   "cognitive": 40,
+   "cyclomatic": 33
+  },
+  "internal/api::(*ConsoleHandler).HandleDeleteSite": {
+   "cognitive": 27,
+   "cyclomatic": 25
+  },
+  "internal/api::(*ConsoleHandler).HandleListSites": {
+   "cognitive": 61,
+   "cyclomatic": 28
+  },
+  "internal/api::(*ConsoleHandler).HandleOnboard": {
+   "cognitive": 26,
+   "cyclomatic": 23
+  },
+  "internal/api::(*ConsoleHandler).HandleResetSitePassword": {
+   "cyclomatic": 16
+  },
+  "internal/api::(*ConsoleHandler).HandleUpdateSite": {
+   "cognitive": 32,
+   "cyclomatic": 23
+  },
+  "internal/api::(*ConsoleHandler).processOnboardJob": {
+   "cognitive": 84,
+   "cyclomatic": 50
+  },
+  "internal/api::(*Handler).HandleAgentEffectivePermissions": {
+   "cognitive": 29
+  },
+  "internal/api::(*Handler).HandleConfigVersionActivate": {
+   "cognitive": 117,
+   "cyclomatic": 66
+  },
+  "internal/api::(*Handler).HandleConfigVersionPreview": {
+   "cognitive": 19
+  },
+  "internal/api::(*Handler).HandleConfigVersionRollback": {
+   "cognitive": 68,
+   "cyclomatic": 49
+  },
+  "internal/api::(*Handler).HandleConfigVersionSnapshot": {
+   "cognitive": 17
+  },
+  "internal/api::(*Handler).HandleConfigurationDraft": {
+   "cognitive": 44,
+   "cyclomatic": 36
+  },
+  "internal/api::(*Handler).HandleImport": {
+   "cognitive": 95,
+   "cyclomatic": 67
+  },
+  "internal/api::(*Handler).HandleMPesaSTKCallback": {
+   "cognitive": 36,
+   "cyclomatic": 28
+  },
+  "internal/api::(*Handler).HandleManagedChannelClientRevoke": {
+   "cognitive": 31,
+   "cyclomatic": 27
+  },
+  "internal/api::(*Handler).HandleManagedChannelClientRotate": {
+   "cognitive": 32,
+   "cyclomatic": 26
+  },
+  "internal/api::(*Handler).HandleMethod": {
+   "cognitive": 22,
+   "cyclomatic": 18
+  },
+  "internal/api::(*Handler).HandleOfflineBootstrapV2": {
+   "cognitive": 20,
+   "cyclomatic": 29
+  },
+  "internal/api::(*Handler).HandleOfflineIntentsV2": {
+   "cognitive": 26,
+   "cyclomatic": 21
+  },
+  "internal/api::(*Handler).HandleOfflinePullV2": {
+   "cognitive": 16,
+   "cyclomatic": 24
+  },
+  "internal/api::(*Handler).HandlePublicCreate": {
+   "cyclomatic": 16
+  },
+  "internal/api::(*Handler).HandlePublicView": {
+   "cognitive": 36,
+   "cyclomatic": 19
+  },
+  "internal/api::(*Handler).HandleRecordHistory": {
+   "cognitive": 40,
+   "cyclomatic": 25
+  },
+  "internal/api::(*Handler).HandleScriptCreate": {
+   "cognitive": 24,
+   "cyclomatic": 21
+  },
+  "internal/api::(*Handler).HandleSystemDoctypeCreate": {
+   "cognitive": 33,
+   "cyclomatic": 23
+  },
+  "internal/api::(*Handler).HandleSystemDoctypeDelete": {
+   "cognitive": 30,
+   "cyclomatic": 25
+  },
+  "internal/api::(*Handler).HandleSystemDoctypeUpdate": {
+   "cognitive": 19
+  },
+  "internal/api::(*Handler).HandleSystemNavigation": {
+   "cognitive": 52,
+   "cyclomatic": 36
+  },
+  "internal/api::(*Handler).HandleUpload": {
+   "cognitive": 28,
+   "cyclomatic": 22
+  },
+  "internal/api::(*Handler).HandleUserDirectory": {
+   "cognitive": 31,
+   "cyclomatic": 22
+  },
+  "internal/api::(*Handler).HandleViewAction": {
+   "cognitive": 25
+  },
+  "internal/api::(*Handler).HandleViewByRoute": {
+   "cognitive": 17
+  },
+  "internal/api::(*Handler).applyUserAccessUpdate": {
+   "cognitive": 33,
+   "cyclomatic": 28
+  },
+  "internal/api::(*Handler).buildApplicationCatalog": {
+   "cognitive": 141,
+   "cyclomatic": 69
+  },
+  "internal/api::(*Handler).buildKernelOperation": {
+   "cognitive": 31,
+   "cyclomatic": 25
+  },
+  "internal/api::(*Handler).commitExternalOperationFailure": {
+   "cognitive": 16
+  },
+  "internal/api::(*Handler).commitExternalOperationSuccess": {
+   "cognitive": 16
+  },
+  "internal/api::(*Handler).executeCreateQuantityEffect": {
+   "cyclomatic": 17
+  },
+  "internal/api::(*Handler).executeCreateRecord": {
+   "cognitive": 42,
+   "cyclomatic": 25
+  },
+  "internal/api::(*Handler).executeCreateTransaction": {
+   "cognitive": 105,
+   "cyclomatic": 69
+  },
+  "internal/api::(*Handler).executeInitiateExternalOperation": {
+   "cognitive": 53,
+   "cyclomatic": 32
+  },
+  "internal/api::(*Handler).executeTransactionPaymentScript": {
+   "cognitive": 17,
+   "cyclomatic": 18
+  },
+  "internal/api::(*Handler).handleChannelTool": {
+   "cognitive": 20,
+   "cyclomatic": 19
+  },
+  "internal/api::(*Handler).handleSystemRealtimeSSE": {
+   "cognitive": 20
+  },
+  "internal/api::(*Handler).publicDocToMap": {
+   "cognitive": 23
+  },
+  "internal/api::(*Handler).realtimeEventVisible": {
+   "cognitive": 22,
+   "cyclomatic": 22
+  },
+  "internal/api::(*Handler).replayRealtime": {
+   "cognitive": 24,
+   "cyclomatic": 17
+  },
+  "internal/api::(*Handler).serveStoredFile": {
+   "cognitive": 17
+  },
+  "internal/api::(*Handler).siteTx": {
+   "cognitive": 57,
+   "cyclomatic": 19
+  },
+  "internal/api::(*Handler).streamRealtime": {
+   "cognitive": 82,
+   "cyclomatic": 33
+  },
+  "internal/api::(*Handler).validateAgentPermissions": {
+   "cognitive": 18
+  },
+  "internal/api::(*ManagementInspectHandler).RegisterOperations": {
+   "cognitive": 44,
+   "cyclomatic": 53
+  },
+  "internal/api::(*ManagementInspectHandler).resolveDeploymentEntry": {
+   "cognitive": 20
+  },
+  "internal/api::(importGrouping).assemble": {
+   "cognitive": 39,
+   "cyclomatic": 24
+  },
+  "internal/api::(projectionAccess).actorScope": {
+   "cyclomatic": 16
+  },
+  "internal/api::BuildSystemGraph": {
+   "cognitive": 22
+  },
+  "internal/api::FieldToJSONSchema": {
+   "cognitive": 21,
+   "cyclomatic": 24,
+   "statements": 57
+  },
+  "internal/api::HandleConfigVersionActivate": {
+   "statements": 161
+  },
+  "internal/api::HandleConfigVersionPreview": {
+   "statements": 42
+  },
+  "internal/api::HandleConfigVersionRollback": {
+   "statements": 137
+  },
+  "internal/api::HandleConfigVersionSnapshot": {
+   "statements": 42
+  },
+  "internal/api::HandleConfigurationDraft": {
+   "statements": 88
+  },
+  "internal/api::HandleCreateSite": {
+   "statements": 90
+  },
+  "internal/api::HandleDeleteSite": {
+   "statements": 93
+  },
+  "internal/api::HandleImport": {
+   "statements": 134
+  },
+  "internal/api::HandleList": {
+   "statements": 41
+  },
+  "internal/api::HandleListSites": {
+   "statements": 50
+  },
+  "internal/api::HandleLookupPublishedOperation": {
+   "statements": 42
+  },
+  "internal/api::HandleMPesaSTKCallback": {
+   "statements": 88
+  },
+  "internal/api::HandleManagedChannelClientRevoke": {
+   "statements": 64
+  },
+  "internal/api::HandleManagedChannelClientRotate": {
+   "statements": 69
+  },
+  "internal/api::HandleMethod": {
+   "statements": 51
+  },
+  "internal/api::HandleOfflineBootstrapV2": {
+   "statements": 52
+  },
+  "internal/api::HandleOfflineIntentsV2": {
+   "statements": 48
+  },
+  "internal/api::HandleOfflinePullV2": {
+   "statements": 51
+  },
+  "internal/api::HandleOnboard": {
+   "statements": 58
+  },
+  "internal/api::HandlePublicCreate": {
+   "statements": 42
+  },
+  "internal/api::HandlePublishedModuleQuery": {
+   "statements": 48
+  },
+  "internal/api::HandleRecordHistory": {
+   "statements": 70
+  },
+  "internal/api::HandleResetSitePassword": {
+   "statements": 52
+  },
+  "internal/api::HandleScriptCreate": {
+   "statements": 60
+  },
+  "internal/api::HandleSystemDoctypeCreate": {
+   "statements": 62
+  },
+  "internal/api::HandleSystemDoctypeDelete": {
+   "statements": 60
+  },
+  "internal/api::HandleSystemDoctypeUpdate": {
+   "statements": 51
+  },
+  "internal/api::HandleSystemNavigation": {
+   "statements": 76
+  },
+  "internal/api::HandleUpdateSite": {
+   "statements": 64
+  },
+  "internal/api::HandleUpload": {
+   "statements": 72
+  },
+  "internal/api::HandleUserDirectory": {
+   "statements": 59
+  },
+  "internal/api::NewPrintHandler": {
+   "cognitive": 41,
+   "cyclomatic": 22
+  },
+  "internal/api::RegisterOperations": {
+   "statements": 78
+  },
+  "internal/api::RegisterRoutesOnGroup": {
+   "statements": 64
+  },
+  "internal/api::RegisterSystemRoutes": {
+   "statements": 41
+  },
+  "internal/api::WorkAdmissionMiddleware": {
+   "cognitive": 19
+  },
+  "internal/api::addLinkTitles": {
+   "cognitive": 44,
+   "cyclomatic": 22,
+   "statements": 46
+  },
+  "internal/api::applyTransactionLinkedFields": {
+   "cognitive": 24,
+   "cyclomatic": 17
+  },
+  "internal/api::applyTransactionTotals": {
+   "cognitive": 30,
+   "cyclomatic": 27,
+   "statements": 56
+  },
+  "internal/api::applyUserAccessUpdate": {
+   "statements": 72
+  },
+  "internal/api::assemble": {
+   "statements": 53
+  },
+  "internal/api::authorizePublishedQueryActorScope": {
+   "cognitive": 23,
+   "cyclomatic": 23
+  },
+  "internal/api::buildApplicationCatalog": {
+   "statements": 118
+  },
+  "internal/api::buildConfigRestoreDDL": {
+   "cognitive": 63,
+   "cyclomatic": 34,
+   "statements": 84
+  },
+  "internal/api::buildKernelOperation": {
+   "statements": 66
+  },
+  "internal/api::buildTransactionChildren": {
+   "cognitive": 18
+  },
+  "internal/api::configuredTransactionLineRecords": {
+   "cognitive": 51,
+   "cyclomatic": 30,
+   "statements": 53
+  },
+  "internal/api::configuredTransactionNumericUpdates": {
+   "cognitive": 41,
+   "cyclomatic": 26,
+   "statements": 42
+  },
+  "internal/api::configuredTransactionRelatedRecords": {
+   "cognitive": 28,
+   "cyclomatic": 16
+  },
+  "internal/api::containsIgnoreCase": {
+   "cognitive": 17
+  },
+  "internal/api::decodeDraftConfigurationRequest": {
+   "statements": 42
+  },
+  "internal/api::docToMap": {
+   "cognitive": 27
+  },
+  "internal/api::documentMatchesPublicFilters": {
+   "cognitive": 20
+  },
+  "internal/api::executeCreateRecord": {
+   "statements": 53
+  },
+  "internal/api::executeCreateTransaction": {
+   "statements": 156
+  },
+  "internal/api::executeInitiateExternalOperation": {
+   "statements": 97
+  },
+  "internal/api::executeTransactionPaymentScript": {
+   "statements": 44
+  },
+  "internal/api::filterPublishedProjectionRows": {
+   "cognitive": 16
+  },
+  "internal/api::handleChannelTool": {
+   "statements": 48
+  },
+  "internal/api::handleConfigurationCheck": {
+   "cognitive": 37,
+   "cyclomatic": 27,
+   "statements": 61
+  },
+  "internal/api::normalizeManifestBindings": {
+   "cognitive": 36
+  },
+  "internal/api::optimizeUploadedImage": {
+   "cognitive": 21
+  },
+  "internal/api::orderDraftDocTypes": {
+   "cognitive": 45,
+   "cyclomatic": 22,
+   "statements": 42
+  },
+  "internal/api::pageManifestPurpose": {
+   "cognitive": 18,
+   "cyclomatic": 20
+  },
+  "internal/api::parseRange": {
+   "cognitive": 17
+  },
+  "internal/api::processOnboardJob": {
+   "statements": 133
+  },
+  "internal/api::projectScriptReadDocument": {
+   "cognitive": 33,
+   "cyclomatic": 16
+  },
+  "internal/api::publicFiltersJSON": {
+   "cognitive": 17
+  },
+  "internal/api::publishedOperationByRef": {
+   "cognitive": 26
+  },
+  "internal/api::replayRealtime": {
+   "statements": 50
+  },
+  "internal/api::resolveCreateRecordTemplate": {
+   "cognitive": 22,
+   "cyclomatic": 17
+  },
+  "internal/api::resolveImportLinks": {
+   "cognitive": 47,
+   "cyclomatic": 30,
+   "statements": 57
+  },
+  "internal/api::serveStoredFile": {
+   "statements": 46
+  },
+  "internal/api::siteTx": {
+   "statements": 52
+  },
+  "internal/api::streamRealtime": {
+   "lines": 111
+  },
+  "internal/api::validateCandidateDocTypeReferences": {
+   "cognitive": 28,
+   "cyclomatic": 17
+  },
+  "internal/api::validateCandidateViews": {
+   "cognitive": 22
+  },
+  "internal/api::validateCheckoutViewBindings": {
+   "cognitive": 40,
+   "cyclomatic": 16
+  },
+  "internal/api::validateConfigurationCandidateRules": {
+   "cognitive": 21,
+   "cyclomatic": 17
+  },
+  "internal/api::validateConfigurationPublishedBindings": {
+   "cognitive": 94,
+   "cyclomatic": 54,
+   "statements": 85
+  },
+  "internal/api::validateExperience": {
+   "cognitive": 16,
+   "cyclomatic": 16
+  },
+  "internal/api::validateScriptCandidates": {
+   "cognitive": 23
+  },
+  "internal/api::validateTransactionChildren": {
+   "cognitive": 20
+  },
+  "internal/application/process::(*Coordinator).ApproveAndApply": {
+   "cognitive": 34,
+   "cyclomatic": 37
+  },
+  "internal/application/process::(*WorkflowLocalActionExecutor).ExecuteLocal": {
+   "cognitive": 33,
+   "cyclomatic": 42
+  },
+  "internal/application/process::ApproveAndApply": {
+   "statements": 63
+  },
+  "internal/application/process::ExecuteLocal": {
+   "statements": 58
+  },
+  "internal/application/process::NewWorkflowLocalActionExecutor": {
+   "cognitive": 16,
+   "cyclomatic": 19
+  },
+  "internal/application/purchasing/sqlstore::(*Store).UsersWithRoles": {
+   "cyclomatic": 16
+  },
+  "internal/application/purchasing::(*RequestAuthorizer).Response": {
+   "cognitive": 26,
+   "cyclomatic": 27
+  },
+  "internal/application/purchasing::(*RequestAuthorizer).purchaseApprovalSubmission": {
+   "cognitive": 28,
+   "cyclomatic": 25
+  },
+  "internal/application/purchasing::Response": {
+   "statements": 45
+  },
+  "internal/application/purchasing::purchaseApprovalSubmission": {
+   "statements": 44
+  },
+  "internal/application/subscriptions/engineadapter::(*recurringInvoiceGenerator).GenerateDueInvoices": {
+   "cognitive": 30,
+   "cyclomatic": 22
+  },
+  "internal/application/subscriptions/engineadapter::(*recurringInvoiceGenerator).generateForSubscription": {
+   "cognitive": 33,
+   "cyclomatic": 21
+  },
+  "internal/application/subscriptions/engineadapter::(BillingObligation).Validate": {
+   "cognitive": 18,
+   "cyclomatic": 21
+  },
+  "internal/application/subscriptions/engineadapter::GenerateDueInvoices": {
+   "statements": 47
+  },
+  "internal/application/subscriptions/engineadapter::NewCapabilityBillingAdapter": {
+   "cognitive": 21,
+   "cyclomatic": 20
+  },
+  "internal/application/subscriptions/engineadapter::generateForSubscription": {
+   "statements": 52
+  },
+  "internal/application/workflow::(*Authorizer).canReadSubject": {
+   "cognitive": 22,
+   "cyclomatic": 17
+  },
+  "internal/auth/oidc::ValidateIDToken": {
+   "cognitive": 16
+  },
+  "internal/auth::(*OIDCLogin).completeSignIn": {
+   "cognitive": 16,
+   "cyclomatic": 18
+  },
+  "internal/auth::(*SessionManager).consumeMagicLink": {
+   "cognitive": 21,
+   "cyclomatic": 21
+  },
+  "internal/auth::(*SiteGuard).Middleware": {
+   "cognitive": 53,
+   "cyclomatic": 33
+  },
+  "internal/auth::RegisterCloudHandoffRoute": {
+   "cognitive": 32,
+   "cyclomatic": 23,
+   "lines": 89
+  },
+  "internal/auth::RevalidateRealtimeIdentity": {
+   "cognitive": 17,
+   "cyclomatic": 16,
+   "statements": 44
+  },
+  "internal/auth::allowMagicLinkRequest": {
+   "cognitive": 22
+  },
+  "internal/auth::completeSignIn": {
+   "statements": 42
+  },
+  "internal/auth::consumeMagicLink": {
+   "statements": 51
+  },
+  "internal/auth::parseExtensionPermissions": {
+   "cognitive": 19
+  },
+  "internal/auth::publicAppBaseURL": {
+   "cyclomatic": 17
+  },
+  "internal/auth::registerAuthRoutes": {
+   "cognitive": 20
+  },
+  "internal/auth::registerMagicLinkRoutes": {
+   "cognitive": 37,
+   "cyclomatic": 21
+  },
+  "internal/auth::registerPasswordLoginRoute": {
+   "cognitive": 35,
+   "cyclomatic": 21
+  },
+  "internal/auth::scanUserJSON": {
+   "cognitive": 37,
+   "cyclomatic": 18
+  },
+  "internal/cli::(*remoteClient).doWithHeaders": {
+   "cognitive": 16,
+   "cyclomatic": 17
+  },
+  "internal/cli::(*remoteOptions).client": {
+   "cognitive": 19,
+   "cyclomatic": 20
+  },
+  "internal/cli::acquireSiteCreationWork": {
+   "cognitive": 22,
+   "cyclomatic": 16
+  },
+  "internal/cli::enginePlacementConfig": {
+   "cognitive": 27,
+   "cyclomatic": 21,
+   "statements": 45
+  },
+  "internal/cli::lookupRegisteredSiteContext": {
+   "cognitive": 17
+  },
+  "internal/cli::newAdminModulesCommand": {
+   "cognitive": 40,
+   "cyclomatic": 21,
+   "lines": 100
+  },
+  "internal/cli::newAdminProfileCommand": {
+   "cognitive": 34,
+   "cyclomatic": 17
+  },
+  "internal/cli::newRemoteAuthCommand": {
+   "cognitive": 51,
+   "cyclomatic": 27,
+   "lines": 120
+  },
+  "internal/cli::newRemoteOperationCommand": {
+   "cognitive": 53,
+   "cyclomatic": 26,
+   "lines": 120
+  },
+  "internal/cli::newRemoteProfileCommand": {
+   "cognitive": 51,
+   "cyclomatic": 26,
+   "lines": 136
+  },
+  "internal/cli::newRemoteReconciliationCommand": {
+   "cognitive": 31,
+   "cyclomatic": 17,
+   "lines": 89
+  },
+  "internal/cli::newRemoteWorkflowCommand": {
+   "cognitive": 48,
+   "cyclomatic": 25,
+   "lines": 134
+  },
+  "internal/cli::publishConfigExport": {
+   "cognitive": 41,
+   "cyclomatic": 33,
+   "statements": 81
+  },
+  "internal/cli::publishConfigExportStage": {
+   "cognitive": 16
+  },
+  "internal/cli::recoverConfigExports": {
+   "cognitive": 25
+  },
+  "internal/cli::rollbackConfigExportStage": {
+   "cognitive": 29,
+   "cyclomatic": 16
+  },
+  "internal/cli::runConfigExportContext": {
+   "cognitive": 47,
+   "cyclomatic": 31,
+   "statements": 75
+  },
+  "internal/cli::runConfigImportForSiteContext": {
+   "cognitive": 22,
+   "cyclomatic": 23,
+   "statements": 58
+  },
+  "internal/cli::runConfigRollbackContext": {
+   "cognitive": 21,
+   "cyclomatic": 19,
+   "statements": 54
+  },
+  "internal/cli::runMigrate": {
+   "cognitive": 28,
+   "cyclomatic": 17,
+   "statements": 60
+  },
+  "internal/cli::runServe": {
+   "cognitive": 45,
+   "cyclomatic": 42,
+   "statements": 108
+  },
+  "internal/cli::runSiteDirectoryProbe": {
+   "cognitive": 32,
+   "cyclomatic": 19,
+   "statements": 56
+  },
+  "internal/cli::summarizeDirectoryAssignments": {
+   "cognitive": 37,
+   "cyclomatic": 22,
+   "statements": 57
+  },
+  "internal/cli::writeDirectoryDescriptorPages": {
+   "cognitive": 27,
+   "cyclomatic": 16
+  },
+  "internal/cloudrelay::(*Relay).Start": {
+   "cognitive": 20
+  },
+  "internal/configstore::(*ModuleStore).AdmitCapabilityAttempt": {
+   "cognitive": 25,
+   "cyclomatic": 20
+  },
+  "internal/configstore::(*ModuleStore).AdmitPinnedCapabilityRecovery": {
+   "cyclomatic": 33
+  },
+  "internal/configstore::(*ModuleStore).ApplyModuleLifecycleChangeTx": {
+   "cognitive": 26,
+   "cyclomatic": 29
+  },
+  "internal/configstore::(*ModuleStore).BeginPublishedOperationAttempt": {
+   "cyclomatic": 37
+  },
+  "internal/configstore::(*ModuleStore).LoadPublishedOperationAttempt": {
+   "cognitive": 21,
+   "cyclomatic": 47
+  },
+  "internal/configstore::(*ModuleStore).LoadPublishedOperationReceipt": {
+   "cyclomatic": 19
+  },
+  "internal/configstore::(*ModuleStore).ValidateCapabilityLease": {
+   "cyclomatic": 20
+  },
+  "internal/configstore::(*Store).AutoCreatePermissionsForDoctype": {
+   "cognitive": 24
+  },
+  "internal/configstore::(*Store).LoadPermissions": {
+   "cognitive": 16
+  },
+  "internal/configstore::(*Store).LoadViews": {
+   "cognitive": 22
+  },
+  "internal/configstore::(*Store).activateSnapshot": {
+   "cognitive": 19
+  },
+  "internal/configstore::ApplyModuleLifecycleChangeTx": {
+   "statements": 42
+  },
+  "internal/configstore::CompleteManagementActivation": {
+   "cyclomatic": 16
+  },
+  "internal/configstore::PlanModuleLifecycleChange": {
+   "cognitive": 127,
+   "cyclomatic": 63,
+   "statements": 100
+  },
+  "internal/configstore::RecordManagementActivationFence": {
+   "cyclomatic": 24
+  },
+  "internal/configstore::ValidateManagementActivationFenceTx": {
+   "cyclomatic": 16
+  },
+  "internal/configstore::normalizeModuleBlockers": {
+   "cognitive": 20
+  },
+  "internal/configstore::validateModuleSnapshot": {
+   "cognitive": 54,
+   "cyclomatic": 41,
+   "statements": 59
+  },
+  "internal/db::(*LibSQLDialect).LoadSchema": {
+   "cognitive": 45,
+   "cyclomatic": 22
+  },
+  "internal/db::ExtensibilityTablesLibSQL": {
+   "lines": 259
+  },
+  "internal/db::ExtensibilityTablesMySQL": {
+   "lines": 115
+  },
+  "internal/db::LoadSchema": {
+   "statements": 41
+  },
+  "internal/db::SystemTableSQL": {
+   "lines": 208
+  },
+  "internal/dbaccess::ConfigFromEnv": {
+   "cognitive": 29,
+   "cyclomatic": 28,
+   "statements": 46
+  },
+  "internal/dbaccess::endpoint": {
+   "cognitive": 24,
+   "cyclomatic": 16
+  },
+  "internal/disposabledb::Open": {
+   "statements": 44
+  },
+  "internal/doctype::(*DocType).Validate": {
+   "cognitive": 105,
+   "cyclomatic": 54
+  },
+  "internal/doctype::(*DocType).validateDecimalFields": {
+   "cognitive": 18
+  },
+  "internal/doctype::(*LispSandbox).registerBuiltins": {
+   "cognitive": 60,
+   "cyclomatic": 31
+  },
+  "internal/doctype::(*PageManifest).ToView": {
+   "cognitive": 30
+  },
+  "internal/doctype::(*PermissionMatrix).CanUserInBusinessScope": {
+   "cognitive": 17
+  },
+  "internal/doctype::(*PermissionMatrix).RowScopeFor": {
+   "cognitive": 19
+  },
+  "internal/doctype::(*ViewComponent).Validate": {
+   "cognitive": 18
+  },
+  "internal/doctype::(*sLexer).readString": {
+   "cognitive": 21
+  },
+  "internal/doctype::ComputeFieldsWithHook": {
+   "cognitive": 36,
+   "cyclomatic": 21,
+   "statements": 45
+  },
+  "internal/doctype::ConvertConfigChanges": {
+   "cognitive": 25,
+   "cyclomatic": 18,
+   "statements": 43
+  },
+  "internal/doctype::DiffConfigs": {
+   "cognitive": 18
+  },
+  "internal/doctype::PageManifestFromView": {
+   "cognitive": 17
+  },
+  "internal/doctype::ParsePageManifestsDirectory": {
+   "cognitive": 19
+  },
+  "internal/doctype::Validate": {
+   "statements": 92
+  },
+  "internal/doctype::ValidateAll": {
+   "cognitive": 26
+  },
+  "internal/doctype::ValidateDocumentWithResolvers": {
+   "cognitive": 77,
+   "cyclomatic": 40,
+   "statements": 52
+  },
+  "internal/doctype::ValidatePageManifestReferences": {
+   "cognitive": 220,
+   "cyclomatic": 87,
+   "statements": 158
+  },
+  "internal/doctype::ValidateSnapshotReferences": {
+   "cognitive": 108,
+   "cyclomatic": 68,
+   "statements": 98
+  },
+  "internal/doctype::bindViewComponentResources": {
+   "cognitive": 16
+  },
+  "internal/doctype::buildSnapshot": {
+   "cognitive": 57,
+   "cyclomatic": 29,
+   "statements": 63
+  },
+  "internal/doctype::checkFieldUnknownKeys": {
+   "cognitive": 69,
+   "cyclomatic": 21
+  },
+  "internal/doctype::diffFields": {
+   "cognitive": 60,
+   "cyclomatic": 31,
+   "statements": 69
+  },
+  "internal/doctype::diffOneEntity": {
+   "cognitive": 24
+  },
+  "internal/doctype::diffSubEntityList": {
+   "cognitive": 16
+  },
+  "internal/doctype::evalDecimalNode": {
+   "cognitive": 44,
+   "cyclomatic": 29,
+   "statements": 54
+  },
+  "internal/doctype::findUnknownKeys": {
+   "cognitive": 178,
+   "cyclomatic": 29,
+   "statements": 54
+  },
+  "internal/doctype::kwStringList": {
+   "cognitive": 17
+  },
+  "internal/doctype::pageValueMatches": {
+   "cognitive": 16
+  },
+  "internal/doctype::parseConstraint": {
+   "cognitive": 20
+  },
+  "internal/doctype::parseDocConstraint": {
+   "cognitive": 23,
+   "cyclomatic": 24,
+   "statements": 46
+  },
+  "internal/doctype::parseDocType": {
+   "cognitive": 24
+  },
+  "internal/doctype::parseField": {
+   "cognitive": 18
+  },
+  "internal/doctype::parseView": {
+   "cognitive": 20
+  },
+  "internal/doctype::parseViewComponent": {
+   "cognitive": 39,
+   "cyclomatic": 27,
+   "statements": 49
+  },
+  "internal/doctype::parseViewFilters": {
+   "cognitive": 17
+  },
+  "internal/doctype::registerBuiltins": {
+   "lines": 140
+  },
+  "internal/doctype::validateBindingValue": {
+   "cognitive": 38,
+   "cyclomatic": 27,
+   "statements": 45
+  },
+  "internal/doctype::validateComponentContract": {
+   "cognitive": 40,
+   "cyclomatic": 24
+  },
+  "internal/doctype::validateConstraintValue": {
+   "cognitive": 16
+  },
+  "internal/doctype::validateDocConstraint": {
+   "cognitive": 72,
+   "cyclomatic": 46,
+   "statements": 86
+  },
+  "internal/doctype::validatePageActionInput": {
+   "cognitive": 70,
+   "cyclomatic": 52,
+   "statements": 70
+  },
+  "internal/doctype::validateTransactionLineRecords": {
+   "cognitive": 43,
+   "cyclomatic": 22
+  },
+  "internal/doctype::validateTransactionNumericUpdates": {
+   "cognitive": 24
+  },
+  "internal/doctype::validateViewReferences": {
+   "cognitive": 145,
+   "cyclomatic": 55,
+   "statements": 79
+  },
+  "internal/doctype::writeSExprDocConstraint": {
+   "cognitive": 18,
+   "cyclomatic": 18,
+   "statements": 42
+  },
+  "internal/doctype::writeSExprDocType": {
+   "cognitive": 25,
+   "cyclomatic": 22,
+   "statements": 49
+  },
+  "internal/doctype::writeSExprField": {
+   "cognitive": 26,
+   "cyclomatic": 23,
+   "statements": 49
+  },
+  "internal/doctype::writeSExprPermission": {
+   "cognitive": 18,
+   "cyclomatic": 16,
+   "statements": 44
+  },
+  "internal/doctype::writeSExprView": {
+   "cognitive": 16
+  },
+  "internal/doctype::writeSExprViewComponent": {
+   "cognitive": 28,
+   "cyclomatic": 22,
+   "statements": 66
+  },
+  "internal/email::sendSMTPContext": {
+   "cognitive": 34,
+   "cyclomatic": 25,
+   "statements": 67
+  },
+  "internal/engine::(*AsyncHookWorker).run": {
+   "cognitive": 54,
+   "cyclomatic": 26
+  },
+  "internal/engine::(*DurableWorkScanner).run": {
+   "cognitive": 20
+  },
+  "internal/engine::(*DurableWorkScanner).scanPage": {
+   "cognitive": 27,
+   "cyclomatic": 20
+  },
+  "internal/engine::(*HTTPManagementPackageArtifactResolver).ResolvePackage": {
+   "cognitive": 18,
+   "cyclomatic": 23
+  },
+  "internal/engine::(*ProcessResources).Shutdown": {
+   "cognitive": 86,
+   "cyclomatic": 54
+  },
+  "internal/engine::(*TenantReloadController).Reload": {
+   "cognitive": 25,
+   "cyclomatic": 19
+  },
+  "internal/engine::(*TenantRuntimeCoordinator).ActivateFromDirectory": {
+   "cognitive": 19,
+   "cyclomatic": 16
+  },
+  "internal/engine::(*kernelCommandProviderHandle).InvokeCapability": {
+   "cyclomatic": 30
+  },
+  "internal/engine::(*kernelCommandProviderHandle).Resolve": {
+   "cognitive": 22,
+   "cyclomatic": 29
+  },
+  "internal/engine::(*managementDeleteExecutor).Execute": {
+   "cognitive": 22,
+   "cyclomatic": 30
+  },
+  "internal/engine::(*managementInvitationExecutor).Execute": {
+   "cognitive": 45,
+   "cyclomatic": 49
+  },
+  "internal/engine::(*managementInvitationExecutor).ReconcileInvitation": {
+   "cognitive": 33,
+   "cyclomatic": 45
+  },
+  "internal/engine::(*managementModuleLifecycleExecutor).Execute": {
+   "cognitive": 23,
+   "cyclomatic": 28
+  },
+  "internal/engine::(*managementModuleLifecycleExecutor).InspectExecution": {
+   "cyclomatic": 20
+  },
+  "internal/engine::(*managementModuleLifecycleExecutor).InspectModules": {
+   "cognitive": 84,
+   "cyclomatic": 46
+  },
+  "internal/engine::(*managementPackageExecutor).Execute": {
+   "cognitive": 85,
+   "cyclomatic": 77
+  },
+  "internal/engine::(*managementProvisionExecutor).Execute": {
+   "cognitive": 37,
+   "cyclomatic": 34
+  },
+  "internal/engine::(*managementProvisionExecutor).createTenant": {
+   "cognitive": 18,
+   "cyclomatic": 19
+  },
+  "internal/engine::(*tenantWorkflowConditionScope).Scope": {
+   "cognitive": 16,
+   "cyclomatic": 18
+  },
+  "internal/engine::(recordEmailWorkflowAction).Execute": {
+   "cyclomatic": 18
+  },
+  "internal/engine::(recordNotificationWorkflowAction).Execute": {
+   "cognitive": 16,
+   "cyclomatic": 20
+  },
+  "internal/engine::AssembleHTTPProcess": {
+   "cognitive": 50,
+   "cyclomatic": 41,
+   "statements": 94
+  },
+  "internal/engine::AssembleTenantRuntime": {
+   "cognitive": 22,
+   "cyclomatic": 20,
+   "statements": 43
+  },
+  "internal/engine::Execute": {
+   "statements": 55
+  },
+  "internal/engine::InspectModules": {
+   "statements": 95
+  },
+  "internal/engine::NewDurableWorkScanner": {
+   "cyclomatic": 16
+  },
+  "internal/engine::NewTenantDirectoryConsumer": {
+   "cognitive": 204,
+   "cyclomatic": 74,
+   "statements": 137
+  },
+  "internal/engine::ReconcileInvitation": {
+   "statements": 62
+  },
+  "internal/engine::RegisterApplicationRoutes": {
+   "statements": 56
+  },
+  "internal/engine::RegisterTenantReloadRoute": {
+   "cognitive": 22
+  },
+  "internal/engine::ResolvePackage": {
+   "statements": 44
+  },
+  "internal/engine::RunNATSConsumerWithBackoff": {
+   "cognitive": 19
+  },
+  "internal/engine::Shutdown": {
+   "statements": 98
+  },
+  "internal/engine::StartDirectoryFeed": {
+   "cognitive": 32,
+   "cyclomatic": 17
+  },
+  "internal/engine::acquireAsyncHookWork": {
+   "cognitive": 17
+  },
+  "internal/engine::assembleManagementOperationRuntime": {
+   "cognitive": 36,
+   "cyclomatic": 32,
+   "statements": 84
+  },
+  "internal/engine::assembleProcessStartup": {
+   "cognitive": 39,
+   "cyclomatic": 30,
+   "statements": 69
+  },
+  "internal/engine::bindOwnedPackageResource": {
+   "cognitive": 55,
+   "cyclomatic": 26,
+   "statements": 43
+  },
+  "internal/engine::collectLoadedStartupTenants": {
+   "cognitive": 17
+  },
+  "internal/engine::configureTenantWorkflow": {
+   "cognitive": 83,
+   "cyclomatic": 70,
+   "statements": 141
+  },
+  "internal/engine::configuredInternalOffer": {
+   "cognitive": 23
+  },
+  "internal/engine::estimateHookPayloadBytes": {
+   "cognitive": 91,
+   "cyclomatic": 42,
+   "statements": 99
+  },
+  "internal/engine::executePublishedOperation": {
+   "cognitive": 99,
+   "cyclomatic": 87,
+   "statements": 92
+  },
+  "internal/engine::grantTenantMember": {
+   "cognitive": 18,
+   "cyclomatic": 16
+  },
+  "internal/engine::hasDueTenantWork": {
+   "cognitive": 16
+  },
+  "internal/engine::installTenantServices": {
+   "cognitive": 153,
+   "cyclomatic": 99,
+   "statements": 308
+  },
+  "internal/engine::loadStartupTenants": {
+   "cognitive": 31,
+   "cyclomatic": 18,
+   "statements": 52
+  },
+  "internal/engine::loadTenantRuntime": {
+   "cognitive": 28,
+   "cyclomatic": 28,
+   "statements": 81
+  },
+  "internal/engine::lookupPublishedOperation": {
+   "cognitive": 23,
+   "cyclomatic": 31,
+   "statements": 41
+  },
+  "internal/engine::mergeModuleDescriptors": {
+   "cognitive": 17
+  },
+  "internal/engine::mergeProviderSelections": {
+   "cognitive": 24
+  },
+  "internal/engine::newEngine": {
+   "cognitive": 66,
+   "cyclomatic": 54,
+   "statements": 132
+  },
+  "internal/engine::newManagementProvisionExecutor": {
+   "cyclomatic": 17
+  },
+  "internal/engine::newModulePayloadSchemas": {
+   "cognitive": 23
+  },
+  "internal/engine::newStorageResolver": {
+   "cognitive": 23
+  },
+  "internal/engine::newTenantScheduler": {
+   "cognitive": 21,
+   "cyclomatic": 18,
+   "statements": 46
+  },
+  "internal/engine::processOneDurableLifecycleHook": {
+   "cognitive": 35,
+   "cyclomatic": 43,
+   "statements": 88
+  },
+  "internal/engine::registerRequestNotifications": {
+   "cyclomatic": 16
+  },
+  "internal/engine::registerResourceMetrics": {
+   "cognitive": 96,
+   "cyclomatic": 37,
+   "statements": 185
+  },
+  "internal/engine::registeredConfigQueryProviders": {
+   "cognitive": 52,
+   "cyclomatic": 26,
+   "statements": 53
+  },
+  "internal/engine::registeredKernelCommandProviders": {
+   "cognitive": 50,
+   "cyclomatic": 22,
+   "statements": 43
+  },
+  "internal/engine::registeredSQLPublishedQueryProviders": {
+   "cognitive": 47,
+   "cyclomatic": 28,
+   "statements": 44
+  },
+  "internal/engine::run": {
+   "lines": 111
+  },
+  "internal/engine::scanPage": {
+   "statements": 55
+  },
+  "internal/engine::validateBuiltinWorkflowSchema": {
+   "cognitive": 40,
+   "cyclomatic": 50,
+   "statements": 46
+  },
+  "internal/engine::validateModuleProviderCutovers": {
+   "cognitive": 29,
+   "cyclomatic": 18
+  },
+  "internal/engine::verifiedManagementPackage": {
+   "cognitive": 35,
+   "cyclomatic": 26,
+   "statements": 55
+  },
+  "internal/engine::workflowExpressionValue": {
+   "cyclomatic": 17
+  },
+  "internal/envcompat::Promote": {
+   "cognitive": 20,
+   "cyclomatic": 16
+  },
+  "internal/eventbus::(*MultiBus).ListenerQueueBudget": {
+   "cognitive": 16
+  },
+  "internal/eventbus::(*MultiBus).Start": {
+   "cognitive": 24
+  },
+  "internal/eventbus::(*MultiBus).addListener": {
+   "cognitive": 26,
+   "cyclomatic": 20
+  },
+  "internal/eventbus::addListener": {
+   "statements": 49
+  },
+  "internal/expression::(*TreeEvaluator).eval": {
+   "cognitive": 27,
+   "cyclomatic": 19
+  },
+  "internal/expression::(*parser).next": {
+   "cognitive": 54,
+   "cyclomatic": 53
+  },
+  "internal/expression::(*parser).parsePrimary": {
+   "cognitive": 34,
+   "cyclomatic": 24
+  },
+  "internal/expression::eval": {
+   "statements": 43
+  },
+  "internal/expression::evalBinary": {
+   "cognitive": 27,
+   "cyclomatic": 24
+  },
+  "internal/expression::next": {
+   "statements": 76
+  },
+  "internal/expression::parsePrimary": {
+   "statements": 55
+  },
+  "internal/ingress::(*Gateway).Wrap": {
+   "cognitive": 19
+  },
+  "internal/kernel::(*CommandResource).RequiredInputs": {
+   "cognitive": 24
+  },
+  "internal/kernel::(*CommandResource).fieldReadAliases": {
+   "cognitive": 36,
+   "cyclomatic": 19
+  },
+  "internal/kernel::(*CommandResource).validateCompute": {
+   "cognitive": 17
+  },
+  "internal/kernel::(*CommandResource).validateGuards": {
+   "cognitive": 34,
+   "cyclomatic": 19
+  },
+  "internal/kernel::(*CommandResource).validateStepReferences": {
+   "cognitive": 56,
+   "cyclomatic": 40
+  },
+  "internal/kernel::(*CommandResource).validateWith": {
+   "cognitive": 39,
+   "cyclomatic": 41
+  },
+  "internal/kernel::(*Kernel).Execute": {
+   "cognitive": 40,
+   "cyclomatic": 28
+  },
+  "internal/kernel::(*Kernel).ExecuteInTx": {
+   "cognitive": 27,
+   "cyclomatic": 24
+  },
+  "internal/kernel::(*Kernel).LookupReceiptByIntent": {
+   "cognitive": 16,
+   "cyclomatic": 21
+  },
+  "internal/kernel::(*Kernel).execDefinedCommand": {
+   "cognitive": 138,
+   "cyclomatic": 71
+  },
+  "internal/kernel::(*Kernel).executeScriptMutationInTx": {
+   "cognitive": 76,
+   "cyclomatic": 48
+  },
+  "internal/kernel::(*Kernel).loadGuardRows": {
+   "cognitive": 18
+  },
+  "internal/kernel::(*Kernel).lookupLegacyReceipt": {
+   "cognitive": 19,
+   "cyclomatic": 25
+  },
+  "internal/kernel::(*Kernel).lookupReceiptKey": {
+   "cognitive": 16,
+   "cyclomatic": 18
+  },
+  "internal/kernel::(*Kernel).upsertRow": {
+   "cognitive": 16,
+   "cyclomatic": 17
+  },
+  "internal/kernel::Execute": {
+   "statements": 77
+  },
+  "internal/kernel::ExecuteInTx": {
+   "statements": 64
+  },
+  "internal/kernel::adjustQuantity": {
+   "cognitive": 19,
+   "cyclomatic": 17
+  },
+  "internal/kernel::applyAdjustments": {
+   "cognitive": 22,
+   "cyclomatic": 17
+  },
+  "internal/kernel::authorizeOp": {
+   "cognitive": 108,
+   "cyclomatic": 63,
+   "statements": 93
+  },
+  "internal/kernel::authorizePublicForm": {
+   "cyclomatic": 16
+  },
+  "internal/kernel::enforceModuleLifecycleAdmissionTx": {
+   "cognitive": 22,
+   "cyclomatic": 16
+  },
+  "internal/kernel::execDefinedCommand": {
+   "statements": 204
+  },
+  "internal/kernel::executeInTx": {
+   "statements": 60
+  },
+  "internal/kernel::executeScriptMutationInTx": {
+   "statements": 142
+  },
+  "internal/kernel::prepareQuantityEffect": {
+   "cyclomatic": 16
+  },
+  "internal/kernel::resolveBundleValue": {
+   "cognitive": 22
+  },
+  "internal/kernel::upsertRow": {
+   "statements": 48
+  },
+  "internal/kernel::validDynamicBase": {
+   "cyclomatic": 16
+  },
+  "internal/kernel::validateStepReferences": {
+   "statements": 51
+  },
+  "internal/management/sqlstore::(*Store).Accept": {
+   "cognitive": 26,
+   "cyclomatic": 33
+  },
+  "internal/management/sqlstore::(*Store).claimDue": {
+   "cognitive": 25,
+   "cyclomatic": 27
+  },
+  "internal/management/sqlstore::claimDue": {
+   "statements": 64
+  },
+  "internal/management::(*Worker).Run": {
+   "cognitive": 28,
+   "cyclomatic": 22
+  },
+  "internal/natsprovider::(*Consumer).Run": {
+   "cognitive": 81,
+   "cyclomatic": 29
+  },
+  "internal/natsprovider::(*Provider).Bootstrap": {
+   "cognitive": 21,
+   "cyclomatic": 19
+  },
+  "internal/natsprovider::(*Provider).RealtimeBudget": {
+   "cognitive": 19
+  },
+  "internal/natsprovider::(*Provider).Subscribe": {
+   "cognitive": 26,
+   "cyclomatic": 17
+  },
+  "internal/natsprovider::(*Provider).SubscribeSiteDirectoryWakeups": {
+   "cognitive": 38,
+   "cyclomatic": 20
+  },
+  "internal/natsprovider::Run": {
+   "statements": 77
+  },
+  "internal/natsprovider::Subscribe": {
+   "statements": 48
+  },
+  "internal/net::(*SiteRouter).Middleware": {
+   "cognitive": 57,
+   "cyclomatic": 32
+  },
+  "internal/net::Middleware": {
+   "lines": 104
+  },
+  "internal/net::RegisterPathSiteRoutes": {
+   "cognitive": 23
+  },
+  "internal/notifications/sqlstore::(*Store).Claim": {
+   "cognitive": 32,
+   "cyclomatic": 30
+  },
+  "internal/notifications/sqlstore::(*Store).RecordEvent": {
+   "cognitive": 27,
+   "cyclomatic": 29
+  },
+  "internal/notifications/sqlstore::Claim": {
+   "statements": 59
+  },
+  "internal/notifications/sqlstore::RecordEvent": {
+   "statements": 45
+  },
+  "internal/notifications::(*Service).Consume": {
+   "cognitive": 20,
+   "cyclomatic": 17
+  },
+  "internal/orm::(*TxManager).CaptureAsyncAfterHooksTx": {
+   "cognitive": 21,
+   "cyclomatic": 24
+  },
+  "internal/orm::(*TxManager).GetDocWithScope": {
+   "cognitive": 17,
+   "cyclomatic": 20
+  },
+  "internal/orm::(*TxManager).GetListWithScope": {
+   "cognitive": 50,
+   "cyclomatic": 42
+  },
+  "internal/orm::(*TxManager).InsertInTx": {
+   "cognitive": 41,
+   "cyclomatic": 24
+  },
+  "internal/orm::(*TxManager).MatchingNamesLocked": {
+   "cognitive": 18,
+   "cyclomatic": 17
+  },
+  "internal/orm::(*TxManager).SaveInTxWithScope": {
+   "cognitive": 48,
+   "cyclomatic": 36
+  },
+  "internal/orm::(*TxManager).rowScopePredicate": {
+   "cognitive": 22,
+   "cyclomatic": 20
+  },
+  "internal/orm::(*TxManager).runHooks": {
+   "cognitive": 89,
+   "cyclomatic": 52
+  },
+  "internal/orm::(*TxManager).selectLifecycleScripts": {
+   "cognitive": 22,
+   "cyclomatic": 21
+  },
+  "internal/orm::(*TxManager).validateEntityReferences": {
+   "cognitive": 22,
+   "cyclomatic": 18
+  },
+  "internal/orm::DocumentFromMap": {
+   "cognitive": 21
+  },
+  "internal/orm::GetDocWithScope": {
+   "statements": 53
+  },
+  "internal/orm::GetListWithScope": {
+   "statements": 77
+  },
+  "internal/orm::InsertInTx": {
+   "statements": 66
+  },
+  "internal/orm::SaveInTxWithScope": {
+   "statements": 73
+  },
+  "internal/orm::buildClause": {
+   "cyclomatic": 23,
+   "statements": 46
+  },
+  "internal/orm::insertChildrenBatch": {
+   "cognitive": 27,
+   "cyclomatic": 16
+  },
+  "internal/orm::normalizeSQLValue": {
+   "cognitive": 21
+  },
+  "internal/orm::persistComputedChildFields": {
+   "cognitive": 16
+  },
+  "internal/orm::reconcileChildren": {
+   "cognitive": 25,
+   "cyclomatic": 17
+  },
+  "internal/orm::runHooks": {
+   "statements": 97
+  },
+  "internal/orm::validateOrderBy": {
+   "cognitive": 16
+  },
+  "internal/outbox::(*Dispatcher).Run": {
+   "cognitive": 50,
+   "cyclomatic": 24
+  },
+  "internal/outbox::(*Dispatcher).consumerQuery": {
+   "cognitive": 33,
+   "cyclomatic": 16
+  },
+  "internal/outbox::(*Dispatcher).matchesWorkerEvent": {
+   "cognitive": 21
+  },
+  "internal/outbox::(*Publisher).Backlog": {
+   "cognitive": 29,
+   "cyclomatic": 17
+  },
+  "internal/outbox::(*Publisher).PublishDue": {
+   "cognitive": 30,
+   "cyclomatic": 20
+  },
+  "internal/outbox::InspectOpenWork": {
+   "cognitive": 34,
+   "cyclomatic": 28,
+   "statements": 68
+  },
+  "internal/outbox::PublishDue": {
+   "statements": 72
+  },
+  "internal/outbox::Run": {
+   "statements": 46
+  },
+  "internal/outbox::nextSourceSequence": {
+   "cyclomatic": 16
+  },
+  "internal/payment::(*Service).Request": {
+   "cognitive": 17,
+   "cyclomatic": 17
+  },
+  "internal/plugin::(*SQLPublishedQueryProvider).PutFactTx": {
+   "cognitive": 16,
+   "cyclomatic": 18
+  },
+  "internal/plugin::(*SQLPublishedQueryProvider).appendChange": {
+   "cyclomatic": 18
+  },
+  "internal/plugin::(BindingPlan).InvokeCapability": {
+   "cognitive": 26,
+   "cyclomatic": 45
+  },
+  "internal/plugin::(BindingPlan).ProviderSelections": {
+   "cognitive": 20
+  },
+  "internal/plugin::(BindingPlan).RebuildPublishedProjection": {
+   "cognitive": 210,
+   "cyclomatic": 97
+  },
+  "internal/plugin::(BindingPlan).ReconcileCapability": {
+   "cognitive": 18,
+   "cyclomatic": 37
+  },
+  "internal/plugin::(BindingPlan).ReplayPublishedQueryForActor": {
+   "cognitive": 37,
+   "cyclomatic": 37
+  },
+  "internal/plugin::(BindingPlan).ResolveBusinessReference": {
+   "cyclomatic": 17
+  },
+  "internal/plugin::(BindingPlan).executePublishedQuery": {
+   "cognitive": 60,
+   "cyclomatic": 44
+  },
+  "internal/plugin::InvokeCapability": {
+   "statements": 50
+  },
+  "internal/plugin::RebuildPublishedProjection": {
+   "statements": 180
+  },
+  "internal/plugin::ReplayPublishedQueryForActor": {
+   "statements": 52
+  },
+  "internal/plugin::ResolveModules": {
+   "cognitive": 276,
+   "cyclomatic": 143,
+   "statements": 213
+  },
+  "internal/plugin::executePublishedQuery": {
+   "statements": 59
+  },
+  "internal/plugin::validateLineEntryLayouts": {
+   "cognitive": 39,
+   "cyclomatic": 17
+  },
+  "internal/print::walkIdent": {
+   "cognitive": 24,
+   "cyclomatic": 18
+  },
+  "internal/projection::(Snapshot).Validate": {
+   "cognitive": 19,
+   "cyclomatic": 27
+  },
+  "internal/projection::markPublishedStale": {
+   "cyclomatic": 17
+  },
+  "internal/query::(*Definition).validate": {
+   "cognitive": 18,
+   "cyclomatic": 17
+  },
+  "internal/query::(*Definition).validateAggregates": {
+   "cognitive": 23,
+   "cyclomatic": 17
+  },
+  "internal/query::(*Definition).validateFilter": {
+   "cognitive": 25,
+   "cyclomatic": 17
+  },
+  "internal/query::(*Definition).validateRest": {
+   "cognitive": 26,
+   "cyclomatic": 19
+  },
+  "internal/query::(*builder).leaf": {
+   "cognitive": 16
+  },
+  "internal/query::Build": {
+   "cognitive": 17
+  },
+  "internal/query::Run": {
+   "cognitive": 18
+  },
+  "internal/query::buildAggregate": {
+   "cognitive": 21,
+   "cyclomatic": 16
+  },
+  "internal/recon::(*BusinessRunStore).InspectOpenWork": {
+   "cognitive": 30,
+   "cyclomatic": 23
+  },
+  "internal/recon::(*BusinessRunStore).Load": {
+   "cognitive": 23,
+   "cyclomatic": 26
+  },
+  "internal/recon::(*BusinessRunStore).Repair": {
+   "cognitive": 58,
+   "cyclomatic": 54
+  },
+  "internal/recon::(*BusinessRunStore).Save": {
+   "cognitive": 26,
+   "cyclomatic": 35
+  },
+  "internal/recon::(*BusinessRunStore).Waive": {
+   "cognitive": 19,
+   "cyclomatic": 25
+  },
+  "internal/recon::CompareBusinessObligations": {
+   "cognitive": 49,
+   "cyclomatic": 45,
+   "statements": 78
+  },
+  "internal/recon::ExecuteBusinessReconciliation": {
+   "cognitive": 18,
+   "cyclomatic": 29
+  },
+  "internal/recon::InspectOpenWork": {
+   "statements": 48
+  },
+  "internal/recon::Load": {
+   "statements": 47
+  },
+  "internal/recon::Repair": {
+   "statements": 92
+  },
+  "internal/recon::Save": {
+   "statements": 45
+  },
+  "internal/recon::readBusinessPages": {
+   "cognitive": 31,
+   "cyclomatic": 24
+  },
+  "internal/requests/sqlstore::(*DirectTaskAuthorizer).Management": {
+   "cognitive": 22,
+   "cyclomatic": 17
+  },
+  "internal/requests/sqlstore::(*DirectTaskAuthorizer).Submission": {
+   "cognitive": 21,
+   "cyclomatic": 19
+  },
+  "internal/requests/sqlstore::(*Store).Cancel": {
+   "cognitive": 31,
+   "cyclomatic": 28
+  },
+  "internal/requests/sqlstore::(*Store).CreateInTx": {
+   "cognitive": 16,
+   "cyclomatic": 18
+  },
+  "internal/requests/sqlstore::(*Store).ExpireDue": {
+   "cognitive": 32,
+   "cyclomatic": 24
+  },
+  "internal/requests/sqlstore::(*Store).History": {
+   "cognitive": 60,
+   "cyclomatic": 39
+  },
+  "internal/requests/sqlstore::(*Store).ListVisible": {
+   "cognitive": 47,
+   "cyclomatic": 44
+  },
+  "internal/requests/sqlstore::(*Store).MarkStale": {
+   "cognitive": 31,
+   "cyclomatic": 39
+  },
+  "internal/requests/sqlstore::(*Store).Reassign": {
+   "cognitive": 42,
+   "cyclomatic": 37
+  },
+  "internal/requests/sqlstore::(*Store).Response": {
+   "cognitive": 24,
+   "cyclomatic": 27
+  },
+  "internal/requests/sqlstore::(*Store).commitDecision": {
+   "cognitive": 94,
+   "cyclomatic": 73
+  },
+  "internal/requests/sqlstore::(*Store).get": {
+   "cognitive": 44,
+   "cyclomatic": 42
+  },
+  "internal/requests/sqlstore::(*Store).loadAssignmentsFrom": {
+   "cognitive": 35,
+   "cyclomatic": 28
+  },
+  "internal/requests/sqlstore::Cancel": {
+   "statements": 64
+  },
+  "internal/requests/sqlstore::DirectTaskNotificationRecipients": {
+   "statements": 43
+  },
+  "internal/requests/sqlstore::ExpireDue": {
+   "statements": 58
+  },
+  "internal/requests/sqlstore::History": {
+   "statements": 92
+  },
+  "internal/requests/sqlstore::ListVisible": {
+   "statements": 89
+  },
+  "internal/requests/sqlstore::MarkStale": {
+   "statements": 60
+  },
+  "internal/requests/sqlstore::Reassign": {
+   "statements": 80
+  },
+  "internal/requests/sqlstore::Response": {
+   "statements": 50
+  },
+  "internal/requests/sqlstore::commitDecision": {
+   "statements": 161
+  },
+  "internal/requests/sqlstore::get": {
+   "statements": 59
+  },
+  "internal/requests/sqlstore::insertHistory": {
+   "cognitive": 27,
+   "cyclomatic": 22
+  },
+  "internal/requests/sqlstore::loadAssignmentsFrom": {
+   "statements": 46
+  },
+  "internal/requests/sqlstore::matchesInboxView": {
+   "cognitive": 28,
+   "cyclomatic": 22
+  },
+  "internal/requests/sqlstore::validateCreateCommit": {
+   "cognitive": 83,
+   "cyclomatic": 83,
+   "statements": 94
+  },
+  "internal/requests/sqlstore::validateDecisionCommit": {
+   "cognitive": 31,
+   "cyclomatic": 41,
+   "statements": 46
+  },
+  "internal/requests/sqlstore::validateLoadedRecord": {
+   "cognitive": 31,
+   "cyclomatic": 40
+  },
+  "internal/requests/sqlstore::validateReassignCommit": {
+   "cognitive": 17,
+   "cyclomatic": 19
+  },
+  "internal/requests::(*Service).Reassign": {
+   "cognitive": 16,
+   "cyclomatic": 16
+  },
+  "internal/requests::(*Service).prepareResponse": {
+   "cognitive": 45,
+   "cyclomatic": 33
+  },
+  "internal/requests::(*Service).prepareSubmitUsing": {
+   "cognitive": 42,
+   "cyclomatic": 36
+  },
+  "internal/requests::Reassign": {
+   "statements": 45
+  },
+  "internal/requests::prepareResponse": {
+   "statements": 64
+  },
+  "internal/requests::prepareSubmitUsing": {
+   "statements": 68
+  },
+  "internal/scheduler/sqlstore::(*Store).ClaimDue": {
+   "cognitive": 53,
+   "cyclomatic": 42
+  },
+  "internal/scheduler/sqlstore::(*Store).InspectOpenWork": {
+   "cognitive": 40,
+   "cyclomatic": 27
+  },
+  "internal/scheduler/sqlstore::(*Store).RegisterDefinition": {
+   "cognitive": 27,
+   "cyclomatic": 20
+  },
+  "internal/scheduler/sqlstore::ClaimDue": {
+   "statements": 83
+  },
+  "internal/scheduler/sqlstore::InspectOpenWork": {
+   "statements": 63
+  },
+  "internal/scheduler/sqlstore::RegisterDefinition": {
+   "statements": 44
+  },
+  "internal/scheduler/sqlstore::tableStatements": {
+   "lines": 97
+  },
+  "internal/scheduler::(*Scheduler).executeScheduledWork": {
+   "cognitive": 30,
+   "cyclomatic": 28
+  },
+  "internal/scheduler::(*Scheduler).runDoctypeAlert": {
+   "cognitive": 22
+  },
+  "internal/scheduler::(*Scheduler).runDurableJob": {
+   "cognitive": 43,
+   "cyclomatic": 22
+  },
+  "internal/scheduler::(*Scheduler).runEmailReport": {
+   "cognitive": 21,
+   "cyclomatic": 16
+  },
+  "internal/scheduler::(*Scheduler).runOccurrence": {
+   "cognitive": 30,
+   "cyclomatic": 16
+  },
+  "internal/scheduler::runDurableJob": {
+   "statements": 75
+  },
+  "internal/scheduler::runEmailReport": {
+   "statements": 42
+  },
+  "internal/scheduler::runOccurrence": {
+   "statements": 50
+  },
+  "internal/schema::(*Diff).GenerateDDL": {
+   "cognitive": 46,
+   "cyclomatic": 19
+  },
+  "internal/schema::AnalyzeImpact": {
+   "cognitive": 27,
+   "cyclomatic": 18,
+   "statements": 49
+  },
+  "internal/schema::ComputeDiff": {
+   "cognitive": 138,
+   "cyclomatic": 53,
+   "statements": 83
+  },
+  "internal/schema::GenerateSnapshotActivationDDL": {
+   "cognitive": 42,
+   "cyclomatic": 26,
+   "statements": 49
+  },
+  "internal/schema::LoadLiveSchema": {
+   "cognitive": 18
+  },
+  "internal/schema::generateCreateTableForDoctypes": {
+   "cognitive": 32,
+   "cyclomatic": 18,
+   "statements": 45
+  },
+  "internal/script::(*Store).AppendAsyncHookTx": {
+   "cognitive": 20,
+   "cyclomatic": 35
+  },
+  "internal/script::(*Store).ClaimAsyncHooks": {
+   "cognitive": 16,
+   "cyclomatic": 20
+  },
+  "internal/script::(*Store).FinishAsyncHook": {
+   "cyclomatic": 18
+  },
+  "internal/script::(*Store).Update": {
+   "cognitive": 16,
+   "cyclomatic": 17
+  },
+  "internal/script::Execute": {
+   "statements": 51
+  },
+  "internal/script::InspectLifecycleInventory": {
+   "cognitive": 21,
+   "cyclomatic": 17
+  },
+  "internal/script::Update": {
+   "statements": 54
+  },
+  "internal/site::(*CommonConfig).ApplyEnvOverrides": {
+   "cognitive": 23,
+   "cyclomatic": 21
+  },
+  "internal/site::(*CreateSiteInput).applyDefaults": {
+   "cognitive": 47,
+   "cyclomatic": 29
+  },
+  "internal/site::(*DirectoryConsumer).ProcessBatch": {
+   "cognitive": 45,
+   "cyclomatic": 29
+  },
+  "internal/site::(*SQLSiteRegistry).PruneOutboxBeforeContext": {
+   "cognitive": 18,
+   "cyclomatic": 19
+  },
+  "internal/site::(*SQLSiteRegistry).ReconcileConsumerCursorContext": {
+   "cyclomatic": 16
+  },
+  "internal/site::(*SQLSiteRegistry).SetDeletingAtAllocation": {
+   "cognitive": 20,
+   "cyclomatic": 22
+  },
+  "internal/site::(*SQLSiteRegistry).SetRuntimeCellIDAtRevisionContext": {
+   "cognitive": 19,
+   "cyclomatic": 18
+  },
+  "internal/site::(*SQLSiteRegistry).SetStatusAtRevision": {
+   "cognitive": 25,
+   "cyclomatic": 22
+  },
+  "internal/site::(*SQLSiteRegistry).SetStatusContext": {
+   "cyclomatic": 16
+  },
+  "internal/site::(importedWorkflowSchemas).Validate": {
+   "cognitive": 16
+  },
+  "internal/site::(packResourceNames).add": {
+   "cognitive": 35,
+   "cyclomatic": 27
+  },
+  "internal/site::BootstrapSystemTables": {
+   "cognitive": 91,
+   "cyclomatic": 81,
+   "statements": 196
+  },
+  "internal/site::CreateDatabaseContext": {
+   "cognitive": 18,
+   "cyclomatic": 18
+  },
+  "internal/site::CreateSite": {
+   "cognitive": 60,
+   "cyclomatic": 41,
+   "statements": 92
+  },
+  "internal/site::DeleteRegisteredSiteWithAllocation": {
+   "cognitive": 19,
+   "cyclomatic": 17
+  },
+  "internal/site::DeleteSite": {
+   "cognitive": 62,
+   "cyclomatic": 33,
+   "statements": 81
+  },
+  "internal/site::GeneratePackModules": {
+   "cognitive": 36,
+   "cyclomatic": 17,
+   "statements": 47
+  },
+  "internal/site::ImportConfigFromSnapshotContext": {
+   "cognitive": 75,
+   "cyclomatic": 53,
+   "statements": 121
+  },
+  "internal/site::ParseConfigPack": {
+   "cognitive": 29,
+   "cyclomatic": 18,
+   "statements": 49
+  },
+  "internal/site::ProcessBatch": {
+   "statements": 65
+  },
+  "internal/site::PruneOutboxBeforeContext": {
+   "statements": 42
+  },
+  "internal/site::ResolvePackTree": {
+   "cognitive": 26
+  },
+  "internal/site::SetDeletingAtAllocation": {
+   "statements": 42
+  },
+  "internal/site::SetRuntimeCellIDAtRevisionContext": {
+   "statements": 43
+  },
+  "internal/site::SetStatusAtRevision": {
+   "statements": 47
+  },
+  "internal/site::SetStatusContext": {
+   "statements": 41
+  },
+  "internal/site::UpdatePlatformSiteRegistration": {
+   "cognitive": 26,
+   "cyclomatic": 21,
+   "statements": 52
+  },
+  "internal/site::ValidatePack": {
+   "cognitive": 83,
+   "cyclomatic": 41,
+   "statements": 82
+  },
+  "internal/site::acquirePlatformRegistryBootstrapLock": {
+   "cognitive": 27,
+   "cyclomatic": 19,
+   "statements": 67
+  },
+  "internal/site::add": {
+   "statements": 62
+  },
+  "internal/site::addPackCommands": {
+   "cognitive": 22,
+   "statements": 43
+  },
+  "internal/site::addPackOwnership": {
+   "cognitive": 39,
+   "cyclomatic": 27,
+   "statements": 48
+  },
+  "internal/site::bootstrapPlatformRegistryUnlockedContext": {
+   "cognitive": 39,
+   "cyclomatic": 32,
+   "statements": 58
+  },
+  "internal/site::commandInputSchema": {
+   "cognitive": 17
+  },
+  "internal/site::createPostgresDatabaseContext": {
+   "cognitive": 20,
+   "cyclomatic": 18
+  },
+  "internal/site::discoverRegistrySitesForCell": {
+   "cognitive": 36,
+   "cyclomatic": 22,
+   "statements": 42
+  },
+  "internal/site::encodePrintFormats": {
+   "cognitive": 16
+  },
+  "internal/site::ensurePlatformSiteRegistrationAssignmentContext": {
+   "cognitive": 45,
+   "cyclomatic": 31,
+   "statements": 70
+  },
+  "internal/site::isIdempotentSQLError": {
+   "cyclomatic": 16
+  },
+  "internal/site::mergePackSnapshot": {
+   "cognitive": 23,
+   "cyclomatic": 16
+  },
+  "internal/site::parseConfigPack": {
+   "cognitive": 78,
+   "cyclomatic": 53,
+   "statements": 108
+  },
+  "internal/site::removePlatformSiteRegistrationByID": {
+   "cognitive": 33,
+   "cyclomatic": 24
+  },
+  "internal/site::resolvePrintOperations": {
+   "cognitive": 21
+  },
+  "internal/site::validatePackFileSyntax": {
+   "cyclomatic": 18,
+   "statements": 42
+  },
+  "internal/storage::(*localBackend).Delete": {
+   "cognitive": 25,
+   "cyclomatic": 19
+  },
+  "internal/storage::(*localBackend).Head": {
+   "cognitive": 20
+  },
+  "internal/storage::(*s3Backend).Head": {
+   "cognitive": 18,
+   "cyclomatic": 16
+  },
+  "internal/storage::Delete": {
+   "statements": 42
+  },
+  "internal/storage::publishLocalObject": {
+   "cognitive": 23,
+   "cyclomatic": 17,
+   "statements": 43
+  },
+  "internal/storage::recoverLocalPublish": {
+   "cognitive": 36,
+   "cyclomatic": 32,
+   "statements": 46
+  },
+  "internal/tenantruntime::(*Manager).Activate": {
+   "cognitive": 50,
+   "cyclomatic": 33
+  },
+  "internal/tenantruntime::(*Manager).ApplyDescriptor": {
+   "cognitive": 30,
+   "cyclomatic": 22
+  },
+  "internal/tenantruntime::(*Manager).ValidateAliases": {
+   "cognitive": 17
+  },
+  "internal/tenantruntime::(*Runtime).Close": {
+   "cognitive": 22,
+   "cyclomatic": 18
+  },
+  "internal/tenantruntime::Activate": {
+   "statements": 60
+  },
+  "internal/tenantruntime::ApplyDescriptor": {
+   "statements": 44
+  },
+  "internal/tenantruntime::buildDirectorySnapshot": {
+   "cognitive": 28,
+   "cyclomatic": 17
+  },
+  "internal/tenantruntime::validateCandidate": {
+   "cognitive": 21
+  },
+  "internal/webhook::(*Worker).RetryDeadLettersContext": {
+   "cognitive": 21,
+   "cyclomatic": 17
+  },
+  "internal/webhook::(*Worker).StartContext": {
+   "cognitive": 22
+  },
+  "internal/webhook::(*Worker).acquireDBWork": {
+   "cognitive": 16
+  },
+  "internal/webhook::(*Worker).loadMatchingExtensions": {
+   "cognitive": 17
+  },
+  "internal/webhook::RetryDeadLettersContext": {
+   "statements": 52
+  },
+  "internal/webhook::Verify": {
+   "cognitive": 18
+  },
+  "internal/workflow/sqlstore::(*AuthorizationStore).Subject": {
+   "cognitive": 18
+  },
+  "internal/workflow/sqlstore::(*DefinitionStore).GetStatusPolicyInTx": {
+   "cognitive": 34,
+   "cyclomatic": 25
+  },
+  "internal/workflow/sqlstore::(*DefinitionStore).PublishDefinition": {
+   "cognitive": 39,
+   "cyclomatic": 35
+  },
+  "internal/workflow/sqlstore::(*DefinitionStore).RecordPreview": {
+   "cyclomatic": 16
+  },
+  "internal/workflow/sqlstore::(*ExecutionStore).AcceptSignalInTx": {
+   "cognitive": 32,
+   "cyclomatic": 34
+  },
+  "internal/workflow/sqlstore::(*ExecutionStore).ClaimDue": {
+   "cognitive": 37,
+   "cyclomatic": 24
+  },
+  "internal/workflow/sqlstore::(*ExecutionStore).CommitHumanWaitInTx": {
+   "cyclomatic": 19
+  },
+  "internal/workflow/sqlstore::(*ExecutionStore).CommitStepInTx": {
+   "cognitive": 74,
+   "cyclomatic": 71
+  },
+  "internal/workflow/sqlstore::(*ExecutionStore).ResumeDueTimedWaits": {
+   "cognitive": 56,
+   "cyclomatic": 41
+  },
+  "internal/workflow/sqlstore::(*ExecutionStore).ResumeTerminalHumanWaits": {
+   "cognitive": 54,
+   "cyclomatic": 41
+  },
+  "internal/workflow/sqlstore::(*ExecutionStore).ValidateClaimInTx": {
+   "cyclomatic": 16
+  },
+  "internal/workflow/sqlstore::(*ExecutionStore).applySignalPairTx": {
+   "cognitive": 53,
+   "cyclomatic": 44
+  },
+  "internal/workflow/sqlstore::(*ExecutionStore).beginExternalAttempt": {
+   "cognitive": 45,
+   "cyclomatic": 38
+  },
+  "internal/workflow/sqlstore::(*ExecutionStore).resumeEventSignalsTx": {
+   "cognitive": 17
+  },
+  "internal/workflow/sqlstore::(*InstanceStore).Cancel": {
+   "cognitive": 50,
+   "cyclomatic": 48
+  },
+  "internal/workflow/sqlstore::(*InstanceStore).InspectOpenWork": {
+   "cognitive": 38,
+   "cyclomatic": 33
+  },
+  "internal/workflow/sqlstore::(*InstanceStore).Reconcile": {
+   "cognitive": 68,
+   "cyclomatic": 73
+  },
+  "internal/workflow/sqlstore::(*InstanceStore).startInstanceOnce": {
+   "cognitive": 32,
+   "cyclomatic": 28
+  },
+  "internal/workflow/sqlstore::(*InstanceStore).validateStart": {
+   "cognitive": 23,
+   "cyclomatic": 28
+  },
+  "internal/workflow/sqlstore::AcceptSignalInTx": {
+   "statements": 68
+  },
+  "internal/workflow/sqlstore::Cancel": {
+   "statements": 99
+  },
+  "internal/workflow/sqlstore::ClaimDue": {
+   "statements": 65
+  },
+  "internal/workflow/sqlstore::CommitStepInTx": {
+   "statements": 99
+  },
+  "internal/workflow/sqlstore::GetStatusPolicyInTx": {
+   "statements": 41
+  },
+  "internal/workflow/sqlstore::InspectOpenWork": {
+   "statements": 70
+  },
+  "internal/workflow/sqlstore::PublishDefinition": {
+   "statements": 68
+  },
+  "internal/workflow/sqlstore::Reconcile": {
+   "statements": 124
+  },
+  "internal/workflow/sqlstore::ResumeDueTimedWaits": {
+   "statements": 85
+  },
+  "internal/workflow/sqlstore::ResumeTerminalHumanWaits": {
+   "statements": 84
+  },
+  "internal/workflow/sqlstore::applySignalPairTx": {
+   "statements": 67
+  },
+  "internal/workflow/sqlstore::beginExternalAttempt": {
+   "statements": 69
+  },
+  "internal/workflow/sqlstore::getInstanceTx": {
+   "cognitive": 18
+  },
+  "internal/workflow/sqlstore::startInstanceOnce": {
+   "statements": 69
+  },
+  "internal/workflow::(*Catalog).Register": {
+   "cognitive": 22,
+   "cyclomatic": 52
+  },
+  "internal/workflow::(*DefinitionClaimHandler).HandleClaim": {
+   "cyclomatic": 22
+  },
+  "internal/workflow::(*DefinitionClaimHandler).handleAction": {
+   "cognitive": 41,
+   "cyclomatic": 28
+  },
+  "internal/workflow::(*DefinitionClaimHandler).handleCondition": {
+   "cognitive": 21,
+   "cyclomatic": 19
+  },
+  "internal/workflow::(*ExternalActionExecutor).Execute": {
+   "cognitive": 64,
+   "cyclomatic": 71
+  },
+  "internal/workflow::(*HTTPSCapabilityDispatcher).Dispatch": {
+   "cognitive": 25,
+   "cyclomatic": 42
+  },
+  "internal/workflow::(*HTTPSCapabilityDispatcher).ReconcilePinned": {
+   "cyclomatic": 20
+  },
+  "internal/workflow::(*HTTPSCapabilityDispatcher).reconcileRequest": {
+   "cognitive": 18,
+   "cyclomatic": 20
+  },
+  "internal/workflow::(*HumanWaitRecoveryWorker).runPass": {
+   "cognitive": 20,
+   "cyclomatic": 18
+  },
+  "internal/workflow::(*InstanceService).Cancel": {
+   "cyclomatic": 16
+  },
+  "internal/workflow::(*InstanceService).Reconcile": {
+   "cognitive": 43,
+   "cyclomatic": 45
+  },
+  "internal/workflow::(*InstanceService).Start": {
+   "cognitive": 23,
+   "cyclomatic": 25
+  },
+  "internal/workflow::(*InstanceService).StartFromRecordEvent": {
+   "cognitive": 35,
+   "cyclomatic": 37
+  },
+  "internal/workflow::(*Service).Publish": {
+   "cognitive": 39,
+   "cyclomatic": 24
+  },
+  "internal/workflow::(*Service).Validate": {
+   "cognitive": 16
+  },
+  "internal/workflow::ApplyStatusTransition": {
+   "cognitive": 37,
+   "cyclomatic": 23
+  },
+  "internal/workflow::DefinitionDigest": {
+   "cognitive": 16
+  },
+  "internal/workflow::Execute": {
+   "statements": 90
+  },
+  "internal/workflow::NewDefinitionClaimHandler": {
+   "cyclomatic": 17
+  },
+  "internal/workflow::NewPinnedDispatch": {
+   "cyclomatic": 21
+  },
+  "internal/workflow::PreviewRecordDefinition": {
+   "cognitive": 45,
+   "cyclomatic": 31,
+   "statements": 73
+  },
+  "internal/workflow::Publish": {
+   "statements": 42
+  },
+  "internal/workflow::Reconcile": {
+   "statements": 71
+  },
+  "internal/workflow::StartFromRecordEvent": {
+   "statements": 47
+  },
+  "internal/workflow::ValidateDefinition": {
+   "cognitive": 198,
+   "cyclomatic": 109,
+   "statements": 185
+  },
+  "internal/workflow::ValidateRecordActionFields": {
+   "cognitive": 61,
+   "cyclomatic": 25
+  },
+  "internal/workflow::handleAction": {
+   "statements": 54
+  }
+ }
+}

@@ -1,0 +1,7 @@
+- name: Sales Agent
+  workspace_access: true
+  description: Creates and manages customer orders.
+
+- name: Administrator
+  workspace_access: true
+  description: Full system access, order processing.

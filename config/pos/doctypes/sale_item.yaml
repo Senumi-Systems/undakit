@@ -1,0 +1,35 @@
+name: Sale Item
+module_owner_id: pos.core
+module_ownership_mode: commands_only
+module_access: published
+module: POS
+is_child_table: true
+title_field: item
+fields:
+  - fieldname: item
+    fieldtype: Link
+    options: Item
+    label: Item
+    reqd: true
+    in_list_view: true
+  - fieldname: quantity
+    fieldtype: Float
+    label: Quantity
+    reqd: true
+    in_list_view: true
+  - fieldname: currency
+    fieldtype: Data
+    label: Currency
+    default: KES
+  - fieldname: unit_price
+    fieldtype: Currency
+    options: currency
+    label: Unit Price
+    reqd: true
+    in_list_view: true
+  - fieldname: amount
+    fieldtype: Currency
+    options: currency
+    label: Amount
+    computed: "quantity * unit_price"
+    in_list_view: true

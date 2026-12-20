@@ -1,0 +1,90 @@
+name: Cash Movement
+module_owner_id: pos.core
+module_ownership_mode: commands_only
+module_access: published
+module: POS
+title_field: reason
+search_fields: reason, cashier
+fields:
+  - fieldname: till_session
+    fieldtype: Link
+    options: Till Session
+    label: Till Session
+    reqd: true
+    search_index: true
+    in_list_view: true
+  # The till's register, set on a pay-out request so the owner's list names it.
+  - fieldname: register
+    fieldtype: Link
+    options: Register
+    label: Register
+    read_only: true
+  - fieldname: direction
+    fieldtype: Select
+    label: Direction
+    options: |
+      In
+      Out
+    reqd: true
+    in_list_view: true
+  - fieldname: amount
+    fieldtype: Currency
+    label: Amount
+    reqd: true
+    in_list_view: true
+  # Union of the pay-out and pay-in reason lists. record_pay_in and
+  # record_pay_out narrow it per direction. "Change from bank" is the spelling
+  # from before the board's "Change from the bank"; kept so stored rows stay valid.
+  - fieldname: reason
+    fieldtype: Select
+    label: Reason
+    options: |
+      Stock purchase
+      Transport
+      Wages
+      Owner took cash
+      Other
+      Change from the bank
+      Owner added cash
+      Change from bank
+    reqd: true
+    in_list_view: true
+  - fieldname: note
+    fieldtype: Data
+    label: Note
+  - fieldname: cashier
+    fieldtype: User
+    label: Cashier
+    read_only: true
+  # Recorded: the cash already moved. Waiting, Approved, Declined and Cancelled
+  # belong to a pay-out request: Waiting moves no cash, and the answer is stored
+  # here for the till to show. Rows from before this field read as Recorded.
+  - fieldname: status
+    fieldtype: Select
+    label: Status
+    options: |
+      Recorded
+      Waiting
+      Approved
+      Declined
+      Cancelled
+    default: Recorded
+    in_list_view: true
+  - fieldname: decided_by
+    fieldtype: User
+    label: Decided By
+    read_only: true
+  - fieldname: decided_at
+    fieldtype: Datetime
+    label: Decided At
+    read_only: true
+  - fieldname: decision_note
+    fieldtype: Data
+    label: Decision Note
+doc_constraints:
+  # The one pay-out limit of the pack. It applies to direct pay-outs only; a
+  # request over the limit is sent as Waiting (request_pay_out).
+  - type: predicate
+    condition: '(and (== direction "Out") (== status "Recorded"))'
+    predicate: '(<= amount 1000)'
+    message: Over the limit. Ask for approval.
