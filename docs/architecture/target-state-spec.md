@@ -5,6 +5,8 @@ Status: target specification; implementation and release gates below are not com
 Scope: Undakit Engine, Undakit Cloud, the tenant UI, the embedded `undakit/ui` client, and the extension SDK.
 The public product name is Undakit. Engine code, Go import paths, database prefixes, and published packages use the Undakit name.
 
+> **Planning document, not a current implementation inventory.** This is a dated target-state snapshot. Its replacement tables, file paths, and completion gates can be stale. Confirm present behavior in code and tests before using it to plan work; use the current capability registry and `docs/architecture/engine-overview.md` for implementation status. Cross-repository paths here do not imply that those repositories or UI features are part of this Engine repository.
+
 ## Contents
 
 - [1. Decisions and completion criteria](#1-decisions-and-completion-criteria)

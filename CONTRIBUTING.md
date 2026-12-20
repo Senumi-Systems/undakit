@@ -27,14 +27,16 @@ This repository is the **Engine**: a single, API-only Go binary. It serves no UI
 
 ```
 ┌──────────────────────────────────────────────┐
-│                 undakit binary                   │
+│              undakit Engine binary              │
 │  REST API · Auth · Kernel · Workflow · AI/MCP │
 │  ORM · Schema migration · Scheduler · CLI     │
 │                  (port :8000)                 │
 └───────────────────────┬──────────────────────┘
                         │
               ┌─────────┴─────────┐
-              │  MySQL / LibSQL   │
+              │ MySQL (primary)   │
+              │ PostgreSQL/LibSQL │
+              │ (partial coverage)│
               └───────────────────┘
 
  Clients (separate repositories, same /api contract):
@@ -43,7 +45,7 @@ This repository is the **Engine**: a single, API-only Go binary. It serves no UI
 
 | Repository | What it is |
 |---|---|
-| `undakit` (this repo) | Engine: Go module and nested `sdk/` module, `config/` packs, `contract/` wire-contract source of truth |
+| `undakit-engine` (this repo) | Engine: Go module and nested `sdk/` module, `config/` packs, `contract/` wire-contract source of truth |
 | `undakit-ui` | Studio, the React workspace and admin UI (Bun + Vite). Proxies `/api` to the Engine |
 | `undakit-cloud` | Control plane: marketplace, signup, provisioning, customer portal |
 | `undakit-mobile-app` | Android client (Kotlin, Compose), offline-first |
@@ -56,9 +58,9 @@ The wire contract is generated here with `go run ./contract/gen -write` and copi
 
 ```
 Client → :8000 → Gin router
-  ├── /api/*           → SiteGuard (auth) → Permission check → Kernel/ORM → database
-  ├── /api/auth/*      → Public (login, logout)
-  ├── /console/*       → SystemGuard (platform console API)
+  ├── /api/auth/*      → Public sign-in routes
+  ├── /api/*           → SiteGuard → permission check → Kernel/ORM → database
+  ├── /api/console/*   → SystemGuard (platform console API)
   └── /s/:site/api/*   → NoRoute handler picks the site, then re-dispatches to /api/*
 ```
 
@@ -143,7 +145,7 @@ See `docs/architecture/` for the full package inventory.
 
 | You want to... | Change this |
 |---------------|-------------|
-| Add a new API endpoint | `internal/api/system.go` — add handler, register in `RegisterSystemRoutes` (in `internal/api/router.go`) |
+| Add a new API endpoint | Add the handler beside its owning API domain and register it in the appropriate route group in `internal/api/router.go` |
 | Add a new field type | `internal/doctype/parser.go` — `validateFieldType`; `internal/db/dialect_*.go` — `ColumnType`; `internal/api/schema.go` — `FieldToJSONSchema`; then the renderer in undakit-ui |
 | Add a new field property | `internal/doctype/doctype.go` — add to `Field` struct (yaml/json tags make it a known key automatically); `internal/configstore/store.go` — add to `_undakit_field` INSERT/SELECT + `internal/db/dialect_*.go` ALTER column; regenerate the contract if it is part of the wire types |
 | Change how data is stored | `internal/configstore/store.go` — DB schema and queries; `internal/doctype/` — struct definitions |
@@ -167,7 +169,7 @@ Set `UNDAKIT_UI_ROOT` to a undakit-ui checkout to also run the Engine/Studio par
 2. Update docs if your change adds or changes behavior
 3. Run `go build ./... && go vet ./... && go test ./...` before submitting
 4. Describe what you changed and why in the PR description
-5. All commits to `main` go through PRs — never push directly
+5. Send changes through a pull request. Branch protection is a GitHub setting and may need to be enabled separately.
 
 ## Common Issues
 

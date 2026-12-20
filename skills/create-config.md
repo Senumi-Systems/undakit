@@ -1,8 +1,6 @@
 # Skill: Create Undakit Config Files
 
-You are generating YAML configuration files for Undakit, a config-driven application engine. These files define the entire application: data model, permissions, roles, and workflows. The engine reads them and provides database schema, REST API, and a React admin UI automatically.
-
-> **Alternative:** Config can also be created via the **Administrator tab** in the workspace UI — a visual form builder with live YAML preview at `/workspace/admin/doctypes`. Users, permissions, workflows, API keys, and site management are also available from the browser. This guide covers the YAML format used by both the visual builder and manual file creation.
+This guide documents YAML config packs for Undakit Engine. Packs define DocTypes and supported application configuration such as roles, permissions, views, and workflows. The Engine validates and applies configuration, owns authorization, and exposes APIs. The authoring and staff UI is maintained separately; its screens and routes are not defined by this Engine guide and can change independently.
 
 ## Directory Structure
 

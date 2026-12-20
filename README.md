@@ -10,29 +10,18 @@ Senumi Systems maintains this repository as the Engine component of Undakit.
 
 Current support is governed by the capability registry and tested implementation.
 
-## Quick Start (Docker)
+## Quick Start (Docker Compose)
+
+The included Compose file starts a local MySQL instance and the Engine with development-only credentials:
 
 ```bash
-# MySQL
-docker run -d --name undakit -p 8000:8000 \
-  -e UNDAKIT_DB_TYPE=mysql \
-  -e UNDAKIT_DB_HOST=127.0.0.1 \
-  -e UNDAKIT_DB_USER=root \
-  -e UNDAKIT_DB_PASSWORD=yourpassword \
-  -e CONSOLE_EMAIL=admin@undakit.local \
-  -e CONSOLE_PASSWORD=admin123 \
-  ghcr.io/senumi-systems/undakit-engine:latest
-
-# LibSQL (remote)
-docker run -d --name undakit -p 8000:8000 \
-  -e UNDAKIT_DB_TYPE=libsql \
-  -e DB_DSN=http://user:pass@libsql-host:8080 \
-  -e CONSOLE_EMAIL=admin@undakit.local \
-  -e CONSOLE_PASSWORD=admin123 \
-  ghcr.io/senumi-systems/undakit-engine:latest
+docker compose up -d --build
+curl http://localhost:8000/api/v1/ping
 ```
 
-Open **http://localhost:8000/console** → create your first site. Runtime configuration is loaded from environment and persisted site metadata; application configuration is still DocType/config-pack driven rather than the RFC's full generic application-definition model.
+This is for local development. Set strong credentials and production database settings before exposing an Engine deployment. PostgreSQL and remote LibSQL configuration are described by their respective drivers; coverage is partial, so check the dialect integration tests before relying on a feature.
+
+The Engine exposes APIs and a CLI; it does not serve the workspace or a browser-based system console. For a local site, use `make dev` or the `undakit setup` command. The system-console API is under `/api/console`; deploy the separate Undakit UI for browser authoring and staff workflows. Runtime configuration is loaded from environment and persisted site metadata; application configuration remains DocType/config-pack driven rather than the target specification's full generic application-definition model.
 
 ## Local Development
 
@@ -54,8 +43,8 @@ UNDAKIT_DB_TYPE=mysql UNDAKIT_DB_HOST=127.0.0.1 UNDAKIT_DB_USER=root UNDAKIT_DB_
 |---------|-------------|
 | `make build` | Build the Go binary |
 | `make serve` | Build + start server |
-| `make test` | Run Go tests (18 packages) |
-| `make lint` | Run linters (Go + TypeScript) |
+| `make test` | Run Go tests and the nested Go SDK tests |
+| `make lint` | Run the Go linter configured for this repository |
 | `make fmt` | Format code |
 | `make help` | Show all commands |
 
@@ -64,16 +53,15 @@ UNDAKIT_DB_TYPE=mysql UNDAKIT_DB_HOST=127.0.0.1 UNDAKIT_DB_USER=root UNDAKIT_DB_
 - **AI Chat Assistant** — floating, page-aware chat with durable transcripts, tracked runs, and catalog-backed tool execution at `/api/v1/ai/chat`. A site or enabled shared provider key is required. Marked experimental in the capability registry.
 - **AI Doctype Generator** — AI-assisted draft creation for DocType YAML.
 - **Config-Driven Admin** — forms, lists, filters, workflows, and page manifests are rendered from configuration, but the runtime remains DocType-centric rather than fully generic-resource-based.
-- **Multi-Site** — path-based (`/s/:site/api/...`) by default, with host-based routing only for configured domains. Sites created from the console are persisted in the database.
+- **Multi-Site** — path-based (`/s/:site/api/...`) by default, with host-based routing only for configured domains. Sites created through the system-console API are persisted in the database.
 - **Multi-Database** — MySQL is the primary self-host backend. PostgreSQL and remote LibSQL have dialect and package-level integration coverage with remaining gaps; MariaDB is not separately validated.
-- **Console UI** — `/console` for system admin: create/edit sites, view health, manage all sites.
-- **Self-Service Onboarding** — public site creation at `/onboard` when `UNDAKIT_CONSOLE_ONBOARDING_ENABLED=true`. Users create their own sites with admin accounts. Rate-limited (3/hr/IP).
+- **System-console API** — site lifecycle and health endpoints under `/api/console`; this repository does not include a browser console.
+- **Self-Service Onboarding API** — public site creation at `POST /api/console/sites/onboard` when `UNDAKIT_CONSOLE_ONBOARDING_ENABLED=true`. Requests require a site name and administrator credentials and are rate-limited (3 per hour per IP).
 - **Cloud-managed AI** — when connected to Undakit Cloud, workspace chat uses the provider configured by Cloud. Per-site provider keys remain available for standalone deployments.
 - **Swagger/OpenAPI** — auto-generated API docs at `/api/swagger-ui`.
-- **Mobile Responsive** — tables become stacked cards in the current React UI.
 - **Extensibility** — trigger-based automations, a permission-gated JS runtime for document hooks and custom API methods, webhook extensions, scheduled scripts, and computed fields. Automation effects use registered Engine actions.
 - **MCP Server** — Model Context Protocol server for Claude Desktop and similar tooling. Capability is experimental, and tenant tool execution is still projection-based rather than a full standalone agent runtime.
-- **Go SDK + TypeScript SDK** — SDKs for integrations and extensions.
+- **Go SDK** — included in the nested `sdk/` module. TypeScript SDK tooling is maintained separately.
 - **API Versioning** — `/api/v1/` routes exist for the supported surface.
 - **Analytics** — automatic per-doctype metrics with rollups and time-series queries.
 
@@ -123,7 +111,7 @@ Runtime config comes from environment variables plus site metadata in the databa
 | `CONSOLE_PASSWORD` | `undakit123` | Console admin password |
 | `UNDAKIT_LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
 | `UNDAKIT_SESSION_HOURS` | `72` | Session lifetime in hours |
-| `UNDAKIT_HOST` | — | Public app hostname (e.g., `app.undakit.mradiafrica.com`) |
+| `UNDAKIT_HOST` | — | Public app hostname (for example, `app.example.com`) |
 | `UNDAKIT_CLOUD_AI_GATEWAY_URL` | — | Private Undakit Cloud AI gateway base URL (for example `http://127.0.0.1:8081/internal/engine/ai`) |
 | `UNDAKIT_INTEGRATION_TOKEN` | — | The one secret shared with Cloud (same value in both); used by the AI gateway, management API, reload, sign-in handoff, pack downloads and events |
 | `UNDAKIT_CLOUD_AI_GATEWAY_MODEL` | `cloud-managed` | Model label sent to Cloud; Cloud selects the actual provider model |
@@ -136,10 +124,9 @@ Runtime config comes from environment variables plus site metadata in the databa
 | `UNDAKIT_DB_PORT` | `3306` | Database port (MySQL) |
 | `UNDAKIT_SCRIPTS_HTTP_ALLOWLIST` | — | Comma-separated domains allowed for script HTTP requests |
 | `UNDAKIT_LOG_FORMAT` | `text` | Log format: `text` or `json` |
-| `UNDAKIT_CSRF_SECURE` | `true` | Set secure flag on CSRF cookies |
 | `UNDAKIT_RATE_LIMIT` | `100` | Max requests per minute per IP |
 | `UNDAKIT_RATE_BURST` | `200` | Rate limiter burst allowance |
-| `UNDAKIT_CONSOLE_ONBOARDING_ENABLED` | `false` | Enable public console onboarding at `/onboard` |
+| `UNDAKIT_CONSOLE_ONBOARDING_ENABLED` | `false` | Enable public site creation through `POST /api/console/sites/onboard` |
 
 The shared payment URL is infrastructure configuration. For Cloud-backed auth,
 set `UNDAKIT_ENGINE_CLOUD_PAYMENT_TOKEN_URL` and `UNDAKIT_ENGINE_CLOUD_PAYMENT_TOKEN`;
@@ -195,27 +182,14 @@ await client.insert("Customer", { name: "Acme Corp" })
 ```
 http://host/s/airtime/api/v1/...     → Airtime API (path-based, no DNS needed)
 http://host/s/fieldwork/api/v1/...   → Fieldwork API
-http://host/console                  → System console API
+http://host/api/console              → System console API endpoints
 ```
+
+`/workspace` pages are provided by the separately deployed UI and are not served by this Engine binary.
 
 Sites created via console are persisted in `_undakit_site_registry` for startup discovery, and still keep tenant-local config history in `_undakit_config_version`. They survive container redeploys and can be hot-added immediately after onboarding.
 
 For path-based access, set `UNDAKIT_HOST` to the public app hostname. That host is allowed for session and cookie flow, while tenant routing stays on `/s/:site/...` until you add real tenant domains.
-
-## Administrator Panel
-
-Ten admin views — all config-driven, all mobile-responsive:
-
-- **DocTypes** — visual form builder + live YAML preview
-- **Permissions** — role × doctype matrix, inline editing
-- **Automations** — record-triggered workflows and status transitions
-- **Versions** — config version history, diff, rollback
-- **Users** — CRUD, roles, enable/disable, password reset
-- **Scripts** — JS script editor, test runner, console logs
-- **Extensions** — webhook endpoints, custom API methods, event hooks
-- **Secrets** — AI provider keys (encrypted at rest, AES-256-GCM)
-- **Analytics** — auto-generated metrics, daily/monthly rollups, time-series charts
-- **API Docs** — Swagger UI at `/api/swagger-ui`
 
 ## Documentation
 
@@ -232,11 +206,9 @@ Ten admin views — all config-driven, all mobile-responsive:
 |---|---|
 | **Language** | Go 1.25 |
 | **HTTP** | Gin, net/http |
-| **Database** | MySQL 8.0, MariaDB, LibSQL (remote HTTP) |
-| **AI / LLM** | OpenAI, DeepSeek V4, Anthropic Claude |
-| **Frontend** | Separate repository (undakit-ui / Studio): React 19, TanStack Router/Query/Table/Form, Tailwind CSS v4 |
-| **State** | Zustand, TanStack Query |
-| **Delivery** | Single API-only binary, ~30MB, pure Go, no CGO. The UI is deployed separately |
+| **Database** | MySQL (primary self-host path); PostgreSQL and remote LibSQL have partial coverage |
+| **Frontend** | Separate repository; the Engine serves APIs and does not bundle the workspace UI |
+| **Delivery** | Go Engine binary and container image; the UI is deployed separately |
 
 ## Docker
 
@@ -244,4 +216,4 @@ Ten admin views — all config-driven, all mobile-responsive:
 docker pull ghcr.io/senumi-systems/undakit-engine:latest
 ```
 
-Pure Go, no CGO, ~30MB. Supports MySQL + LibSQL. Version injected at build time — check with `curl /api/v1/ping`.
+The container is built with CGO disabled. MySQL is the primary self-host path; PostgreSQL and remote LibSQL have partial coverage. Version is injected at build time — check with `curl /api/v1/ping`.

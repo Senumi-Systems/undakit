@@ -4,31 +4,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Agent Rules (read first)
 
-Standing rules for every agent ticket (source: the M1 tracker, #123). They override convenience.
+Repository guidance for contributors. Follow the issue or pull request scope when present; this file does not override repository or user instructions.
 
 **Scope**
 - One ticket = one PR, branched from `main` only after its "Depends on" items are merged. No stacked PRs.
-- ≤300 changed lines including tests. Overages are allowed only for tests and must be noted in the PR. Tests prove every "Done when" point.
-- Stay inside the ticket. Out-of-scope bugs or ideas become a new issue (labels `m1-next,blocked`, plus a "Depends on" list), never a side fix.
-- Spec gap or unclear ticket: comment the question on the ticket, label it `blocked`, stop. Never invent design.
+- Stay inside the ticket. Record out-of-scope bugs or ideas separately rather than bundling them into the current change.
+- If requirements conflict or a consequential design choice is unclear, record the evidence and ask for the smallest needed decision.
 - No hard-coding: verticals (POS, inventory) are config packages on generic core features. No vertical names in Engine or client code.
 - Internal users are referenced only through a User field (link to the person), never as text.
 
 **Code and verification**
-- All SQL goes through the dialect (`internal/db/`). Changes must pass Integration (MySQL) and Integration (Postgres).
-- Integration (MySQL) and Integration (Postgres) run in CI on every PR and must pass before merge. Locally, run the integration tests of the packages you changed against disposable `mysql:8.0` and `postgres:16` containers (DSN env vars as in the workflow); `scripts/ci-integration.sh mysql|postgres` runs the full suite. Always set `UNDAKIT_TEST_DSN` explicitly: unset, the tests default to 127.0.0.1:3306, which is the developer's own MySQL. State what you ran in the PR.
-- Do not trust unit tests with fake tables for SQL changes. They once hid a real table-prefix bug; run against a real database.
-- This repository contains no UI code. UI changes belong in the standalone UI repository (undakit-ui, local clone `~/projects/undakit-studio-mvp`); embed screenshots in those PRs via its `pr-assets` branch.
+- Route SQL through the owning dialect in `internal/db/`. The repo has package and dialect-specific integration tests, but do not assume a live-database suite ran in CI: check `.github/workflows/ci.yml` and run relevant tests against disposable databases when changing SQL. Set test DSNs explicitly so tests cannot use a developer database accidentally. Report which dialects and checks you actually ran.
+- This repository contains Engine/API code, not the workspace UI. UI changes belong in the separately maintained Undakit UI repository.
 
 **Git and CI**
-- Work in a worktree off a fresh `git fetch`; never edit the main checkout. The user's own clones (`~/projects/undakit`, `~/projects/undakit-studio-mvp`, etc.) hold uncommitted work: use worktrees only.
-- Push only to the `undakit-upstream` remote. In the local clone, `origin` points at a different repo (undakit-ui); never push there.
+- Inspect local changes and `git remote -v` before editing or pushing. In a normal clone of this repository, `origin` should be `https://github.com/Senumi-Systems/undakit-engine.git`; never push to a different product repository.
 - Never force-push. Never delete branches you did not create.
 - No attribution: never add `Co-authored-by` trailers, "Generated with" lines or any tool/agent credit to commits, PR or issue text, code comments or docs. Commits carry the repository owner's own identity only.
-- Never merge on a red or pending `Go`, `Integration (MySQL)` or `Integration (Postgres)` check, even when the failure looks unrelated.
-- undakit-ui merges also require the `contracts` check (lint ratchet: no new `any`, `react-refresh/only-export-components`, set-state-in-effect).
-- Never run the contract sync script with default paths; it writes into the user's real sibling clones. Point `UNDAKIT_PROJECTS_ROOT` at a scratch directory. After 3 failed fix rounds, comment the blocker on the ticket, label it `blocked`, close the PR.
-- PR title `<ticket-id>: <title>`, body ≤10 lines with `Closes #N`.
+- Review the checks configured for the current PR and wait for required checks to pass before merging.
+- Contract sync writes to sibling consumer checkouts. Set `UNDAKIT_PROJECTS_ROOT` to a scratch directory unless you intentionally want to update those checkouts.
 
 **Shared machine state**
 - Do not run `go clean`, delete module/build caches, prune Docker, or otherwise remove shared state other agents depend on. Use disposable, uniquely named containers and remove only what you created.
@@ -43,7 +37,7 @@ make build              # Build the Go binary
 make serve              # Start server on :8000
 make restart            # Kill old server + rebuild all + start fresh
 make setup              # Setup a site (SITE=airtime.local CONFIG=config/v0/airtime/)
-make test               # Run Go tests (18 packages)
+make test               # Run Go tests and nested SDK tests
 make lint               # Run linters (golangci-lint)
 make fmt                # Format code
 make release TAG=v1.0.1 # Open the release PR (then: make release-tag TAG=v1.0.1)
@@ -63,8 +57,7 @@ go run ./cmd/undakit config import --site X --path Y  # Re-import YAML config to
 ./undakit secret set --site X --key deepseek_api_key --value sk-...   # Set AI provider key (CLI)
 ./undakit mcp --site X                           # Start MCP server (stdio) for Claude Desktop
 
-# Frontend: not in this repository. Studio (the React UI) lives in undakit-ui; see "Repository Layout".
-# To run it against a local Engine: cd ~/projects/undakit-studio-mvp && bun install && bun run dev  (proxies /api → :8000)
+# Frontend: not in this repository. Run the separately maintained Undakit UI against this Engine using that repository's current development instructions.
 
 # Docker
 docker compose up -d mysql                   # MySQL 8.0 (root:undakit123)
@@ -73,7 +66,7 @@ docker compose up -d mysql                   # MySQL 8.0 (root:undakit123)
 
 ## Architecture
 
-For restructuring work, follow [the target-state specification](docs/architecture/target-state-spec.md). Its G0–G10 groups define migration order and contract compatibility; do not treat existing startup ownership as the target.
+The [target-state specification](docs/architecture/target-state-spec.md) is a dated planning snapshot, not a current implementation inventory or active migration order. Verify current architecture claims against code and tests; use the capability registry and [Engine overview](docs/architecture/engine-overview.md) for current implementation notes.
 
 Reference, read only when the task touches it:
 - [Engine overview](docs/architecture/engine-overview.md): startup flow, middleware, multi-site routing, API envelope, DocType fields, config versioning, migration safety tiers, key packages, attachments, AI chat, extensibility, ORM, multi-tenancy, SQL dialect, environment variables.
@@ -82,7 +75,7 @@ Reference, read only when the task touches it:
 Rules from those sections that always apply:
 - All SQL goes through `db.Dialect` (`internal/db/`); never hardcode database-specific syntax.
 - Site config comes from `UNDAKIT_*` env vars and `_undakit_site_registry`; no YAML site config files.
-- New work targets MySQL and Postgres; LibSQL is being dropped.
+- Treat MySQL as the primary self-host path. PostgreSQL and LibSQL remain implemented with partial coverage; verify the affected dialect paths and do not claim feature parity without evidence.
 
 ### Repository Layout
 
@@ -90,8 +83,8 @@ This repository is the **Engine only**: a single Go binary built from `cmd/undak
 
 | Repository | Local clone | What it is |
 |---|---|---|
-| `undakit` (this repo) | `~/projects/undakit` | Engine: Go module `github.com/senumi-systems/undakit-engine`, nested Go module `sdk/`, `config/` packs, `contract/` source of truth for the wire contract |
-| `undakit-ui` | `~/projects/undakit-studio-mvp` | Studio, the React 19 workspace and admin UI (TanStack Router/Query/Table/Form, Tailwind v4, Zustand, Vite + Bun). Serves itself and proxies `/api` to the Engine |
+| `undakit-engine` (this repo) | Any local checkout path | Engine: Go module `github.com/senumi-systems/undakit-engine`, nested Go module `sdk/`, `config/` packs, `contract/` source of truth for the wire contract |
+| `undakit-ui` | Separate repository | Studio workspace and admin UI. Serves itself and proxies `/api` to the Engine |
 | `undakit-cloud` | `~/projects/undakit-cloud` | Control plane: marketplace, signup, provisioning, customer portal (`web/`) |
 | `undakit-mobile-app` | `~/projects/undakit-mobile` | Android client (Kotlin, Jetpack Compose), offline-first |
 | `undakit-website` | `~/projects/undakit-website` | Public marketing site |
@@ -128,4 +121,4 @@ Go code follows these quality standards:
 
 ## Contributing
 
-See `CONTRIBUTING.md` for full guidelines. PRs must pass CI before merging. All changes to `main` go through pull requests — never push directly to `main`.
+See `CONTRIBUTING.md` for full guidelines. PRs must pass CI before merging. Use pull requests for changes to `main`; confirm the current repository ruleset because branch protection is configured in GitHub, not this file.

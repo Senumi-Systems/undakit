@@ -1,3 +1,5 @@
+> The Engine repository was initialized from a source snapshot. Earlier Git tags and GitHub releases were not migrated, so the version entries below are retained release notes and do not mean those tags or releases exist in this repository.
+
 ## v1.0.0 — 2026-11-13
 
 The Engine is API-only: the UI is deployed separately from undakit-ui, and the Docker image and release workflow build only the Go binary.
@@ -8,7 +10,7 @@ The Engine is API-only: the UI is deployed separately from undakit-ui, and the D
 - Package upgrades are refused when they would invalidate records a tenant already has
 - Tenant member plan, grant and revoke operations; optional ProvisionTenant display name
 - quantity_effect applies on any create; ensure-command steps; $steps.<alias>.<field> reads
-- UNDAKIT_* environment variables, with the UNDAKIT_* names kept as a deprecated fallback for one release
+- Canonical `UNDAKIT_*` environment variables; alternate legacy prefixes are not promoted
 
 ### Fixes
 - A unique field gets its unique index on a table that already exists
@@ -18,7 +20,7 @@ The Engine is API-only: the UI is deployed separately from undakit-ui, and the D
 ### Improvements
 - Exported names no longer repeat their package; the contract generator and command directories were renamed
 
-**Full diff:** https://github.com/senumi-systems/undakit-engine/compare/v1.0.0-alpha.2...v1.0.0
+The source tags referenced by the original release notes were not migrated, so no tag-to-tag diff is available in this repository.
 
 
 ## v0.9.5 — 2026-08-31

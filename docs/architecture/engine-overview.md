@@ -8,12 +8,12 @@ Undakit is currently a **DocType-centric config-driven application engine**. The
 ## Startup Flow (`internal/cli/serve.go`)
 
 1. Load config from environment variables (`CommonConfigFromEnv` — no YAML files)
-2. Connect to platform DB (MySQL or remote LibSQL via `DB_DSN`)
+2. Connect to the platform database (MySQL, PostgreSQL, or remote LibSQL via `DB_DSN`; coverage varies by dialect)
 3. Discover sites from the canonical `_undakit_site_registry` only; missing registry is a startup error
 4. Per site: reconstruct config from persisted site registry data + platform defaults → connect → bootstrap `_undakit_*` tables → load config from DB → build Registry → run schema migration
 5. Build `SiteRouter` (domain → site map)
 6. Wire middleware: Recovery → RequestID → SecurityHeaders → CORS → SiteRouter → RateLimiter
-7. Register auth routes (public), API routes (/api — SiteGuard), path-based tenant routes (/s/:site/api — NoRoute re-dispatch), console API (/console — SystemGuard). The Engine serves no UI files.
+7. Register auth routes (public), API routes (/api — SiteGuard), path-based tenant routes (/s/:site/api — NoRoute re-dispatch), and system-console API routes (/api/console — SystemGuard). The Engine serves no UI files.
 8. Start scheduler, listen, graceful shutdown on SIGTERM
 
 **Site config is reconstructed from env vars + the durable site registry** — no `site_config.yaml` files. Sites survive container redeploys because metadata persists in `_undakit_site_registry`, while tenant config history remains in `_undakit_config_version`. Application behavior itself is still DocType/config-pack driven, not a fully generic resource model, and Cloud does not own the tenant business truth stored there.
@@ -24,7 +24,7 @@ Undakit is currently a **DocType-centric config-driven application engine**. The
 Request  → Recovery → RequestID → SecurityHeaders → CORS → SiteRouter → RateLimiter
          → API routes: SiteGuard (Auth + CSRF) → Permission check → Validation → ORM
          → /s/:site/api/...: NoRoute handler injects the site and re-dispatches to the API routes
-         → /console: SystemGuard (system_credentials.yaml, separate from site auth)
+         → /api/console: SystemGuard (platform credentials, separate from site auth)
          → /api/auth: public (no guard)
 ```
 
@@ -87,7 +87,7 @@ The `schema.AnalyzeImpact()` function compares old vs new doctype, counts affect
 |---|---|
 | `internal/doctype/` | DocType, Field, Constraint, Document, Registry, PermissionMatrix, Workflow, expression engine. Current resource model is DocType-first. |
 | `internal/orm/` | Generic CRUD (Insert, Save, GetDoc, GetList, Delete), filter parsing, DB-level unique enforcement, batched child INSERTs, diff-based Save, ULID name generation, NOT NULL error parsing |
-| `internal/db/` | SQL Dialect abstraction — MySQL/LibSQL DDL, DML, error parsing, schema introspection |
+| `internal/db/` | SQL dialect implementations for MySQL, PostgreSQL, and LibSQL; coverage and feature parity are partial |
 | `internal/schema/` | Diff registry vs live schema → DDL via dialect; column rename via `renamed_from` |
 | `internal/api/` | REST handlers, envelope, CRUD, unified automations and status transitions, system endpoints, YAML validation, AI Chat, User management (`users.go`), Secrets management (`secrets.go`), OpenAPI spec generation. Kernel entrypoints exist but are not the only RFC target surface. |
 | `internal/auth/` | Session auth (bcrypt), in-memory session cache (30s TTL), CSRF (double-submit cookie), SystemGuard, SiteGuard |
@@ -110,7 +110,7 @@ The `schema.AnalyzeImpact()` function compares old vs new doctype, counts affect
 - Workflow runtime and reconciliation primitives exist, but they are smaller than the RFC target.
 - The frontend is the standalone React-based Studio (undakit-ui), not part of this repository.
 - Docs should distinguish implemented behavior from aspirational RFC sections.
-- New PostgreSQL/MySQL feature-parity work is intentionally excluded from follow-up implementation tickets unless explicitly reintroduced later. This does not waive verification: changes to existing dual-dialect code must still pass on both MySQL and Postgres (see Agent Rules).
+- PostgreSQL and LibSQL feature coverage is partial. For SQL changes, verify the affected dialect paths with the relevant integration tests; do not infer full parity from the dialect interface alone.
 
 ## File Attachments & Storage
 
@@ -197,7 +197,7 @@ Uses suffix matching against known operations (`_find`, `_list`, `_get`, `_creat
 
 Database errors are parsed via `db.Dialect.ParseError()` — dialect-neutral:
 - MySQL: error 1062 (Duplicate) / 1364, 1048 (NOT NULL)
-- LibSQL/SQLite: constraint violation messages (UNIQUE/NOT NULL constraint failed)
+- PostgreSQL and LibSQL: dialect-specific constraint errors
 - Converted to `doctype.ValidationError` with user-friendly field labels
 
 ### Doctype Creation Safety
@@ -317,16 +317,16 @@ Documents are `map[string]any`. Parent document names are auto-generated: `PREFI
 **MySQL**: Each site = separate database. Complete isolation.  
 **LibSQL**: Every LibSQL site resolves to the shared `DB_DSN` database, and business tables are not tenant-prefixed, so a LibSQL deployment serves exactly one tenant. Activation claims the database in `_undakit_database_owner` and refuses any second tenant (`site.ClaimDatabaseOwner`).
 
-System console API at `/console` sees all sites (SystemGuard, env var credentials). Workspace API access is per-site (SiteGuard, per-site `_undakit_user` table). Console auth uses Bearer tokens, separate from workspace session auth.
+System console API at `/api/console` sees all sites (SystemGuard, platform credentials). Workspace API access is per-site (SiteGuard, per-site `_undakit_user` table). Console auth uses Bearer tokens, separate from workspace session auth. The Engine does not serve a system-console or tenant-workspace UI.
 
 ## SQL Dialect (`internal/db/` package)
 
 All SQL must go through the Dialect; never hardcode database-specific syntax.
 
-The `db.Dialect` interface abstracts all DB-specific SQL generation for MySQL and LibSQL:
-- DDL: `CreateTable`, `AddColumn`, `ColumnType`, schema introspection (`LoadSchema` via INFORMATION_SCHEMA vs PRAGMA)
-- DML: `UpsertClause` (ON DUPLICATE KEY UPDATE vs ON CONFLICT DO UPDATE), `InsertOrIgnorePrefix`
-- Error parsing: `ParseError` (MySQL error codes vs SQLite constraint messages)
+The `db.Dialect` interface abstracts database-specific SQL generation for MySQL, PostgreSQL, and LibSQL:
+- DDL: `CreateTable`, `AddColumn`, `ColumnType`, and schema introspection
+- DML: `UpsertClause` and `InsertOrIgnorePrefix`
+- Error parsing: `ParseError` for dialect-specific uniqueness and constraint failures
 - `SystemTableSQL()` returns all 11 `_undakit_*` CREATE TABLE statements per dialect
 
 Dialect is resolved once at startup via `db.Resolve(common.DBType)` and threaded through all packages.
