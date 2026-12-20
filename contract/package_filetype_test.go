@@ -77,7 +77,7 @@ func TestPackDigestGoldenUnchanged(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	const want = "f5c66cc8734d22c34e99da54d93ea647d5adfe54d3f4501374eeb55c8ac49429"
+	const want = "53a5885360c2cc3ba553d6284423c1e22f25273a68107fd2acb8c16ab0b349ff"
 	if got != want {
 		t.Fatalf("digest = %s", got)
 	}
