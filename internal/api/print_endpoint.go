@@ -44,9 +44,9 @@ type printFormatMeta struct {
 }
 
 func printMeta(f *print.Format) printFormatMeta {
-	formats := []string{"text", "pdf"}
+	formats := []string{"text", "pdf", "docx"}
 	if f.HTML != "" {
-		formats = []string{"text", "html", "pdf"}
+		formats = []string{"text", "html", "pdf", "docx"}
 	}
 	return printFormatMeta{Name: f.Name, Target: f.For, Paper: f.Paper, Columns: print.Columns(f.Paper), Formats: formats}
 }
@@ -93,7 +93,7 @@ func NewPrintMetaHandler(src PrintSource) gin.HandlerFunc {
 	}
 }
 
-// NewPrintHandler serves GET /api/v1/print/:format_name (as=text|html|pdf).
+// NewPrintHandler serves GET /api/v1/print/:format_name (as=text|html|pdf|docx).
 func NewPrintHandler(src PrintSource) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		if src == nil {
@@ -101,8 +101,8 @@ func NewPrintHandler(src PrintSource) gin.HandlerFunc {
 			return
 		}
 		as := c.DefaultQuery("as", "text")
-		if as != "text" && as != "html" && as != "pdf" {
-			badRequestError(c, "print.format_unsupported", "as must be text, html or pdf", nil)
+		if as != "text" && as != "html" && as != "pdf" && as != "docx" {
+			badRequestError(c, "print.format_unsupported", "as must be text, html, pdf or docx", nil)
 			return
 		}
 		f, err := src.Format(c, c.Param("format_name"))
@@ -161,6 +161,10 @@ func NewPrintHandler(src PrintSource) gin.HandlerFunc {
 		case "pdf":
 			out, err = f.RenderPDF(data, opt)
 			ctype = "application/pdf"
+		case "docx":
+			out, err = f.RenderDOCX(data, opt)
+			ctype = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+			c.Header("Content-Disposition", `attachment; filename="`+f.Name+`.docx"`)
 		default:
 			var t string
 			t, err = f.RenderText(data, opt)

@@ -3,6 +3,7 @@ package api
 import (
 	"crypto/sha256"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -13,6 +14,7 @@ import (
 	"github.com/senumi-systems/undakit-engine/contract"
 	"github.com/senumi-systems/undakit-engine/internal/configstore"
 	"github.com/senumi-systems/undakit-engine/internal/doctype"
+	"github.com/senumi-systems/undakit-engine/internal/print"
 	"github.com/senumi-systems/undakit-engine/internal/script"
 )
 
@@ -38,6 +40,7 @@ type DraftConfigurationRequest struct {
 	Scripts              []*ScriptCandidate                     `json:"scripts,omitempty"`
 	ScheduledJobs        []contract.ScheduledJobDefinition      `json:"scheduled_jobs,omitempty"`
 	WorkflowDefinitions  []contract.WorkflowDefinition          `json:"workflow_definitions,omitempty"`
+	PrintFormats         []json.RawMessage                      `json:"print_formats,omitempty"`
 	PublishedBindings    []contract.ConfigurationSurfaceBinding `json:"published_bindings,omitempty"`
 }
 
@@ -75,7 +78,7 @@ func (h *Handler) HandleConfigurationDraft(c *gin.Context) {
 		badRequestError(c, "proposal.invalid_scheduled_jobs", err.Error(), nil)
 		return
 	}
-	if len(req.DocTypes) == 0 && len(req.UpdatedDocTypes) == 0 && len(req.Roles) == 0 && len(req.Permissions) == 0 && len(req.Views) == 0 && len(req.Scripts) == 0 && len(req.ScheduledJobs) == 0 && len(req.WorkflowDefinitions) == 0 && req.PublishedBindings == nil {
+	if len(req.DocTypes) == 0 && len(req.UpdatedDocTypes) == 0 && len(req.Roles) == 0 && len(req.Permissions) == 0 && len(req.Views) == 0 && len(req.Scripts) == 0 && len(req.ScheduledJobs) == 0 && len(req.WorkflowDefinitions) == 0 && len(req.PrintFormats) == 0 && req.PublishedBindings == nil {
 		badRequestError(c, "proposal.configuration_required", "At least one configuration change is required", nil)
 		return
 	}
@@ -192,6 +195,12 @@ func (h *Handler) HandleConfigurationDraft(c *gin.Context) {
 	for _, definition := range req.WorkflowDefinitions {
 		upsertWorkflowDefinition(snapshot, definition)
 	}
+	if len(req.PrintFormats) > 0 {
+		if err := upsertDraftPrintFormats(snapshot, req.PrintFormats, ordered, reg); err != nil {
+			badRequestError(c, "proposal.invalid_print_formats", err.Error(), nil)
+			return
+		}
+	}
 	if len(req.ScheduledJobs) > 0 {
 		byName := make(map[string]contract.ScheduledJobDefinition, len(snapshot.ScheduledJobs)+len(req.ScheduledJobs))
 		for _, job := range snapshot.ScheduledJobs {
@@ -257,6 +266,65 @@ func upsertWorkflowDefinition(snapshot *doctype.ConfigSnapshot, definition contr
 		}
 	}
 	snapshot.WorkflowDefinitions = append(snapshot.WorkflowDefinitions, definition)
+}
+
+// upsertDraftPrintFormats validates and merges record print formats into the
+// same tenant ConfigSnapshot used by packs and the other configuration editors.
+// This first authoring surface intentionally accepts record formats only.
+func upsertDraftPrintFormats(snapshot *doctype.ConfigSnapshot, candidates []json.RawMessage, ordered []*doctype.DocType, registry *doctype.Registry) error {
+	known := map[string]bool{}
+	if registry != nil {
+		for _, dt := range registry.All() {
+			if dt != nil {
+				known[dt.Name] = true
+			}
+		}
+	}
+	for _, dt := range ordered {
+		if dt != nil {
+			known[dt.Name] = true
+		}
+	}
+	byName := make(map[string]json.RawMessage, len(snapshot.PrintFormats)+len(candidates))
+	for _, raw := range snapshot.PrintFormats {
+		format, err := print.Decode(raw)
+		if err != nil {
+			return fmt.Errorf("existing print format is invalid: %w", err)
+		}
+		byName[format.Name] = raw
+	}
+	seen := map[string]bool{}
+	for _, raw := range candidates {
+		format, err := print.Decode(raw)
+		if err != nil {
+			return fmt.Errorf("print format: %w", err)
+		}
+		if format.For.Record == "" {
+			return fmt.Errorf("print format %q must target a record DocType", format.Name)
+		}
+		if !known[format.For.Record] {
+			return fmt.Errorf("print format %q targets unknown DocType %q", format.Name, format.For.Record)
+		}
+		if seen[format.Name] {
+			return fmt.Errorf("print format name %q appears more than once", format.Name)
+		}
+		seen[format.Name] = true
+		encoded, err := print.Encode(format)
+		if err != nil {
+			return fmt.Errorf("encode print format %q: %w", format.Name, err)
+		}
+		byName[format.Name] = encoded
+	}
+	snapshot.PrintFormats = snapshot.PrintFormats[:0]
+	for _, raw := range byName {
+		snapshot.PrintFormats = append(snapshot.PrintFormats, raw)
+	}
+	sort.Slice(snapshot.PrintFormats, func(i, j int) bool {
+		left, _ := print.Decode(snapshot.PrintFormats[i])
+		right, _ := print.Decode(snapshot.PrintFormats[j])
+		return left.Name < right.Name
+	})
+	return nil
 }
 
 func validateScriptCandidates(h *Handler, candidates []*ScriptCandidate) error {

@@ -50,16 +50,29 @@ type Target struct {
 
 // Format is one print_formats/*.yaml document.
 type Format struct {
-	Name  string `yaml:"name" json:"name"`
-	For   Target `yaml:"for" json:"for"`
-	Paper string `yaml:"paper" json:"paper"`
-	Text  string `yaml:"text" json:"text"`
-	HTML  string `yaml:"html,omitempty" json:"html,omitempty"`
+	Name  string        `yaml:"name" json:"name"`
+	For   Target        `yaml:"for" json:"for"`
+	Paper string        `yaml:"paper" json:"paper"`
+	Text  string        `yaml:"text" json:"text"`
+	HTML  string        `yaml:"html,omitempty" json:"html,omitempty"`
+	Docx  *DOCXTemplate `yaml:"docx,omitempty" json:"docx,omitempty"`
 	// Queries run published queries under the viewer's permissions; templates
 	// read the rows as .queries.<key>.
 	Queries map[string]QuerySpec `yaml:"queries,omitempty" json:"queries,omitempty"`
 
 	tmpl *template.Template
+}
+
+// DOCXTemplate is an optional, structured Word layout. Text remains the plain
+// text fallback used by existing print formats and config packs.
+type DOCXTemplate struct {
+	Blocks []DOCXBlock `yaml:"blocks" json:"blocks"`
+}
+
+// DOCXBlock is one paragraph-like layout unit in a Word document.
+type DOCXBlock struct {
+	Type string `yaml:"type" json:"type"`
+	Text string `yaml:"text" json:"text"`
 }
 
 // Columns returns the text width for a paper value (0 for a4/unknown).
@@ -100,6 +113,28 @@ func Load(data []byte) (*Format, error) {
 	}
 	if len(f.Text) > MaxTemplateBytes || len(f.HTML) > MaxTemplateBytes {
 		return nil, invalid("template exceeds %d bytes", MaxTemplateBytes)
+	}
+	if f.Docx != nil {
+		if len(f.Docx.Blocks) == 0 || len(f.Docx.Blocks) > 100 {
+			return nil, invalid("docx.blocks must contain between 1 and 100 blocks")
+		}
+		for i, block := range f.Docx.Blocks {
+			if block.Type != "title" && block.Type != "heading" && block.Type != "paragraph" && block.Type != "field" && block.Type != "quote" && block.Type != "divider" {
+				return nil, invalid("docx.blocks[%d].type is unsupported", i)
+			}
+			if len(block.Text) > MaxTemplateBytes {
+				return nil, invalid("docx.blocks[%d].text exceeds %d bytes", i, MaxTemplateBytes)
+			}
+			if block.Type != "divider" {
+				blockTemplate, err := template.New(f.Name).Funcs(funcMap(Columns(f.Paper), Options{})).Parse(block.Text)
+				if err != nil {
+					return nil, invalid("docx.blocks[%d].text: %v", i, err)
+				}
+				if name := forbiddenIdent(blockTemplate); name != "" {
+					return nil, invalid("docx.blocks[%d].text uses function %q not allowed", i, name)
+				}
+			}
+		}
 	}
 	t, err := template.New(f.Name).Funcs(funcMap(Columns(f.Paper), Options{})).Parse(f.Text)
 	if err != nil {

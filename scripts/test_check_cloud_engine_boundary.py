@@ -26,7 +26,7 @@ class CloudEngineBoundaryTests(unittest.TestCase):
                 {
                     "from_module": "cloud",
                     "kind": "production",
-                    "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+                    "from": "github.com/senumi-systems/undakit-cloud/internal/app",
                     "to": f"{boundary.ENGINE_PREFIX}{seam}",
                 }
                 for seam in boundary.PUBLIC_SEAMS
@@ -40,7 +40,7 @@ class CloudEngineBoundaryTests(unittest.TestCase):
                 {
                     "from_module": "cloud",
                     "kind": "production",
-                    "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+                    "from": "github.com/senumi-systems/undakit-cloud/internal/app",
                     "to": f"{boundary.ENGINE_PREFIX}workflow",
                 },
                 *[
@@ -57,7 +57,7 @@ class CloudEngineBoundaryTests(unittest.TestCase):
         self.assertEqual(
             boundary.check(graph),
             [
-                "unexpected Cloud production import: github.com/senumi-systems/undakit-engine-cloud/internal/app -> Engine workflow"
+                "unexpected Cloud production import: github.com/senumi-systems/undakit-cloud/internal/app -> Engine workflow"
             ],
         )
 
@@ -67,7 +67,7 @@ class CloudEngineBoundaryTests(unittest.TestCase):
                 {
                     "from_module": "cloud",
                     "kind": "test",
-                    "from": "github.com/senumi-systems/undakit-engine-cloud/cloud",
+                    "from": "github.com/senumi-systems/undakit-cloud/cloud",
                     "to": f"{boundary.ENGINE_PREFIX}site",
                 },
                 *[

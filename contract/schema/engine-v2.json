@@ -1499,6 +1499,12 @@
           },
           "type": "array"
         },
+        "print_formats": {
+          "items": {
+            "x-open-json-value": true
+          },
+          "type": "array"
+        },
         "proposal_id": {
           "type": "string"
         },
@@ -1674,6 +1680,12 @@
           "type": "string"
         },
         "permissions": {
+          "items": {
+            "x-open-json-value": true
+          },
+          "type": "array"
+        },
+        "print_formats": {
           "items": {
             "x-open-json-value": true
           },
@@ -7844,6 +7856,12 @@
           },
           "type": "array"
         },
+        "print_formats": {
+          "items": {
+            "x-open-json-value": true
+          },
+          "type": "array"
+        },
         "proposal_id": {
           "type": "string"
         },
@@ -8019,6 +8037,12 @@
           "type": "string"
         },
         "permissions": {
+          "items": {
+            "x-open-json-value": true
+          },
+          "type": "array"
+        },
+        "print_formats": {
           "items": {
             "x-open-json-value": true
           },

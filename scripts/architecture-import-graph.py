@@ -21,7 +21,7 @@ PROJECTS = pathlib.Path(os.environ.get("UNDAKIT_PROJECTS_ROOT", ROOT.parent)).re
 DEFAULT_MODULES = [
     ("engine", ROOT, "github.com/senumi-systems/undakit-engine"),
     ("engine-sdk", ROOT / "sdk", "github.com/senumi-systems/undakit-engine/sdk"),
-    ("cloud", PROJECTS / "undakit-cloud", "github.com/senumi-systems/undakit-engine-cloud"),
+    ("cloud", PROJECTS / "undakit-cloud", "github.com/senumi-systems/undakit-cloud"),
 ]
 
 

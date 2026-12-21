@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "snapshot_date": "2026-12-20",
+  "snapshot_date": "2026-12-21",
   "release_status": "unreleased-working-tree-snapshot",
   "fixtures": [
     {
@@ -66,19 +66,19 @@
     {
       "version": "v2",
       "schema": "undakit-engine/contract/schema/engine-v2.json",
-      "schema_sha256": "8a8667ecc55545a10bcf176b643c75c98e9845d28669e38bc97d7069245120da",
+      "schema_sha256": "6c940ea03084e5a28e16362836e346f51e4f143c8f9131788ac8e47da9632bca",
       "typescript": "undakit-engine/contract/generated/engine-v2.ts",
-      "typescript_sha256": "adeb8cf80d659d6309bda2f9c1bbe7c699a7e22b30d431bbb3d2576f72240b28",
+      "typescript_sha256": "f655b9dd8f66d2c94897ca389e183aacc1632cd745a84df8c06fbcfd4302d08f",
       "studio_copy": "undakit-clients/web/src/generated/engine-v2.ts",
-      "studio_copy_sha256": "adeb8cf80d659d6309bda2f9c1bbe7c699a7e22b30d431bbb3d2576f72240b28",
+      "studio_copy_sha256": "f655b9dd8f66d2c94897ca389e183aacc1632cd745a84df8c06fbcfd4302d08f",
       "sdk_copy": "undakit-clients/sdk/src/generated/engine-v2.ts",
-      "sdk_copy_sha256": "adeb8cf80d659d6309bda2f9c1bbe7c699a7e22b30d431bbb3d2576f72240b28",
+      "sdk_copy_sha256": "f655b9dd8f66d2c94897ca389e183aacc1632cd745a84df8c06fbcfd4302d08f",
       "android_schema": "undakit-clients/mobile/app/src/main/assets/contracts/engine-v2.json",
-      "android_schema_sha256": "8a8667ecc55545a10bcf176b643c75c98e9845d28669e38bc97d7069245120da",
+      "android_schema_sha256": "6c940ea03084e5a28e16362836e346f51e4f143c8f9131788ac8e47da9632bca",
       "android_manifest": "undakit-clients/mobile/app/src/main/java/com/undakit/mobile/generated/EngineContractManifest.kt",
-      "android_manifest_sha256": "13ea839879c3dcfc6d772e7a3582b6660e338037c0a2a6eb3469d75e1c70c55e",
+      "android_manifest_sha256": "2e8e195980f71a9551506ab960b84561ef79b4eae0d498b1d8048c418b6dc91e",
       "cloud_manifest": "undakit-cloud/contract-fixtures/engine-v2-manifest.json",
-      "cloud_manifest_sha256": "7bf8ae955e53a14b6ce1ebdef4ce7819dcffe5edd6d4de1302134d3b5feaf7ae"
+      "cloud_manifest_sha256": "df722e3b05c0f9fe913b24f77c51ed73c117eeaf93b088e16f6566a19cca04db"
     }
   ]
 }

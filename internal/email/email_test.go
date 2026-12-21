@@ -2,10 +2,16 @@ package email
 
 import (
 	"bufio"
+	"bytes"
 	"context"
+	"encoding/base64"
 	"errors"
 	"fmt"
+	"io"
+	"mime"
+	"mime/multipart"
 	"net"
+	"net/mail"
 	"strings"
 	"testing"
 	"time"
@@ -243,6 +249,58 @@ func TestSend_WithPlainSMTPServer(t *testing.T) {
 		}
 	case <-time.After(5 * time.Second):
 		t.Fatal("timed out waiting for smtp server")
+	}
+}
+
+func TestBuildMessageIncludesBase64Attachment(t *testing.T) {
+	payload := []byte("report,cost\nqueue,=2+2\n")
+	message := buildMessage("sender@example.test", &Message{
+		To: []string{"reader@example.test"}, Subject: "Export ready", TextBody: "Your export is attached.",
+		Attachments: []Attachment{{Filename: "request-report.csv", ContentType: "text/csv; charset=utf-8", Data: payload}},
+	})
+	parsed, err := mail.ReadMessage(bytes.NewReader(message))
+	if err != nil {
+		t.Fatal("parse message:", err)
+	}
+	_, params, err := mime.ParseMediaType(parsed.Header.Get("Content-Type"))
+	if err != nil || params["boundary"] == "" {
+		t.Fatalf("invalid multipart content type: %q (%v)", parsed.Header.Get("Content-Type"), err)
+	}
+	mr := multipart.NewReader(parsed.Body, params["boundary"])
+	first, err := mr.NextPart()
+	if err != nil {
+		t.Fatal("read body part:", err)
+	}
+	if first.Header.Get("Content-Type") != "text/plain; charset=UTF-8" {
+		t.Fatalf("body type = %q", first.Header.Get("Content-Type"))
+	}
+	_, _ = io.Copy(io.Discard, first)
+	part, err := mr.NextPart()
+	if err != nil {
+		t.Fatal("read attachment part:", err)
+	}
+	_, disposition, err := mime.ParseMediaType(part.Header.Get("Content-Disposition"))
+	if err != nil || disposition["filename"] != "request-report.csv" {
+		t.Fatalf("attachment disposition = %q (%v)", part.Header.Get("Content-Disposition"), err)
+	}
+	if part.Header.Get("Content-Transfer-Encoding") != "base64" {
+		t.Fatalf("attachment encoding = %q", part.Header.Get("Content-Transfer-Encoding"))
+	}
+	encoded, err := io.ReadAll(part)
+	if err != nil {
+		t.Fatal("read encoded attachment:", err)
+	}
+	decoded, err := base64.StdEncoding.DecodeString(string(encoded))
+	if err != nil || !bytes.Equal(decoded, payload) {
+		t.Fatalf("decoded attachment = %q (%v)", decoded, err)
+	}
+}
+
+func TestSendRejectsUnsafeAttachmentMetadata(t *testing.T) {
+	sender := NewSender(&Config{Host: "localhost", Port: 1025, TLSMode: "plain"})
+	err := sender.Send(&Message{To: []string{"reader@example.test"}, Attachments: []Attachment{{Filename: "../secret.csv", ContentType: "text/csv", Data: []byte("x")}}})
+	if err == nil || !strings.Contains(err.Error(), "filename") {
+		t.Fatalf("Send error = %v, want invalid filename", err)
 	}
 }
 

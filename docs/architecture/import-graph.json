@@ -1,1180 +1,1174 @@
 {
   "edges": [
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/undakit-cloud",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/pack-files",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/app"
+      "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/undakit-cloud",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-audit",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/config"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/config"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/undakit-cloud",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-audit",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/envcompat"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/undakit-cloud",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-audit",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/envcompat"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/platform"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/undakit-cloud",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-audit",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/ingress"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/sitereconcile"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/undakit-cloud",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-audit",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/operator"
+      "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/undakit-cloud",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-audit",
       "from_module": "cloud",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/sdk/management"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/undakit-cloud",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-audit",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/config"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/sitereconcile"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/undakit-cloud",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/operator"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/undakit-cloud",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-audit",
       "from_module": "cloud",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/pack-files",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine/contract"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-audit",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/config"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-audit",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/envcompat"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-audit",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/platform"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-audit",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/sitereconcile"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-audit",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine/contract"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-audit",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine/sdk/management"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-audit",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/sitereconcile"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-audit",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine/contract"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-audit",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-audit",
       "from_module": "cloud",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/sdk/management"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-migrate",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-migrate",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/config"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/config"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-migrate",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-migrate",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-migrate",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-migrate",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/envcompat"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/envcompat"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/cmd/site-directory-migrate",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/site-directory-migrate",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/config"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/config"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/undakit-cloud",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aiaccess"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/app"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/undakit-cloud",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aipricing"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/config"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/undakit-cloud",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aisettings"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/undakit-cloud",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/billing"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/envcompat"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/undakit-cloud",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/catalog"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/ingress"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/undakit-cloud",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/config"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/operator"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email/compose"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/identity"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/metrics"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/notice"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/oidc"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/onboarding"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/operator"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/platform"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/sitereconcile"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/tenantclient"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine/contract"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/undakit-cloud",
       "from_module": "cloud",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/sdk/management"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/undakit-cloud",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aiaccess"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/config"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/undakit-cloud",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aipricing"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/operator"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aisettings"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/billing"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/catalog"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/config"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email/compose"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/identity"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/metrics"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/notice"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/oidc"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/operator"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/payments"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/platform"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/runtime"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/tenantclient"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+      "from": "github.com/senumi-systems/undakit-cloud/cmd/undakit-cloud",
       "from_module": "cloud",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/app",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aiaccess"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aipricing"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aisettings"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/billing"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/catalog"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/config"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email/compose"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/identity"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/messaging"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/metrics"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/notice"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/oidc"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/onboarding"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/operator"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/platform"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/provisioning"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/sitereconcile"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/tenantclient"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/sdk/management"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aiaccess"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aipricing"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aisettings"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/billing"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/catalog"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/config"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email/compose"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/identity"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/messaging"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/metrics"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/notice"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/oidc"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/operator"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/payments"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/platform"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/provisioning"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/runtime"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/tenantclient"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/app",
       "from_module": "cloud",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/sdk/management"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/billing",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/billing",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/billing",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/billing",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/payments"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/payments"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/billing",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/billing",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/billing",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/billing",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/payments"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/payments"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/catalog",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/catalog",
       "from_module": "cloud",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/catalog",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/catalog",
       "from_module": "cloud",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/config",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/config",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/config",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/config",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/oidc"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/oidc"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/config",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/config",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/operator"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/operator"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/config",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/config",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/operator"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/operator"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/controlplane",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aiaccess"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aiaccess"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/controlplane",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aipricing"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aipricing"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/controlplane",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aisettings"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aisettings"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/controlplane",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/controlplane",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/controlplane",
       "from_module": "cloud",
       "kind": "xtest",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/controlplane",
       "from_module": "cloud",
       "kind": "xtest",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/controlplane",
       "from_module": "cloud",
       "kind": "xtest",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/testutil"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/testutil"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/domain",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/domain",
       "from_module": "cloud",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/email/compose",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/email/compose",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/email/compose",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/email/compose",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/envcompat",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/envcompat",
       "from_module": "cloud",
       "kind": "xtest",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/config"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/config"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/envcompat",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/envcompat",
       "from_module": "cloud",
       "kind": "xtest",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/envcompat"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/envcompat"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/ingress",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/ingress",
       "from_module": "cloud",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/ingress",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/ingress",
       "from_module": "cloud",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/sdk/management"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/ingress",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/ingress",
       "from_module": "cloud",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/ingress",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/ingress",
       "from_module": "cloud",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/sdk/management"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aiaccess"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aiaccess"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aipricing"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aipricing"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/cache"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/cache"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email/compose"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email/compose"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/onboarding"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/onboarding"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/provisioning"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/session"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/session"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/tenantclient"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/tenantclient"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine/contract"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aipricing"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/cache"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/onboarding"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/tenantclient"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/metrics",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/metrics",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/metrics",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/catalog"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email/compose"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/identity"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/catalog"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email/compose"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/identity"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/notice",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine/contract"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/onboarding",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/payments",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/payments",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aipricing"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/cache"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/onboarding"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/provisioning"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/messaging",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/tenantclient"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/metrics",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aiaccess"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/metrics",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aipricing"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/metrics",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/aisettings"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/catalog"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/billing"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/cache"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/catalog"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/config"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email/compose"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/identity"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/provisioning"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/catalog"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email/compose"
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/identity"
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging"
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/metrics"
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email/compose"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/notice"
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/identity"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/oidc"
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/provisioning"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/notice",
       "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/onboarding"
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/operator"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/payments"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/runtime"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/session"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/tenantclient"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/onboarding",
       "from_module": "cloud",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/payments",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/payments",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aiaccess"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aipricing"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/aisettings"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/billing"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/cache"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/catalog"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/config"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email/compose"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/identity"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/messaging"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/metrics"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/notice"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/oidc"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/onboarding"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/operator"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/payments"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/provisioning"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/runtime"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/session"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/tenantclient"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
       "from_module": "cloud",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/sdk/management"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/config"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/config"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/messaging"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/messaging"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/provisioning"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/tenantclient"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/tenantclient"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
       "from_module": "cloud",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/platform",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/platform",
       "from_module": "cloud",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/sdk/management"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/billing"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/billing"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/metrics"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/metrics"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/runtime"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/runtime"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine/contract"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/billing"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/email"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/metrics"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/payments"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/runtime"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/provisioning",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine/contract"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/runtime",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/runtime",
-      "from_module": "cloud",
-      "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/tenantclient",
-      "from_module": "cloud",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/tenantclient",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
       "from_module": "cloud",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/tenantclient",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
       "from_module": "cloud",
       "kind": "test",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/billing"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/testutil",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/email"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/metrics"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/payments"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/runtime"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/provisioning",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/runtime",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/controlplane"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/testutil",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/runtime",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/tenantclient",
       "from_module": "cloud",
       "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine-cloud/internal/domain"
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/testutil",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/tenantclient",
       "from_module": "cloud",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/contract"
     },
     {
-      "from": "github.com/senumi-systems/undakit-engine-cloud/internal/testutil",
+      "from": "github.com/senumi-systems/undakit-cloud/internal/tenantclient",
+      "from_module": "cloud",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/testutil",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/controlplane"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/testutil",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-cloud/internal/domain"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/testutil",
+      "from_module": "cloud",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-cloud/internal/testutil",
       "from_module": "cloud",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/sdk/management"
-    },
-    {
-      "from": "github.com/senumi-systems/undakit-engine/cmd/undakit",
-      "from_module": "engine",
-      "kind": "production",
-      "to": "github.com/senumi-systems/undakit-engine/internal/cli"
     },
     {
       "from": "github.com/senumi-systems/undakit-engine/cmd/route-inventory",
@@ -1193,6 +1187,12 @@
       "from_module": "engine",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/internal/orm"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/cmd/undakit",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/cli"
     },
     {
       "from": "github.com/senumi-systems/undakit-engine/contract",
@@ -1247,6 +1247,18 @@
       "from_module": "engine",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/internal/doctype"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/api",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/email"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/api",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/emailjobs"
     },
     {
       "from": "github.com/senumi-systems/undakit-engine/internal/api",
@@ -1361,6 +1373,12 @@
       "from_module": "engine",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/internal/payment/mpesa"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/api",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/payment/remote"
     },
     {
       "from": "github.com/senumi-systems/undakit-engine/internal/api",
@@ -1510,6 +1528,12 @@
       "from": "github.com/senumi-systems/undakit-engine/internal/api",
       "from_module": "engine",
       "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/email"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/api",
+      "from_module": "engine",
+      "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/internal/eventstream"
     },
     {
@@ -1570,6 +1594,18 @@
       "from": "github.com/senumi-systems/undakit-engine/internal/api",
       "from_module": "engine",
       "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/payment"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/api",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/payment/remote"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/api",
+      "from_module": "engine",
+      "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/internal/plugin"
     },
     {
@@ -1619,6 +1655,12 @@
       "from_module": "engine",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/internal/script"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/api",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/secret"
     },
     {
       "from": "github.com/senumi-systems/undakit-engine/internal/api",
@@ -2047,6 +2089,210 @@
       "to": "github.com/senumi-systems/undakit-engine/internal/orm"
     },
     {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/doctype"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/kernel"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/policy"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/requests"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/workflow"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/doctype"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/policy"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/requests"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/workflow"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/application/process"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/db"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/doctype"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/engine"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/policy"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/requests"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/workflow/sqlstore"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/application/process"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/engine"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/policy"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/db"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/doctype"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/orm"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/requests/sqlstore"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/db"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/doctype"
+    },
+    {
       "from": "github.com/senumi-systems/undakit-engine/internal/application/subscriptions/engineadapter",
       "from_module": "engine",
       "kind": "production",
@@ -2321,6 +2567,12 @@
       "from_module": "engine",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/internal/application/purchasing/engineadapter"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/cli",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/engineadapter"
     },
     {
       "from": "github.com/senumi-systems/undakit-engine/internal/cli",
@@ -2671,6 +2923,36 @@
       "to": "github.com/senumi-systems/undakit-engine/internal/doctype"
     },
     {
+      "from": "github.com/senumi-systems/undakit-engine/internal/emailjobs",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/emailjobs",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/db"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/emailjobs",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/email"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/emailjobs",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/db"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/emailjobs",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/email"
+    },
+    {
       "from": "github.com/senumi-systems/undakit-engine/internal/engine",
       "from_module": "engine",
       "kind": "production",
@@ -2735,6 +3017,12 @@
       "from_module": "engine",
       "kind": "production",
       "to": "github.com/senumi-systems/undakit-engine/internal/email"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/engine",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/emailjobs"
     },
     {
       "from": "github.com/senumi-systems/undakit-engine/internal/engine",
@@ -2974,6 +3262,24 @@
       "from": "github.com/senumi-systems/undakit-engine/internal/engine",
       "from_module": "engine",
       "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/application/process"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/engine",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/engine",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/application/servicerequest/sqlstore"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/engine",
+      "from_module": "engine",
+      "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/internal/auth"
     },
     {
@@ -3094,6 +3400,12 @@
       "from": "github.com/senumi-systems/undakit-engine/internal/engine",
       "from_module": "engine",
       "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/requests"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/engine",
+      "from_module": "engine",
+      "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/internal/scheduler"
     },
     {
@@ -3143,6 +3455,12 @@
       "from_module": "engine",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/internal/workflow"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/engine",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/workflow/sqlstore"
     },
     {
       "from": "github.com/senumi-systems/undakit-engine/internal/eventbus",
@@ -3925,6 +4243,24 @@
       "to": "github.com/senumi-systems/undakit-engine/internal/payment"
     },
     {
+      "from": "github.com/senumi-systems/undakit-engine/internal/payment/remote",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/contract"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/payment/remote",
+      "from_module": "engine",
+      "kind": "production",
+      "to": "github.com/senumi-systems/undakit-engine/internal/payment"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/payment/remote",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/payment"
+    },
+    {
       "from": "github.com/senumi-systems/undakit-engine/internal/plugin",
       "from_module": "engine",
       "kind": "production",
@@ -4510,6 +4846,12 @@
       "from": "github.com/senumi-systems/undakit-engine/internal/site",
       "from_module": "engine",
       "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/policy"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/site",
+      "from_module": "engine",
+      "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/internal/print"
     },
     {
@@ -4523,6 +4865,12 @@
       "from_module": "engine",
       "kind": "test",
       "to": "github.com/senumi-systems/undakit-engine/internal/script"
+    },
+    {
+      "from": "github.com/senumi-systems/undakit-engine/internal/site",
+      "from_module": "engine",
+      "kind": "test",
+      "to": "github.com/senumi-systems/undakit-engine/internal/workflow"
     },
     {
       "from": "github.com/senumi-systems/undakit-engine/internal/tenantcurrency",
@@ -5009,12 +5357,12 @@
   "generator": "scripts/architecture-import-graph.py",
   "modules": {
     "cloud": {
-      "module_path": "github.com/senumi-systems/undakit-engine-cloud",
+      "module_path": "github.com/senumi-systems/undakit-cloud",
       "package_count": 37
     },
     "engine": {
       "module_path": "github.com/senumi-systems/undakit-engine",
-      "package_count": 79
+      "package_count": 84
     },
     "engine-sdk": {
       "module_path": "github.com/senumi-systems/undakit-engine/sdk",

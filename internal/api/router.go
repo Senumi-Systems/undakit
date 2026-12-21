@@ -917,6 +917,10 @@ func RegisterRoutesOnGroup(apiGroup *gin.RouterGroup, registry *doctype.Registry
 		resource.POST("/:doctype", handler.HandleCreate)
 		resource.GET("/:doctype/:name", handler.HandleGet)
 		resource.GET("/:doctype/:name/history", handler.HandleRecordHistory)
+		resource.POST("/:doctype/:name/email", handler.HandleEmailRecord)
+		resource.POST("/:doctype/export", handler.HandleExport)
+		resource.POST("/:doctype/:name/export", handler.HandleExport)
+		resource.GET("/:doctype/export/:id", handler.HandleExportStatus)
 		resource.PUT("/:doctype/:name", handler.HandleUpdate)
 		resource.DELETE("/:doctype/:name", handler.HandleDelete)
 	}
@@ -977,6 +981,10 @@ func RegisterRoutesOnGroup(apiGroup *gin.RouterGroup, registry *doctype.Registry
 
 	// Metric catalog, query and drill (permission-scoped per record type).
 	handler.metrics = registerMetricsRoutes(apiGroup, registry, txManager.DB, txManager.Dialect)
+	// Dashboard reports share the same Insights permission gate as metric reads.
+	reportExports := apiGroup.Group("/reports", insightsGuard(registry))
+	reportExports.POST("/export", handler.HandleReportExport)
+	reportExports.GET("/export/:id", handler.HandleExportStatus)
 }
 
 // registerScriptRoutes mounts script management (CRUD for _undakit_script).

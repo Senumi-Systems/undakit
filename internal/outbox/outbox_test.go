@@ -1,9 +1,11 @@
 package outbox
 
 import (
-	"github.com/senumi-systems/undakit-engine/internal/eventstream"
+	"strings"
 	"testing"
 	"time"
+
+	"github.com/senumi-systems/undakit-engine/internal/eventstream"
 )
 
 func TestEventTypeName(t *testing.T) {
@@ -96,7 +98,7 @@ func TestEventTypeNameAllOps(t *testing.T) {
 		if name == "" {
 			t.Errorf("EventTypeName(Customer, %q) returned empty", op)
 		}
-		if name[:5] != "undakit." {
+		if !strings.HasPrefix(name, "undakit.") {
 			t.Errorf("EventTypeName(Customer, %q) = %q, want undakit. prefix", op, name)
 		}
 	}

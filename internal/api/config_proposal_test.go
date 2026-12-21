@@ -2,6 +2,7 @@ package api
 
 import (
 	"database/sql/driver"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"net/http/httptest"
@@ -14,6 +15,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/senumi-systems/undakit-engine/contract"
 	"github.com/senumi-systems/undakit-engine/internal/doctype"
+	"github.com/senumi-systems/undakit-engine/internal/print"
 	"github.com/senumi-systems/undakit-engine/internal/workflow"
 )
 
@@ -59,6 +61,32 @@ func TestUpsertWorkflowDefinitionReplacesByStableID(t *testing.T) {
 	upsertWorkflowDefinition(snapshot, updated)
 	if len(snapshot.WorkflowDefinitions) != 2 {
 		t.Fatalf("new workflow definition was not appended: %#v", snapshot.WorkflowDefinitions)
+	}
+}
+
+func TestUpsertDraftPrintFormatsMergesByNameAndChecksRecordTarget(t *testing.T) {
+	registry := doctype.NewRegistry()
+	registry.Register(&doctype.DocType{Name: "Sale"})
+	snapshot := &doctype.ConfigSnapshot{PrintFormats: []json.RawMessage{json.RawMessage(`{"name":"receipt","for":{"record":"Sale"},"paper":"a4","text":"old"}`)}}
+	updated := json.RawMessage(`{"name":"receipt","for":{"record":"Sale"},"paper":"a4","text":"new","docx":{"blocks":[{"type":"title","text":"{{ .doc.name }}"}]}}`)
+	added := json.RawMessage(`{"name":"packing","for":{"record":"Sale"},"paper":"a4","text":"pack"}`)
+	if err := upsertDraftPrintFormats(snapshot, []json.RawMessage{updated, added}, nil, registry); err != nil {
+		t.Fatal(err)
+	}
+	if len(snapshot.PrintFormats) != 2 {
+		t.Fatalf("print format count = %d, want 2", len(snapshot.PrintFormats))
+	}
+	first, err := print.Decode(snapshot.PrintFormats[0])
+	if err != nil || first.Name != "packing" {
+		t.Fatalf("formats not stably sorted: %q, %v", first.Name, err)
+	}
+	second, err := print.Decode(snapshot.PrintFormats[1])
+	if err != nil || second.Name != "receipt" || second.Text != "new" || second.Docx == nil || len(second.Docx.Blocks) != 1 || second.Docx.Blocks[0].Type != "title" {
+		t.Fatalf("existing format not replaced: %#v, %v", second, err)
+	}
+	unknown := json.RawMessage(`{"name":"bad","for":{"record":"Secret"},"paper":"a4","text":"x"}`)
+	if err := upsertDraftPrintFormats(snapshot, []json.RawMessage{unknown}, nil, registry); err == nil {
+		t.Fatal("accepted print format for an unknown DocType")
 	}
 }
 
@@ -120,13 +148,17 @@ func TestConfigurationDraftPersistsDocTypeAndWorkflowInSameVersionedSnapshot(t *
 				return false
 			}
 			definition := snapshot.WorkflowDefinitions[0]
-			return definition.ID == "task-created" && definition.Version == 1 && definition.Trigger != nil && definition.Trigger.Table == "Task" && snapshot.Views[0].PageManifest.Metadata.Name == "task-list" && snapshot.AccessConfigPresent && len(snapshot.Roles) == 1 && snapshot.Roles[0].Name == doctype.AdminRole
+			if definition.ID != "task-created" || definition.Version != 1 || definition.Trigger == nil || definition.Trigger.Table != "Task" || snapshot.Views[0].PageManifest.Metadata.Name != "task-list" || !snapshot.AccessConfigPresent || len(snapshot.Roles) != 1 || snapshot.Roles[0].Name != doctype.AdminRole || len(snapshot.PrintFormats) != 1 {
+				return false
+			}
+			format, err := print.Decode(snapshot.PrintFormats[0])
+			return err == nil && format.Name == "task_summary" && format.For.Record == "Task" && format.Text == "{{ .doc.title }}" && format.Docx != nil && len(format.Docx.Blocks) == 1 && format.Docx.Blocks[0].Type == "title"
 		}},
 		sqlmock.AnyArg(), sqlmock.AnyArg(), "cv-base", sqlmock.AnyArg(),
 	).WillReturnResult(sqlmock.NewResult(1, 1))
 	mock.ExpectCommit()
 
-	body := `{"proposal_id":"task-app","doctypes":[{"name":"Task","module":"Operations","fields":[{"fieldname":"title","fieldtype":"Data","label":"Title"}]}],"views":[{"name":"task-list","route":"/tasks","type":"collection","layout":"single","label":"Tasks","module":"tenant.operations","source_doctype":"Task","resources":[{"id":"primary","query":"document.list","params":{"doctype":"Task"}}],"components":[],"page_manifest":{"apiVersion":"ui.undakit.dev/v1","kind":"Page","metadata":{"name":"task-list","version":"1","package":"tenant.operations","status":"draft"},"spec":{"route":"/tasks","runtime":">=2.0.0 <3.0.0","offline":"read_only","resources":[{"id":"primary","query":"document.list","params":{"doctype":"Task"}}],"layout":{"type":"single","columns":12,"children":[]}}}}],"workflow_definitions":[{"id":"task-created","version":1,"entry":"finish","trigger":{"kind":"record.created","table":"Task"},"steps":[{"id":"finish","kind":"end","end":{"outcome":"complete"}}]}]}`
+	body := `{"proposal_id":"task-app","doctypes":[{"name":"Task","module":"Operations","fields":[{"fieldname":"title","fieldtype":"Data","label":"Title"}]}],"views":[{"name":"task-list","route":"/tasks","type":"collection","layout":"single","label":"Tasks","module":"tenant.operations","source_doctype":"Task","resources":[{"id":"primary","query":"document.list","params":{"doctype":"Task"}}],"components":[],"page_manifest":{"apiVersion":"ui.undakit.dev/v1","kind":"Page","metadata":{"name":"task-list","version":"1","package":"tenant.operations","status":"draft"},"spec":{"route":"/tasks","runtime":">=2.0.0 <3.0.0","offline":"read_only","resources":[{"id":"primary","query":"document.list","params":{"doctype":"Task"}}],"layout":{"type":"single","columns":12,"children":[]}}}}],"workflow_definitions":[{"id":"task-created","version":1,"entry":"finish","trigger":{"kind":"record.created","table":"Task"},"steps":[{"id":"finish","kind":"end","end":{"outcome":"complete"}}]}],"print_formats":[{"name":"task_summary","for":{"record":"Task"},"paper":"a4","text":"{{ .doc.title }}","docx":{"blocks":[{"type":"title","text":"{{ .doc.title }}"}]}}]}`
 	recorder := httptest.NewRecorder()
 	ctx, _ := gin.CreateTestContext(recorder)
 	ctx.Request = httptest.NewRequest(http.MethodPost, "/api/system/config/drafts", strings.NewReader(body))

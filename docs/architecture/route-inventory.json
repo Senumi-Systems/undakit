@@ -249,6 +249,11 @@
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentGet-fm"
     },
     {
+      "method": "POST",
+      "path": "/api/payments/links",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentLinkCreate-fm"
+    },
+    {
       "method": "GET",
       "path": "/api/print-formats",
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.RegisterRoutesOnGroup.NewPrintListHandler.func3"
@@ -279,6 +284,16 @@
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicGet-fm"
     },
     {
+      "method": "POST",
+      "path": "/api/reports/export",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleReportExport-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/export/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExportStatus-fm"
+    },
+    {
       "method": "GET",
       "path": "/api/resource/:doctype",
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleList-fm"
@@ -304,9 +319,29 @@
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUpdate-fm"
     },
     {
+      "method": "POST",
+      "path": "/api/resource/:doctype/:name/email",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleEmailRecord-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/resource/:doctype/:name/export",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExport-fm"
+    },
+    {
       "method": "GET",
       "path": "/api/resource/:doctype/:name/history",
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleRecordHistory-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/resource/:doctype/export",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExport-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/resource/:doctype/export/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExportStatus-fm"
     },
     {
       "method": "GET",
@@ -492,6 +527,16 @@
       "method": "GET",
       "path": "/api/system/doctypes",
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypes-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/email/provider",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleEmailProviderStatus-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/email/test",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleEmailProviderTest-fm"
     },
     {
       "method": "GET",
@@ -994,6 +1039,11 @@
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentGet-fm"
     },
     {
+      "method": "POST",
+      "path": "/api/v1/payments/links",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentLinkCreate-fm"
+    },
+    {
       "method": "GET",
       "path": "/api/v1/print-formats",
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.RegisterRoutesOnGroup.NewPrintListHandler.func3"
@@ -1024,6 +1074,16 @@
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePublicGet-fm"
     },
     {
+      "method": "POST",
+      "path": "/api/v1/reports/export",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleReportExport-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reports/export/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExportStatus-fm"
+    },
+    {
       "method": "GET",
       "path": "/api/v1/resource/:doctype",
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleList-fm"
@@ -1049,9 +1109,29 @@
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleUpdate-fm"
     },
     {
+      "method": "POST",
+      "path": "/api/v1/resource/:doctype/:name/email",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleEmailRecord-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/resource/:doctype/:name/export",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExport-fm"
+    },
+    {
       "method": "GET",
       "path": "/api/v1/resource/:doctype/:name/history",
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleRecordHistory-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/resource/:doctype/export",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExport-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/resource/:doctype/export/:id",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleExportStatus-fm"
     },
     {
       "method": "GET",
@@ -1237,6 +1317,16 @@
       "method": "GET",
       "path": "/api/v1/system/doctypes",
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleSystemDoctypes-fm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/email/provider",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleEmailProviderStatus-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/email/test",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleEmailProviderTest-fm"
     },
     {
       "method": "GET",
@@ -1475,6 +1565,11 @@
     },
     {
       "method": "POST",
+      "path": "/api/v1/webhooks/payment-service",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentServiceCallback-fm"
+    },
+    {
+      "method": "POST",
       "path": "/api/v1/webhooks/payments/:provider/:token",
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentCallback-fm"
     },
@@ -1537,6 +1632,11 @@
       "method": "POST",
       "path": "/api/webhooks/mpesa/stk/:token",
       "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandleMPesaSTKCallback-fm"
+    },
+    {
+      "method": "POST",
+      "path": "/api/webhooks/payment-service",
+      "handler": "github.com/senumi-systems/undakit-engine/internal/api.(*Handler).HandlePaymentServiceCallback-fm"
     },
     {
       "method": "POST",

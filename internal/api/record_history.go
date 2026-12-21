@@ -25,6 +25,7 @@ type RecordHistoryEntry struct {
 	Action    string                     `json:"action"`
 	CreatedAt string                     `json:"created_at"`
 	Summary   string                     `json:"summary,omitempty"`
+	Recipient string                     `json:"recipient,omitempty"`
 	Comment   string                     `json:"comment,omitempty"`
 	Changes   []RecordHistoryFieldChange `json:"changes"`
 }
@@ -75,12 +76,13 @@ func (h *Handler) HandleRecordHistory(c *gin.Context) {
 		limit = 100
 	}
 	database := h.siteTx(c).DB
-	query := `SELECT a.actor_user, a.command_name, a.created_at, h.changes_json
+	query := `SELECT a.actor_user, a.command_name, a.created_at, h.changes_json, a.status
 		FROM _undakit_operation_audit a
 		LEFT JOIN _undakit_record_history h ON h.site = a.site AND h.operation_id = a.operation_id
 			AND h.doctype = a.doctype AND h.doc_name = a.doc_name
-		WHERE a.site = ? AND a.doctype = ? AND a.doc_name = ? AND a.status = 'completed'
-		AND a.command_name IN ('record.create', 'record.update', 'record.delete')
+		WHERE a.site = ? AND a.doctype = ? AND a.doc_name = ?
+		AND ((a.status = 'completed' AND a.command_name IN ('record.create', 'record.update', 'record.delete'))
+			OR (a.command_name = 'record.email.send' AND a.status IN ('completed', 'failed')))
 		ORDER BY a.created_at DESC LIMIT ?`
 	rows, err := database.Query(db.Rebind(h.siteDialect(c), query), c.GetString("site_name"), dt.Name, docName, limit)
 	if err != nil {
@@ -100,7 +102,8 @@ func (h *Handler) HandleRecordHistory(c *gin.Context) {
 		var command string
 		var createdAt sql.NullString
 		var changesJSON sql.NullString
-		if err := rows.Scan(&entry.Actor, &command, &createdAt, &changesJSON); err != nil {
+		var status string
+		if err := rows.Scan(&entry.Actor, &command, &createdAt, &changesJSON, &status); err != nil {
 			internalError(c, "record history scan failed", err)
 			return
 		}
@@ -111,12 +114,34 @@ func (h *Handler) HandleRecordHistory(c *gin.Context) {
 			entry.Action = "updated"
 		case "record.delete":
 			entry.Action = "deleted"
+		case "record.email.send":
+			if changesJSON.Valid {
+				var metadata emailRecordHistoryMetadata
+				if err := json.Unmarshal([]byte(changesJSON.String), &metadata); err != nil {
+					internalError(c, "record email history decode failed", err)
+					return
+				}
+				entry.Recipient = metadata.Recipient
+			}
+			if status == "completed" {
+				entry.Action = "emailed"
+				entry.Summary = "Sent via email successfully"
+			} else {
+				entry.Action = "email_failed"
+				entry.Summary = "Email delivery failed"
+			}
+			if entry.Recipient != "" {
+				entry.Summary = strings.TrimSuffix(entry.Summary, " successfully") + " to " + entry.Recipient
+				if status == "completed" {
+					entry.Summary += " successfully"
+				}
+			}
 		}
 		if createdAt.Valid {
 			entry.CreatedAt = createdAt.String
 		}
 		entry.Changes = make([]RecordHistoryFieldChange, 0)
-		if changesJSON.Valid {
+		if changesJSON.Valid && command != "record.email.send" {
 			var stored []kernel.RecordFieldChange
 			if err := json.Unmarshal([]byte(changesJSON.String), &stored); err != nil {
 				internalError(c, "record history decode failed", err)

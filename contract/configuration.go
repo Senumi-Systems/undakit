@@ -67,6 +67,8 @@ type ConfigurationCandidateV2 struct {
 	// V2 workflow definitions use the same strict decoder as package imports.
 	//contract:json
 	WorkflowDefinitions []json.RawMessage `json:"workflow_definitions,omitempty"`
+	//contract:json
+	PrintFormats []json.RawMessage `json:"print_formats,omitempty"`
 	//contract:maxItems=512
 	PublishedBindings []ConfigurationSurfaceBinding `json:"published_bindings,omitempty"`
 }
@@ -218,6 +220,8 @@ type ConfigurationDraftV2 struct {
 	ScheduledJobs []ScheduledJobDefinition `json:"scheduled_jobs,omitempty"`
 	//contract:json
 	WorkflowDefinitions []json.RawMessage `json:"workflow_definitions,omitempty"`
+	//contract:json
+	PrintFormats []json.RawMessage `json:"print_formats,omitempty"`
 	//contract:maxItems=512
 	PublishedBindings []ConfigurationSurfaceBinding `json:"published_bindings,omitempty"`
 }

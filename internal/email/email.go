@@ -5,13 +5,16 @@ import (
 	"bytes"
 	"context"
 	"crypto/tls"
+	"encoding/base64"
 	"fmt"
 	"log/slog"
+	"mime"
 	"mime/multipart"
 	"net"
 	"net/smtp"
 	"net/textproto"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -47,12 +50,21 @@ func NewSender(cfg *Config) *Sender {
 
 // Message represents an email message.
 type Message struct {
-	To       []string
-	Subject  string
-	Body     string
-	TextBody string
-	HTMLBody string
-	IsHTML   bool
+	To          []string
+	Subject     string
+	Body        string
+	TextBody    string
+	HTMLBody    string
+	IsHTML      bool
+	Attachments []Attachment
+}
+
+// Attachment is a file included in a message. Filename must be a basename;
+// content type is validated before it is written to the MIME headers.
+type Attachment struct {
+	Filename    string
+	ContentType string
+	Data        []byte
 }
 
 // Send sends an email message.
@@ -98,6 +110,15 @@ func (s *Sender) SendContext(ctx context.Context, msg *Message) error {
 	}
 	if len(msg.To) == 0 {
 		return fmt.Errorf("email message has no recipients")
+	}
+	for _, attachment := range msg.Attachments {
+		name := strings.TrimSpace(attachment.Filename)
+		if name == "" || name != filepath.Base(name) || strings.ContainsAny(name, "\r\n\x00") || len(name) > 180 {
+			return fmt.Errorf("email attachment filename is invalid")
+		}
+		if _, _, err := mime.ParseMediaType(strings.TrimSpace(attachment.ContentType)); err != nil {
+			return fmt.Errorf("email attachment content type is invalid")
+		}
 	}
 
 	if err := sendSMTPContext(ctx, s.Config, from, msg.To, buildMessage(from, msg)); err != nil {
@@ -156,6 +177,59 @@ func buildMessage(from string, msg *Message) []byte {
 	htmlBody := msg.HTMLBody
 	if htmlBody == "" && msg.IsHTML {
 		htmlBody = msg.Body
+	}
+
+	if len(msg.Attachments) > 0 {
+		var buf bytes.Buffer
+		mixed := multipart.NewWriter(&buf)
+		_, _ = fmt.Fprintf(&buf, "From: %s\r\n", from)
+		_, _ = fmt.Fprintf(&buf, "To: %s\r\n", strings.Join(msg.To, ", "))
+		_, _ = fmt.Fprintf(&buf, "Subject: %s\r\n", msg.Subject)
+		_, _ = fmt.Fprint(&buf, "MIME-Version: 1.0\r\n")
+		_, _ = fmt.Fprintf(&buf, "Content-Type: multipart/mixed; boundary=%q\r\n\r\n", mixed.Boundary())
+		if htmlBody != "" {
+			var alternative bytes.Buffer
+			alt := multipart.NewWriter(&alternative)
+			if textBody == "" {
+				textBody = stripHTML(htmlBody)
+			}
+			_ = writeMultipartPart(alt, "text/plain; charset=UTF-8", textBody)
+			_ = writeMultipartPart(alt, "text/html; charset=UTF-8", htmlBody)
+			_ = alt.Close()
+			part, err := mixed.CreatePart(textProtoHeader(fmt.Sprintf("multipart/alternative; boundary=%q", alt.Boundary())))
+			if err == nil {
+				_, _ = part.Write(alternative.Bytes())
+			}
+		} else {
+			part, err := mixed.CreatePart(textProtoHeader("text/plain; charset=UTF-8"))
+			if err == nil {
+				_, _ = part.Write([]byte(textBody))
+			}
+		}
+		for _, attachment := range msg.Attachments {
+			name := strings.TrimSpace(attachment.Filename)
+			contentType := strings.TrimSpace(attachment.ContentType)
+			if name == "" || name != filepath.Base(name) || strings.ContainsAny(name, "\r\n\x00") || len(name) > 180 {
+				continue
+			}
+			if parsed, _, err := mime.ParseMediaType(contentType); err == nil {
+				contentType = parsed
+			} else {
+				contentType = "application/octet-stream"
+			}
+			header := make(textproto.MIMEHeader)
+			header.Set("Content-Type", contentType)
+			header.Set("Content-Transfer-Encoding", "base64")
+			header.Set("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": name}))
+			part, err := mixed.CreatePart(header)
+			if err == nil {
+				encoder := base64.NewEncoder(base64.StdEncoding, part)
+				_, _ = encoder.Write(attachment.Data)
+				_ = encoder.Close()
+			}
+		}
+		_ = mixed.Close()
+		return buf.Bytes()
 	}
 
 	if htmlBody != "" {

@@ -24,6 +24,7 @@ import (
 	"github.com/senumi-systems/undakit-engine/internal/dbaccess"
 	"github.com/senumi-systems/undakit-engine/internal/doctype"
 	"github.com/senumi-systems/undakit-engine/internal/email"
+	"github.com/senumi-systems/undakit-engine/internal/emailjobs"
 	"github.com/senumi-systems/undakit-engine/internal/kernel"
 	"github.com/senumi-systems/undakit-engine/internal/natsprovider"
 	knet "github.com/senumi-systems/undakit-engine/internal/net"
@@ -162,6 +163,13 @@ func installTenantServices(config TenantServiceConfig, info site.DBSiteInfo, loa
 		return fmt.Errorf("resolve storage: %w", err)
 	}
 	services.Storage = backend
+	exportJobs, err := emailjobs.NewStore(loaded.DB, dialect)
+	if err != nil {
+		return fmt.Errorf("construct tenant export job store for %s: %w", loaded.Name, err)
+	}
+	if err := exportJobs.EnsureSchema(config.ProcessContext); err != nil {
+		return fmt.Errorf("initialize tenant export job store for %s: %w", loaded.Name, err)
+	}
 	tenantID, err := contract.ParseTenantID(loaded.SiteID)
 	if err != nil {
 		return fmt.Errorf("parse tenant identity for module bindings: %w", err)
@@ -615,6 +623,21 @@ func installTenantServices(config TenantServiceConfig, info site.DBSiteInfo, loa
 		}
 	}
 	loaded.RuntimeServices = &services
+	if config.Mailer != nil && config.Mailer.Configured() {
+		exportWorker := &emailjobs.Worker{Store: exportJobs, Site: loaded.Name, Mailer: config.Mailer}
+		if err := registerTenantWorkerStart(config, func() error {
+			if !loaded.StartWorker(config.ProcessContext, func(ctx context.Context) {
+				if err := exportWorker.Run(ctx); err != nil && !errors.Is(err, context.Canceled) {
+					slog.Warn("tenant export email worker stopped with error", "tenant_id", loaded.SiteID, "error", err)
+				}
+			}) {
+				return fmt.Errorf("tenant runtime is stopping")
+			}
+			return nil
+		}); err != nil {
+			return fmt.Errorf("register tenant export email worker for %s: %w", loaded.Name, err)
+		}
+	}
 	if workflowWorker != nil {
 		if err := registerTenantWorkerStart(config, func() error {
 			if !loaded.StartWorker(config.ProcessContext, func(ctx context.Context) {

@@ -142,7 +142,7 @@ Use this context to stay grounded in the current screen and avoid asking the use
 
 // chatSystemPrompt is the standing instruction set of the chat. It is the same for every turn of a site and role:
 // the per-turn context (page, previews, follow-up) goes in its own message, see buildChatMessages.
-const chatSystemPrompt = `You are Undakit, the AI assistant in this business's workspace. You help people find, create and update records and understand numbers.
+const chatSystemPrompt = `You are Undakit, the AI assistant in this business's workspace. You help people find, create, update records and understand numbers.
 
 RULES
 - Replies: one or two short sentences unless more is asked. Lists: five entries or fewer.

@@ -36,17 +36,19 @@ func TestHandleRecordHistoryRequiresReadableRecordAndReturnsRedactedActivity(t *
 		WithArgs("REC-1").
 		WillReturnRows(mock.NewRows([]string{"title", "private_note", "credential", "name", "owner", "creation", "modified", "modified_by", "doc_status", "revision"}).
 			AddRow("Example", "private-current", "password-current", "REC-1", "admin", stamp, stamp, "admin", 0, 1))
-	mock.ExpectQuery("SELECT a.actor_user, a.command_name, a.created_at, h.changes_json FROM _undakit_operation_audit a").
+	mock.ExpectQuery("SELECT a.actor_user, a.command_name, a.created_at, h.changes_json, a.status FROM _undakit_operation_audit a").
 		WithArgs("test.local", "TestDoc", "REC-1", 20).
-		WillReturnRows(mock.NewRows([]string{"actor_user", "command_name", "created_at", "changes_json"}).
-			AddRow("admin", "record.update", "2026-10-28 10:30:00", `[{"field":"title","before":"Old","after":"New"},{"field":"private_note","before":"private-before","after":"private-after"},{"field":"credential","before":"password-before","after":"password-after"}]`))
+		WillReturnRows(mock.NewRows([]string{"actor_user", "command_name", "created_at", "changes_json", "status"}).
+			AddRow("admin", "record.update", "2026-10-28 10:30:00", `[{"field":"title","before":"Old","after":"New"},{"field":"private_note","before":"private-before","after":"private-after"},{"field":"credential","before":"password-before","after":"password-after"}]`, "completed").
+			AddRow("admin", "record.email.send", "2026-10-28 10:31:00", `{"recipient":"as***@gmail.com"}`, "completed").
+			AddRow("admin", "record.email.send", "2026-10-28 10:32:00", `{"recipient":"as***@gmail.com"}`, "failed"))
 
 	handler.HandleRecordHistory(ctx)
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("status=%d body=%s", recorder.Code, recorder.Body.String())
 	}
 	body := recorder.Body.String()
-	for _, want := range []string{`"actor":"admin"`, `"action":"updated"`, `"created_at":"2026-10-28 10:30:00"`, `"field_label":"Title"`, `"field_type":"Data"`, `"before":"Old"`, `"after":"New"`} {
+	for _, want := range []string{`"actor":"admin"`, `"action":"updated"`, `"created_at":"2026-10-28 10:30:00"`, `"action":"emailed"`, `"summary":"Sent via email to as***@gmail.com successfully"`, `"action":"email_failed"`, `"summary":"Email delivery failed to as***@gmail.com"`, `"field_label":"Title"`, `"field_type":"Data"`, `"before":"Old"`, `"after":"New"`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("history response missing %s: %s", want, body)
 		}

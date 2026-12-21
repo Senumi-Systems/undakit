@@ -55,11 +55,12 @@ func TestPrintEndpoint(t *testing.T) {
 		{"forbidden", rec, ErrPrintForbidden, "/p/a?record=Sale&name=S-1", 403, "print.forbidden"},
 		{"not found", rec, ErrPrintNotFound, "/p/a?record=Sale&name=S-1", 404, "print.not_found"},
 		{"target mismatch", rec, nil, "/p/a?record=Other&name=S-1", 400, "print.target_mismatch"},
-		{"bad format", rec, nil, "/p/a?record=Sale&name=S-1&as=docx", 400, "print.format_unsupported"},
+		{"bad format", rec, nil, "/p/a?record=Sale&name=S-1&as=xlsx", 400, "print.format_unsupported"},
 		{"html record", rec, nil, "/p/a?record=Sale&name=S-1&as=html", 200, "<pre>Shop Tea</pre>"},
 		{"html receipt", op, nil, "/p/b?operation_ref=pos~pos.sales~record_sale&execution_id=e1&as=html", 200, "<pre>R1 Doc</pre>"},
 		{"pdf record", rec, nil, "/p/a?record=Sale&name=S-1&as=pdf", 200, "%PDF-"},
 		{"pdf receipt", op, nil, "/p/b?operation_ref=pos~pos.sales~record_sale&execution_id=e1&as=pdf", 200, "%PDF-"},
+		{"docx record", rec, nil, "/p/a?record=Sale&name=S-1&as=docx", 200, "PK"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -90,7 +91,7 @@ func TestPrintMetaEndpoints(t *testing.T) {
 		status    int
 		body      string
 	}{
-		{"get", "/m/a", nil, 200, `"paper":"thermal_58","columns":32,"formats":["text","html","pdf"]`},
+		{"get", "/m/a", nil, 200, `"paper":"thermal_58","columns":32,"formats":["text","html","pdf","docx"]`},
 		{"get denied", "/m/a", ErrPrintForbidden, 403, "print.forbidden"},
 		{"list", "/m?record=Sale", nil, 200, `"total":1`},
 		{"list filtered out", "/m?record=Other", nil, 200, `"total":0`},

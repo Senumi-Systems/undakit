@@ -2620,6 +2620,8 @@ func RegisterSystemRoutes(apiGroup *gin.RouterGroup, handler *Handler) {
 		admin.GET("/config/versions/:id/snapshot", handler.HandleConfigVersionSnapshot)
 		admin.POST("/config/import", handler.HandleConfigImport)
 		admin.POST("/config/drafts", handler.HandleConfigurationDraft)
+		admin.GET("/email/provider", handler.HandleEmailProviderStatus)
+		admin.POST("/email/test", handler.HandleEmailProviderTest)
 
 		admin.GET("/roles", handler.HandleSystemRoles)
 		admin.POST("/roles", handler.HandleSystemRoleCreate)

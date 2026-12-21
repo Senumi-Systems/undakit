@@ -21,7 +21,7 @@ func TestChatSystemPromptIsShortAndBranded(t *testing.T) {
 	if !strings.Contains(prompt, "Undakit") {
 		t.Error("system prompt does not name Undakit")
 	}
-	if strings.Contains(prompt, "Undakit") {
+	if regexp.MustCompile(`(?i)\b(kora|kigae|zana)\b`).MatchString(prompt) {
 		t.Error("system prompt still names the old brand")
 	}
 }

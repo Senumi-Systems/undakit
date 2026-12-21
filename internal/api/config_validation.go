@@ -391,6 +391,7 @@ func decodeDraftConfigurationRequest(c *gin.Context) (DraftConfigurationRequest,
 		ConversationID: wire.ConversationID, BaseConfigVersionID: wire.BaseConfigVersionID,
 		CreatedBy:         wire.CreatedBy,
 		ScheduledJobs:     wire.ScheduledJobs,
+		PrintFormats:      append([]json.RawMessage(nil), wire.PrintFormats...),
 		PublishedBindings: append([]contract.ConfigurationSurfaceBinding(nil), wire.PublishedBindings...),
 	}
 	for i, raw := range wire.WorkflowDefinitions {
