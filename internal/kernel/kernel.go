@@ -58,9 +58,10 @@ const (
 // validated against the doctype definition before execution; invalid shapes
 // produce typed ValidationError lists, never silent acceptance.
 type RecordCreatePayload struct {
-	Doctype     string          `json:"doctype"`
-	Data        json.RawMessage `json:"data"`
-	PublicRoute string          `json:"public_route,omitempty"`
+	Doctype      string          `json:"doctype"`
+	Data         json.RawMessage `json:"data"`
+	PublicRoute  string          `json:"public_route,omitempty"`
+	FormRevision uint64          `json:"form_revision,omitempty"`
 }
 
 // RecordMutationBundlePayload creates and updates a small set of related

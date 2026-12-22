@@ -109,6 +109,74 @@ func TestCloudHandoffRejectsCloudTenantMismatchWithoutSession(t *testing.T) {
 	}
 }
 
+func TestCloudHandoffRedeemsHojaAudience(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	cloud := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var request map[string]string
+		if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
+			t.Error(err)
+		}
+		if request["audience"] != "hoja" || request["tenant_id"] != "tenant-1" {
+			t.Errorf("Cloud redemption request = %#v", request)
+		}
+		_, _ = w.Write([]byte(`{"user_id":"usr_stable","tenant_id":"tenant-1","audience":"hoja"}`))
+	}))
+	defer cloud.Close()
+	db, mock, err := sqlmock.New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	mock.ExpectQuery(`SELECT name,email,full_name,enabled,COALESCE\(roles,''\) FROM _undakit_user WHERE site=\? AND name=\?`).
+		WithArgs("tenant-host", "usr_stable").WillReturnRows(sqlmock.NewRows([]string{"name", "email", "full_name", "enabled", "roles"}).AddRow("usr_stable", "a@example.test", "A User", true, "Administrator"))
+	mock.ExpectExec(`INSERT INTO _undakit_session`).WillReturnResult(sqlmock.NewResult(1, 1))
+	router := gin.New()
+	router.Use(func(c *gin.Context) { c.Set("site_id", "tenant-1"); c.Set("site_name", "tenant-host"); c.Next() })
+	if err := RegisterCloudHandoffRoute(router, NewSessionManager(db), db, CloudHandoffConfig{RedeemURL: cloud.URL, ServiceToken: "token"}); err != nil {
+		t.Fatal(err)
+	}
+	recorder := httptest.NewRecorder()
+	router.ServeHTTP(recorder, httptest.NewRequest(http.MethodPost, "/api/auth/cloud/handoff", strings.NewReader(`{"code":"opaque-code","audience":"hoja"}`)))
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status %d: %s", recorder.Code, recorder.Body.String())
+	}
+	if err := mock.ExpectationsWereMet(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCloudHandoffRejectsUnsupportedAudienceAndCloudAudienceMismatch(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	for _, tt := range []struct {
+		name, requestAudience, cloudAudience string
+		wantStatus                           int
+	}{
+		{name: "unsupported request", requestAudience: "other-app", wantStatus: http.StatusBadRequest},
+		{name: "cloud audience mismatch", requestAudience: "hoja", cloudAudience: "studio", wantStatus: http.StatusUnauthorized},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			cloud := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+				_, _ = w.Write([]byte(`{"user_id":"usr_stable","tenant_id":"tenant-1","audience":"` + tt.cloudAudience + `"}`))
+			}))
+			defer cloud.Close()
+			router := gin.New()
+			router.Use(func(c *gin.Context) { c.Set("site_id", "tenant-1"); c.Set("site_name", "tenant-host"); c.Next() })
+			if err := RegisterCloudHandoffRoute(router, NewSessionManager(nil), nil, CloudHandoffConfig{RedeemURL: cloud.URL, ServiceToken: "token"}); err != nil {
+				t.Fatal(err)
+			}
+			body := `{"code":"opaque-code","audience":"` + tt.requestAudience + `"}`
+			recorder := httptest.NewRecorder()
+			router.ServeHTTP(recorder, httptest.NewRequest(http.MethodPost, "/api/auth/cloud/handoff", strings.NewReader(body)))
+			if recorder.Code != tt.wantStatus {
+				t.Fatalf("status %d, want %d: %s", recorder.Code, tt.wantStatus, recorder.Body.String())
+			}
+			if recorder.Header().Get("Set-Cookie") != "" {
+				t.Fatalf("unexpected session cookie %q", recorder.Header().Get("Set-Cookie"))
+			}
+		})
+	}
+}
+
 func captureHandoffLogs(t *testing.T) *bytes.Buffer {
 	t.Helper()
 	var buf bytes.Buffer

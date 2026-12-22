@@ -3,6 +3,20 @@ package db
 // ExtensibilityTablesMySQL returns MySQL-specific extensibility DDL.
 func ExtensibilityTablesMySQL() []string {
 	return append([]string{
+		`CREATE TABLE IF NOT EXISTS _undakit_form_response (
+			id VARCHAR(64) PRIMARY KEY, site VARCHAR(140) NOT NULL, form_name VARCHAR(140) NOT NULL,
+			route VARCHAR(512) NOT NULL, form_version BIGINT NOT NULL DEFAULT 0, answers JSON NOT NULL,
+			created_at DATETIME(6) NOT NULL, INDEX idx_form_response_form (site,form_name,created_at,id)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+		`CREATE TABLE IF NOT EXISTS _undakit_form_analytics_receipt (
+			site VARCHAR(140) NOT NULL, route VARCHAR(512) NOT NULL, event_hash CHAR(64) NOT NULL,
+			expires_at DATETIME(6) NOT NULL, PRIMARY KEY (site, route, event_hash), INDEX idx_form_analytics_receipt_expiry (expires_at)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+		`CREATE TABLE IF NOT EXISTS _undakit_form_analytics_daily (
+			site VARCHAR(140) NOT NULL, route VARCHAR(512) NOT NULL, form_version CHAR(64) NOT NULL,
+			event_type VARCHAR(16) NOT NULL, event_day CHAR(10) NOT NULL, event_count BIGINT NOT NULL DEFAULT 0,
+			PRIMARY KEY (site, route, form_version, event_type, event_day), INDEX idx_form_analytics_daily_day (site, route, event_day)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 		`CREATE TABLE IF NOT EXISTS _undakit_script (
 			name VARCHAR(140) PRIMARY KEY,
 			site VARCHAR(140) NOT NULL DEFAULT '',
@@ -149,6 +163,23 @@ func channelSessionTablesMySQL() []string {
 // ExtensibilityTablesPostgres returns PostgreSQL-specific system DDL.
 func ExtensibilityTablesPostgres() []string {
 	return append([]string{
+		`CREATE TABLE IF NOT EXISTS _undakit_form_response (
+			id VARCHAR(64) PRIMARY KEY, site VARCHAR(140) NOT NULL, form_name VARCHAR(140) NOT NULL,
+			route VARCHAR(512) NOT NULL, form_version BIGINT NOT NULL DEFAULT 0, answers JSONB NOT NULL,
+			created_at TIMESTAMPTZ NOT NULL
+		)`,
+		`CREATE INDEX IF NOT EXISTS idx_form_response_form ON _undakit_form_response (site,form_name,created_at,id)`,
+		`CREATE TABLE IF NOT EXISTS _undakit_form_analytics_receipt (
+			site VARCHAR(140) NOT NULL, route VARCHAR(512) NOT NULL, event_hash CHAR(64) NOT NULL,
+			expires_at TIMESTAMPTZ NOT NULL, PRIMARY KEY (site, route, event_hash)
+		)`,
+		`CREATE INDEX IF NOT EXISTS idx_form_analytics_receipt_expiry ON _undakit_form_analytics_receipt (expires_at)`,
+		`CREATE TABLE IF NOT EXISTS _undakit_form_analytics_daily (
+			site VARCHAR(140) NOT NULL, route VARCHAR(512) NOT NULL, form_version CHAR(64) NOT NULL,
+			event_type VARCHAR(16) NOT NULL, event_day CHAR(10) NOT NULL, event_count BIGINT NOT NULL DEFAULT 0,
+			PRIMARY KEY (site, route, form_version, event_type, event_day)
+		)`,
+		`CREATE INDEX IF NOT EXISTS idx_form_analytics_daily_day ON _undakit_form_analytics_daily (site, route, event_day)`,
 		`CREATE TABLE IF NOT EXISTS _undakit_script (
 			name VARCHAR(140) PRIMARY KEY, site VARCHAR(140) NOT NULL DEFAULT '',
 			script_type VARCHAR(50) NOT NULL DEFAULT 'doc_event', doctype VARCHAR(140) NOT NULL DEFAULT '',
@@ -232,6 +263,23 @@ func ExtensibilityTablesPostgres() []string {
 // ExtensibilityTablesLibSQL returns LibSQL-compatible extensibility DDL.
 func ExtensibilityTablesLibSQL() []string {
 	return []string{
+		`CREATE TABLE IF NOT EXISTS _undakit_form_response (
+			id TEXT PRIMARY KEY, site TEXT NOT NULL, form_name TEXT NOT NULL,
+			route TEXT NOT NULL, form_version INTEGER NOT NULL DEFAULT 0, answers TEXT NOT NULL,
+			created_at TEXT NOT NULL
+		)`,
+		`CREATE INDEX IF NOT EXISTS idx_form_response_form ON _undakit_form_response (site,form_name,created_at,id)`,
+		`CREATE TABLE IF NOT EXISTS _undakit_form_analytics_receipt (
+			site TEXT NOT NULL, route TEXT NOT NULL, event_hash TEXT NOT NULL,
+			expires_at TEXT NOT NULL, PRIMARY KEY (site, route, event_hash)
+		)`,
+		`CREATE INDEX IF NOT EXISTS idx_form_analytics_receipt_expiry ON _undakit_form_analytics_receipt (expires_at)`,
+		`CREATE TABLE IF NOT EXISTS _undakit_form_analytics_daily (
+			site TEXT NOT NULL, route TEXT NOT NULL, form_version TEXT NOT NULL,
+			event_type TEXT NOT NULL, event_day TEXT NOT NULL, event_count INTEGER NOT NULL DEFAULT 0,
+			PRIMARY KEY (site, route, form_version, event_type, event_day)
+		)`,
+		`CREATE INDEX IF NOT EXISTS idx_form_analytics_daily_day ON _undakit_form_analytics_daily (site, route, event_day)`,
 		`CREATE TABLE IF NOT EXISTS _undakit_analytics_metric (
 			name TEXT NOT NULL, label TEXT NOT NULL DEFAULT '', type TEXT NOT NULL DEFAULT '',
 			doctype TEXT NOT NULL DEFAULT '', field_name TEXT NOT NULL DEFAULT '',

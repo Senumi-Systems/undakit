@@ -2579,6 +2579,8 @@ func RegisterSystemRoutes(apiGroup *gin.RouterGroup, handler *Handler) {
 		// Schema and workspace reads every signed-in user needs to render forms.
 		system.GET("/doctype/:doctype", handler.HandleSystemDoctype)
 		system.GET("/doctypes", handler.HandleSystemDoctypes)
+		system.GET("/views", handler.HandleSystemViews)
+		system.GET("/views/:name", handler.HandleSystemView)
 		system.GET("/graph", handler.HandleSystemGraph)
 		system.GET("/doctype/:doctype/references", handler.HandleSystemDoctypeReferences)
 		system.GET("/navigation", handler.HandleSystemNavigation)
@@ -2601,9 +2603,14 @@ func RegisterSystemRoutes(apiGroup *gin.RouterGroup, handler *Handler) {
 	admin := apiGroup.Group("/system", adminOnly())
 	{
 		admin.GET("/audit", handler.HandleSystemAudit)
+		admin.GET("/forms/analytics", handler.HandleSystemFormAnalytics)
 
 		admin.POST("/doctype/validate", handler.HandleSystemDoctypeValidate)
 		admin.POST("/doctype/dry-run", handler.HandleSystemDoctypeDryRun)
+		admin.POST("/views/validate", handler.HandleViewValidate)
+		admin.POST("/views", handler.HandleSystemViewCreate)
+		admin.PUT("/views/:name", handler.HandleSystemViewUpdate)
+		admin.DELETE("/views/:name", handler.HandleSystemViewDelete)
 		admin.POST("/config/validate", handler.HandleConfigurationValidate)
 		admin.POST("/config/dry-run", handler.HandleConfigurationDryRun)
 		admin.POST("/doctype", handler.HandleSystemDoctypeCreate)

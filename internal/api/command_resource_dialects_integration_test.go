@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -24,6 +25,7 @@ func TestConfiguredCommandCommitsAndRollsBackAcrossDialects(t *testing.T) {
 		driver string
 		env    string
 	}{
+		{driver: "mysql", env: "UNDAKIT_API_LIVE_MYSQL_DSN"},
 		{driver: "postgres", env: "UNDAKIT_API_LIVE_POSTGRES_DSN"},
 		{driver: "libsql", env: "UNDAKIT_API_LIVE_LIBSQL_DSN"},
 	} {
@@ -197,7 +199,8 @@ func TestPublicFormProjectionAndReplayAcrossDialects(t *testing.T) {
 			route := "/public-request-" + suffix
 			registry.Views.Register(&doctype.View{
 				Name: "Public request", Route: route, SourceDocType: doctypeName,
-				PublicAccess: &doctype.ViewPublicAccess{Enabled: true, AllowMutations: true},
+				PublicAccess: &doctype.ViewPublicAccess{Enabled: true, AllowMutations: true, Components: []string{"form"}},
+				Components:   []doctype.ViewComponent{{ID: "form", Type: "public_form"}},
 			})
 			cleanupKernelDialectRecords(t, database, dialect, siteName, doctypeName)
 			if err := schema.MigrateSiteFromRegistry(database, siteName, registry, dialect); err != nil {
@@ -225,13 +228,12 @@ func TestPublicFormProjectionAndReplayAcrossDialects(t *testing.T) {
 			if record.Name == "" || record.Document["title"] != "Contact us" || record.Document["serial"] != nil || record.Document["status"] != nil {
 				t.Fatalf("public result has wrong field projection: %+v", record.Document)
 			}
-			var title, serial, status any
-			query := "SELECT title, serial, status FROM " + dialect.QuoteIdent(dt.RawTableName()) + " WHERE name = ?"
-			if err := database.QueryRow(kdb.Rebind(dialect, query), record.Name).Scan(&title, &serial, &status); err != nil {
-				t.Fatalf("read public record: %v", err)
+			var storedAnswers string
+			if err := database.QueryRow(kdb.Rebind(dialect, "SELECT answers FROM _undakit_form_response WHERE site = ? AND id = ?"), siteName, record.Name).Scan(&storedAnswers); err != nil {
+				t.Fatalf("read shared public response: %v", err)
 			}
-			if fmt.Sprint(title) != "Contact us" || serial != nil || status != nil {
-				t.Fatalf("unlisted public values persisted: title=%v serial=%v status=%v", title, serial, status)
+			if !strings.Contains(storedAnswers, `"title":"Contact us"`) || strings.Contains(storedAnswers, "serial") || strings.Contains(storedAnswers, "status") {
+				t.Fatalf("unlisted public values persisted: %s", storedAnswers)
 			}
 
 			beforeAudit := countDialectRows(t, database, dialect, "SELECT COUNT(*) FROM _undakit_operation_audit WHERE site = ?", siteName)
@@ -240,8 +242,11 @@ func TestPublicFormProjectionAndReplayAcrossDialects(t *testing.T) {
 			if replayErr != nil || replay.Status != contract.StatusCompleted || !replay.Replayed || string(replay.Data) != string(created.Data) {
 				t.Fatalf("public form replay: result=%+v error=%+v", replay, replayErr)
 			}
-			if got := countDialectRows(t, database, dialect, "SELECT COUNT(*) FROM "+dialect.QuoteIdent(dt.RawTableName())); got != 1 {
-				t.Fatalf("public replay created %d rows, want 1", got)
+			if got := countDialectRows(t, database, dialect, "SELECT COUNT(*) FROM "+dialect.QuoteIdent(dt.RawTableName())); got != 0 {
+				t.Fatalf("public submit created %d generic records, want 0", got)
+			}
+			if got := countDialectRows(t, database, dialect, "SELECT COUNT(*) FROM _undakit_form_response WHERE site = ? AND form_name = ?", siteName, "Public request"); got != 1 {
+				t.Fatalf("public replay created %d shared responses, want 1", got)
 			}
 			if got := countDialectRows(t, database, dialect, "SELECT COUNT(*) FROM _undakit_operation_audit WHERE site = ?", siteName); got != beforeAudit {
 				t.Fatalf("public replay changed audit count: before=%d after=%d", beforeAudit, got)
@@ -261,8 +266,8 @@ func TestPublicFormProjectionAndReplayAcrossDialects(t *testing.T) {
 			if deniedErr == nil || deniedErr.Type != contract.CodePermissionDenied || denied.Status != contract.StatusRejected {
 				t.Fatalf("disabled public route: result=%+v error=%+v", denied, deniedErr)
 			}
-			if got := countDialectRows(t, database, dialect, "SELECT COUNT(*) FROM "+dialect.QuoteIdent(dt.RawTableName())); got != 1 {
-				t.Fatalf("disabled route created %d rows, want 1", got)
+			if got := countDialectRows(t, database, dialect, "SELECT COUNT(*) FROM _undakit_form_response WHERE site = ?", siteName); got != 1 {
+				t.Fatalf("disabled route changed shared response count to %d, want 1", got)
 			}
 		})
 	}

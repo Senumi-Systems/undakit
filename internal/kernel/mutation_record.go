@@ -3,8 +3,10 @@ package kernel
 import (
 	"context"
 	"encoding/json"
+	"time"
 
 	"github.com/senumi-systems/undakit-engine/contract"
+	"github.com/senumi-systems/undakit-engine/internal/db"
 	"github.com/senumi-systems/undakit-engine/internal/doctype"
 	"github.com/senumi-systems/undakit-engine/internal/policy"
 	"github.com/senumi-systems/undakit-engine/internal/script"
@@ -137,6 +139,9 @@ func (m *mutation) saveUpdate(ctx context.Context, doc, oldDoc *doctype.Document
 // create inserts the record the payload describes. A public form submission
 // keeps only the fields the doctype publishes.
 func (m *mutation) create(ctx context.Context) *contract.Error {
+	if m.op.Command == CommandPublicFormSubmit {
+		return m.submitPublicForm(ctx)
+	}
 	var p RecordCreatePayload
 	if err := json.Unmarshal(m.op.Payload, &p); err != nil {
 		return contract.NewError(contract.CodeValidationFailed, "invalid record.create payload")
@@ -153,6 +158,50 @@ func (m *mutation) create(ctx context.Context) *contract.Error {
 		return cerr
 	}
 	return m.insert(ctx, doc)
+}
+
+// submitPublicForm validates answers against the view's configured source
+// DocType, then stores them in the shared tenant response table. The receipt,
+// response and audit row share the command transaction.
+func (m *mutation) submitPublicForm(ctx context.Context) *contract.Error {
+	var p RecordCreatePayload
+	if err := json.Unmarshal(m.op.Payload, &p); err != nil || p.PublicRoute == "" {
+		return contract.NewError(contract.CodeValidationFailed, "invalid public form submission")
+	}
+	view := m.run.Reg.Views.GetByRoute(p.PublicRoute)
+	if view == nil || view.Name == "" || view.SourceDocType != m.dt.Name {
+		return ErrPermission
+	}
+	filtered, cerr := m.publicFormData(p.Data)
+	if cerr != nil {
+		return cerr
+	}
+	if validationErr := validatePublicFormAnswers(view.Components, filtered); validationErr != nil {
+		return validationErr
+	}
+	doc, cerr := m.prepareCreate(ctx, filtered)
+	if cerr != nil {
+		return cerr
+	}
+	if claimErr := m.claim(); claimErr != nil {
+		return claimErr
+	}
+	responseID := contract.NewEventID()
+	version := m.op.Context.ConfigRevision
+	if version == 0 {
+		version = p.FormRevision
+	}
+	query := `INSERT INTO _undakit_form_response (id,site,form_name,route,form_version,answers,created_at) VALUES (?,?,?,?,?,?,?)`
+	if _, err := m.run.Tx.ExecContext(ctx, db.Rebind(m.k.dialect(), query), responseID, m.op.Context.Site, view.Name, view.Route, version, string(filtered), time.Now().UTC()); err != nil {
+		return contract.NewError(contract.CodeDependencyUnavailable, "could not store form response")
+	}
+	row := m.k.buildAuditRow(m.op, m.def, m.run.OpID, auditOutcome{Doctype: m.dt.Name, DocName: responseID, Status: contract.StatusCompleted})
+	auditID, err := m.k.writeAudit(m.run.Tx, row)
+	if err != nil {
+		return contract.NewError(contract.CodeInternal, "audit write failed")
+	}
+	m.result = &ResultData{Doctype: m.dt.Name, Name: responseID, Created: true, Document: doc.ToMap(), AuditID: auditID, Operation: m.run.OpID}
+	return nil
 }
 
 // publicFormData drops every submitted field the doctype does not publish.

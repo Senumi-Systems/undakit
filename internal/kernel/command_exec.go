@@ -409,13 +409,25 @@ func authorizePublicForm(reg *doctype.Registry, op Operation) *contract.Error {
 	}
 	view := reg.Views.GetByRoute(payload.PublicRoute)
 	dt := reg.Get(payload.Doctype)
-	if view == nil || view.PublicAccess == nil || !view.PublicAccess.Enabled || !view.PublicAccess.AllowMutations || view.SourceDocType != payload.Doctype || dt == nil || dt.PublicAccess == nil || !dt.PublicAccess.Enabled {
+	if view == nil || view.PublicAccess == nil || !view.PublicAccess.Enabled || !view.PublicAccess.AllowMutations || view.SourceDocType != payload.Doctype || !viewPublishesPublicForm(view.Components, view.PublicAccess) || dt == nil || dt.PublicAccess == nil || !dt.PublicAccess.Enabled {
 		return ErrPermission
 	}
 	if dt.BusinessScopePolicy == contract.ScopeEntityOwned {
 		return ErrPermission
 	}
 	return nil
+}
+
+func viewPublishesPublicForm(components []doctype.ViewComponent, access *doctype.ViewPublicAccess) bool {
+	for _, component := range components {
+		if component.Type == "public_form" && access.AllowsComponent(component.ID) {
+			return true
+		}
+		if viewPublishesPublicForm(component.Components, access) {
+			return true
+		}
+	}
+	return false
 }
 
 type stepOutcome struct {

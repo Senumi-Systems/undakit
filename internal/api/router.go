@@ -29,6 +29,7 @@ import (
 	"github.com/senumi-systems/undakit-engine/internal/eventstream"
 	"github.com/senumi-systems/undakit-engine/internal/kernel"
 	"github.com/senumi-systems/undakit-engine/internal/natsprovider"
+	netlimit "github.com/senumi-systems/undakit-engine/internal/net"
 	"github.com/senumi-systems/undakit-engine/internal/numeric"
 	"github.com/senumi-systems/undakit-engine/internal/org"
 	"github.com/senumi-systems/undakit-engine/internal/orm"
@@ -795,7 +796,12 @@ func RegisterPublicRoutesOnGroupWithRuntimeServices(apiGroup *gin.RouterGroup, r
 
 	// Public view routes (unauthenticated, three-layer security check).
 	apiGroup.GET("/v", handler.HandlePublicView)
-	apiGroup.POST("/v", handler.HandlePublicCreate)
+	// Public responses are an attractive spam target. Allow a short burst for
+	// shared networks, then limit anonymous submissions to one every five seconds
+	// per tenant and client IP. The general API limiter remains in place too.
+	publicFormSubmitLimiter := netlimit.NewRateLimiter(0.2, 5)
+	apiGroup.POST("/v", publicFormSubmitLimiter.Middleware(), handler.HandlePublicCreate)
+	apiGroup.POST("/v/forms/analytics", handler.HandlePublicFormAnalytics)
 	apiGroup.GET("/system/branding", handler.HandleSystemBranding)
 	apiGroup.GET("/public/files/*path", handler.HandlePublicFileServe)
 
@@ -1004,6 +1010,12 @@ func registerScriptRoutes(apiGroup *gin.RouterGroup, handler *Handler) {
 // registerManagementRoutes mounts administrator-only page manifest, agent,
 // config history and extension management endpoints.
 func registerManagementRoutes(apiGroup *gin.RouterGroup, handler *Handler) {
+	formResponses := apiGroup.Group("/system/forms/responses", adminOnly())
+	{
+		formResponses.GET("", handler.HandleFormResponseList)
+		formResponses.GET("/export", handler.HandleFormResponseExport)
+		formResponses.GET("/:id", handler.HandleFormResponseDetail)
+	}
 	pageManifests := apiGroup.Group("/system/page-manifests", adminOnly())
 	{
 		pageManifests.GET("", handler.HandleSystemPageManifests)

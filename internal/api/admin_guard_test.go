@@ -60,6 +60,10 @@ func TestSystemRoutesRejectNonAdminConfigChanges(t *testing.T) {
 		{http.MethodPut, "/api/system/doctype/Invoice"},
 		{http.MethodDelete, "/api/system/doctype/Invoice"},
 		{http.MethodPost, "/api/system/doctype/validate"},
+		{http.MethodPost, "/api/system/views"},
+		{http.MethodPut, "/api/system/views/Feedback"},
+		{http.MethodDelete, "/api/system/views/Feedback"},
+		{http.MethodPost, "/api/system/views/validate"},
 		{http.MethodPost, "/api/system/config/versions/1/activate"},
 		{http.MethodPost, "/api/system/config/versions/1/rollback"},
 		{http.MethodPost, "/api/system/config/import"},
@@ -85,9 +89,9 @@ func TestSystemRoutesRejectNonAdminConfigChanges(t *testing.T) {
 
 func TestSystemRoutesAllowSchemaReadsForSignedInUsers(t *testing.T) {
 	r, _ := adminGuardRouter(t, []string{"Sales User"}, RegisterSystemRoutes)
-	for _, path := range []string{"/api/system/navigation", "/api/system/doctypes", "/api/system/graph"} {
-		if w := serve(r, http.MethodGet, path, ""); w.Code == http.StatusForbidden {
-			t.Fatalf("GET %s status = 403, want schema reads open to signed-in users", path)
+	for _, path := range []string{"/api/system/navigation", "/api/system/doctypes", "/api/system/views", "/api/system/views/Feedback", "/api/system/graph"} {
+		if w := serve(r, http.MethodGet, path, ""); w.Code == http.StatusForbidden || w.Code == http.StatusNotFound {
+			t.Fatalf("GET %s status = %d, want a registered schema read open to signed-in users", path, w.Code)
 		}
 	}
 }

@@ -24,6 +24,11 @@ const (
 	cloudHandoffUnconfiguredCode = "auth.cloud_handoff_unconfigured"
 )
 
+// cloudHandoffAudiences are the only first-party clients allowed to exchange a
+// Cloud handoff for an Engine session. The selected audience is sent to Cloud
+// and must be echoed exactly by redemption.
+var cloudHandoffAudiences = map[string]struct{}{"studio": {}, "hoja": {}}
+
 type CloudHandoffConfig struct {
 	RedeemURL    string
 	ServiceToken string
@@ -58,10 +63,19 @@ func RegisterCloudHandoffRoute(router *gin.Engine, sm *SessionManager, db *sql.D
 	}
 	router.POST(cloudHandoffPath, func(c *gin.Context) {
 		var req struct {
-			Code string `json:"code"`
+			Code     string `json:"code"`
+			Audience string `json:"audience"`
 		}
 		if err := c.ShouldBindJSON(&req); err != nil || strings.TrimSpace(req.Code) == "" {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid handoff request"})
+			return
+		}
+		audience := strings.TrimSpace(req.Audience)
+		if audience == "" {
+			audience = "studio" // Preserve the existing Studio client contract.
+		}
+		if _, supported := cloudHandoffAudiences[audience]; !supported {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "unsupported handoff audience"})
 			return
 		}
 		tenant := strings.TrimSpace(c.GetString("site_id"))
@@ -73,7 +87,7 @@ func RegisterCloudHandoffRoute(router *gin.Engine, sm *SessionManager, db *sql.D
 			c.JSON(http.StatusBadRequest, gin.H{"error": "tenant route is required"})
 			return
 		}
-		payload, _ := json.Marshal(map[string]string{"code": req.Code, "tenant_id": tenant, "audience": "studio"})
+		payload, _ := json.Marshal(map[string]string{"code": req.Code, "tenant_id": tenant, "audience": audience})
 		httpReq, err := http.NewRequestWithContext(c.Request.Context(), http.MethodPost, strings.TrimRight(cfg.RedeemURL, "/"), bytes.NewReader(payload))
 		if err != nil {
 			c.JSON(http.StatusBadGateway, gin.H{"error": "Cloud identity service unavailable"})
@@ -96,7 +110,7 @@ func RegisterCloudHandoffRoute(router *gin.Engine, sm *SessionManager, db *sql.D
 			TenantID string `json:"tenant_id"`
 			Audience string `json:"audience"`
 		}
-		if err := json.NewDecoder(http.MaxBytesReader(c.Writer, response.Body, 8<<10)).Decode(&identity); err != nil || identity.UserID == "" || identity.TenantID != tenant || identity.Audience != "studio" {
+		if err := json.NewDecoder(http.MaxBytesReader(c.Writer, response.Body, 8<<10)).Decode(&identity); err != nil || identity.UserID == "" || identity.TenantID != tenant || identity.Audience != audience {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "handoff identity binding is invalid"})
 			return
 		}

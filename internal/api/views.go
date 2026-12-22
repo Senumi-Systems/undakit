@@ -457,17 +457,10 @@ func (h *Handler) HandlePublicView(c *gin.Context) {
 				continue
 			}
 
-			// Layer 3: Strip bindings that reference non-public fields.
-			publicFields := dt.PublicFieldSet()
-			if comp.Bindings != nil {
-				filteredBindings := make(map[string]string)
-				for prop, fieldName := range comp.Bindings {
-					if publicFields[fieldName] || isPublicSystemField(fieldName) {
-						filteredBindings[prop] = fieldName
-					}
-				}
-				comp.Bindings = filteredBindings
-			}
+			// Layer 3: Strip only bindings whose declared contract references
+			// DocType fields. Literal and JSON bindings are validated config that
+			// the public renderer needs (for example public form questions).
+			comp.Bindings = filterPublicComponentBindings(comp, dt)
 		}
 
 		// Strip mutation actions unless explicitly allowed.
@@ -490,6 +483,55 @@ func (h *Handler) HandlePublicView(c *gin.Context) {
 		"components": filtered,
 		"is_public":  true,
 	}})
+}
+
+func filterPublicComponentBindings(comp doctype.ViewComponent, dt *doctype.DocType) map[string]string {
+	if len(comp.Bindings) == 0 {
+		return nil
+	}
+	componentContract, ok := doctype.PageComponentContractFor(comp.Type)
+	if !ok {
+		return map[string]string{}
+	}
+	publicFields := dt.PublicFieldSet()
+	filtered := make(map[string]string, len(comp.Bindings))
+	for prop, value := range comp.Bindings {
+		binding, declared := componentContract.Bindings[prop]
+		if !declared {
+			continue
+		}
+		switch binding.Kind {
+		case "field":
+			if publicFields[value] || isPublicSystemField(value) {
+				filtered[prop] = value
+			}
+		case "field_list":
+			fields := strings.Split(value, ",")
+			allowed := make([]string, 0, len(fields))
+			for _, field := range fields {
+				field = strings.TrimSpace(field)
+				if publicFields[field] || isPublicSystemField(field) {
+					allowed = append(allowed, field)
+				}
+			}
+			if len(allowed) > 0 {
+				filtered[prop] = strings.Join(allowed, ",")
+			}
+		case "literal":
+			if prop != "submit_endpoint" || isSameOriginPublicEndpoint(value) {
+				filtered[prop] = value
+			}
+		default:
+			// The view passed Engine validation before entering the registry.
+			// These values are presentation config, not field names.
+			filtered[prop] = value
+		}
+	}
+	return filtered
+}
+
+func isSameOriginPublicEndpoint(value string) bool {
+	return strings.HasPrefix(value, "/") && !strings.HasPrefix(value, "//") && !strings.ContainsAny(value, "\r\n")
 }
 
 // --- Helpers ---
@@ -2165,6 +2207,7 @@ func (h *Handler) HandleViewData(c *gin.Context) {
 // HandlePublicCreate handles unauthenticated document creation.
 // POST /v?route=/apply
 func (h *Handler) HandlePublicCreate(c *gin.Context) {
+	const maxPublicFormBodyBytes = 128 << 10
 	route := c.Query("route")
 	if route == "" {
 		writeError(c, http.StatusBadRequest, "validation.required_field", "route query parameter is required", map[string]any{"field": "route"})
@@ -2178,9 +2221,22 @@ func (h *Handler) HandlePublicCreate(c *gin.Context) {
 		return
 	}
 
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxPublicFormBodyBytes)
 	var body map[string]any
 	if err := c.ShouldBindJSON(&body); err != nil {
+		var tooLarge *http.MaxBytesError
+		if errors.As(err, &tooLarge) {
+			writeError(c, http.StatusRequestEntityTooLarge, "validation.payload_too_large", "Public form submission exceeds the size limit", nil)
+			return
+		}
 		writeError(c, http.StatusBadRequest, "validation.invalid_json", "Invalid JSON", map[string]any{"error": err.Error()})
+		return
+	}
+	// A low-friction honeypot silently accepts bot submissions without creating
+	// response records. It is kept outside answers_json so it never reaches the
+	// form's declared answer schema or response storage.
+	if trap, ok := body["company_website"].(string); ok && strings.TrimSpace(trap) != "" {
+		c.JSON(http.StatusOK, Response{Data: map[string]any{"accepted": true}})
 		return
 	}
 
@@ -2203,7 +2259,7 @@ func (h *Handler) HandlePublicCreate(c *gin.Context) {
 		return
 	}
 	payload, err := json.Marshal(map[string]any{
-		"doctype": dt.Name, "public_route": route, "data": json.RawMessage(data),
+		"doctype": dt.Name, "public_route": route, "form_revision": c.GetUint64("site_config_revision"), "data": json.RawMessage(data),
 	})
 	if err != nil {
 		internalError(c, "encoding public form submission", err)
@@ -2219,11 +2275,18 @@ func (h *Handler) HandlePublicCreate(c *gin.Context) {
 		internalError(c, "decoding public form result", err)
 		return
 	}
+	// Submitted totals are derived from committed shared response rows.
 
 	// Only return public fields.
 	result := make(map[string]any)
 	for field := range publicFields {
-		result[field] = operation.Document[field]
+		value := operation.Document[field]
+		if field == "answers_json" {
+			if wrapped, ok := value.(map[string]any); ok {
+				value = unwrapFormResponseAnswers(map[string]any{"answers_json": wrapped})
+			}
+		}
+		result[field] = value
 	}
 	result["name"] = operation.Name
 

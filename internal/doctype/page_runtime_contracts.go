@@ -176,7 +176,7 @@ var pageComponentContracts = map[string]PageComponentContract{
 		"limit": {Kind: "integer", Default: "5"}, "title": fieldBinding("name", false), "date": fieldBinding("modified", false, "Date", "Datetime"),
 	}),
 	"public_form": componentContract("public_form", true, map[string]PageBindingContract{
-		"fields": fieldListBinding(false), "labels": {Kind: "json"}, "submit_endpoint": literalBinding(false), "route": literalBinding(false),
+		"fields": fieldListBinding(false), "labels": {Kind: "json"}, "questions": {Kind: "json"}, "submit_endpoint": literalBinding(false), "route": literalBinding(false),
 		"success_message": literalBinding(false), "success_detail": literalBinding(false), "description": literalBinding(false), "submit_label": literalBinding(false),
 	}),
 	"workspace_dashboard": componentContract("workspace_dashboard", false, map[string]PageBindingContract{

@@ -218,6 +218,24 @@ func TestRuntimeContractsUseSupportedSchemaKinds(t *testing.T) {
 	}
 }
 
+func TestPublicFormQuestionSchemaBinding(t *testing.T) {
+	component, ok := PageComponentContractFor("public_form")
+	if !ok {
+		t.Fatal("public_form component contract missing")
+	}
+	questions, ok := component.Bindings["questions"]
+	if !ok || questions.Kind != "json" {
+		t.Fatalf("public_form questions binding = %#v, want JSON binding", questions)
+	}
+	valid := `[{"id":"rating","type":"rating","label":"How was your visit?","required":true}]`
+	if reason := validateBindingValue(questions, valid, nil, nil, "bindings.questions"); reason != "" {
+		t.Fatalf("valid question schema rejected: %s", reason)
+	}
+	if reason := validateBindingValue(questions, `[{"id":]`, nil, nil, "bindings.questions"); reason == "" {
+		t.Fatal("malformed question schema accepted")
+	}
+}
+
 func TestPageManifestRejectsUnsupportedRegisteredComponentVersion(t *testing.T) {
 	registry := NewRegistry()
 	registry.Register(&DocType{Name: "Product", Fields: []Field{{Fieldname: "product_name", Fieldtype: "Data"}}})

@@ -2011,7 +2011,8 @@ func TestPublicCreateRouteUsesKernelAndKeepsPublicFieldProjection(t *testing.T) 
 	reg.Register(dt)
 	reg.Views.Register(&doctype.View{
 		Name: "Public request", Route: "/request", SourceDocType: "TestDoc",
-		PublicAccess: &doctype.ViewPublicAccess{Enabled: true, AllowMutations: true},
+		PublicAccess: &doctype.ViewPublicAccess{Enabled: true, AllowMutations: true, Components: []string{"form"}},
+		Components:   []doctype.ViewComponent{{ID: "form", Type: "public_form", Bindings: map[string]string{"fields": "title"}}},
 	})
 	gin.SetMode(gin.TestMode)
 	recorder := httptest.NewRecorder()
@@ -2035,12 +2036,52 @@ func TestPublicCreateRouteUsesKernelAndKeepsPublicFieldProjection(t *testing.T) 
 		t.Fatalf("public response leaked fields or lost created record: %#v", response.Data)
 	}
 	name := data["name"].(string)
-	var title, status sql.NullString
-	if err := db.QueryRow("SELECT title, status FROM `tabTestDoc` WHERE name = ?", name).Scan(&title, &status); err != nil {
-		t.Fatal("read submitted record:", err)
+	var answers string
+	if err := db.QueryRow("SELECT answers FROM _undakit_form_response WHERE site = ? AND id = ?", site, name).Scan(&answers); err != nil {
+		t.Fatal("read shared submitted response:", err)
 	}
-	if title.String != "Public request" || status.Valid {
-		t.Fatalf("public mutation persisted title=%q status=%#v", title.String, status)
+	if !strings.Contains(answers, `"title":"Public request"`) || strings.Contains(answers, "status") || strings.Contains(answers, "unlisted") {
+		t.Fatalf("public mutation persisted unallowed answers=%s", answers)
+	}
+}
+
+func TestPublicCreateSilentlyDropsHoneypotSubmission(t *testing.T) {
+	handler, db, reg, site := newResourceIntegrationHandler(t)
+	dt := reg.Get("TestDoc")
+	dt.PublicAccess = &doctype.PublicAccess{Enabled: true, Fields: []string{"title"}}
+	reg.Register(dt)
+	reg.Views.Register(&doctype.View{
+		Name: "Public request", Route: "/request", SourceDocType: "TestDoc",
+		PublicAccess: &doctype.ViewPublicAccess{Enabled: true, AllowMutations: true, Components: []string{"form"}},
+		Components:   []doctype.ViewComponent{{ID: "form", Type: "public_form", Bindings: map[string]string{"fields": "title"}}},
+	})
+	gin.SetMode(gin.TestMode)
+	recorder := httptest.NewRecorder()
+	ctx, _ := gin.CreateTestContext(recorder)
+	ctx.Request = httptest.NewRequest(http.MethodPost, "/api/v1/v?route=/request", strings.NewReader(`{"title":"bot","company_website":"spam.example"}`))
+	ctx.Request.Header.Set("Content-Type", "application/json")
+	ctx.Set("site_name", site)
+	ctx.Set("site_db", db)
+	ctx.Set("site_registry", reg)
+	ctx.Set("site_db_type", "mysql")
+	handler.HandlePublicCreate(ctx)
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("honeypot response status = %d: %s", recorder.Code, recorder.Body.String())
+	}
+	var response Response
+	if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil {
+		t.Fatalf("decode honeypot response: %v", err)
+	}
+	data, ok := response.Data.(map[string]any)
+	if !ok || data["accepted"] != true {
+		t.Fatalf("honeypot should be silently acknowledged: %#v", response.Data)
+	}
+	var count int
+	if err := db.QueryRow("SELECT COUNT(*) FROM _undakit_form_response WHERE site = ?", site).Scan(&count); err != nil {
+		t.Fatal("count form responses after honeypot:", err)
+	}
+	if count != 0 {
+		t.Fatalf("honeypot submission persisted %d responses", count)
 	}
 }
 

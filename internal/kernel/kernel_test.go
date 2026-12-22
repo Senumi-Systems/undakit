@@ -1539,16 +1539,20 @@ func TestPublicFormSubmitUsesConfiguredAllowlistThroughKernel(t *testing.T) {
 	s := newSite(t, "site-public-form")
 	defer s.DB.Close()
 	dt := s.Registry.Get("Task")
-	dt.PublicAccess = &doctype.PublicAccess{Enabled: true, Fields: []string{"title"}}
+	dt.PublicAccess = &doctype.PublicAccess{Enabled: true, Fields: []string{"answers_json"}}
 	s.Registry.Register(dt)
 	s.Registry.Views.Register(&doctype.View{
 		Name: "Public request", Route: "/request", SourceDocType: "Task",
-		PublicAccess: &doctype.ViewPublicAccess{Enabled: true, AllowMutations: true},
+		PublicAccess: &doctype.ViewPublicAccess{Enabled: true, AllowMutations: true, Components: []string{"form"}},
+		Components:   []doctype.ViewComponent{{ID: "form", Type: "public_form", Bindings: map[string]string{"questions": `[{"field":"title","kind":"short_text","required":true}]`}}},
 	})
 	k := newKernel(s)
 	payload, err := json.Marshal(map[string]any{
 		"doctype": "Task", "public_route": "/request",
-		"data": map[string]any{"title": "Public ticket", "serial": "must-be-discarded"},
+		"data": map[string]any{"answers_json": map[string]any{"__hoja": map[string]any{
+			"answers":     map[string]any{"title": "Public ticket", "serial": "must-be-discarded"},
+			"url_context": map[string]any{"utm_source": "newsletter", "event": "demo"},
+		}}},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1571,12 +1575,12 @@ func TestPublicFormSubmitUsesConfiguredAllowlistThroughKernel(t *testing.T) {
 	if err := json.Unmarshal(result.Data, &operation); err != nil {
 		t.Fatal("decode public result:", err)
 	}
-	var title, serial sql.NullString
-	if err := s.DB.QueryRow("SELECT title, serial FROM `tabTask` WHERE name = ?", operation.Name).Scan(&title, &serial); err != nil {
-		t.Fatal("read public record:", err)
+	var answers string
+	if err := s.DB.QueryRow("SELECT answers FROM _undakit_form_response WHERE site = ? AND id = ?", s.Name, operation.Name).Scan(&answers); err != nil {
+		t.Fatal("read shared public response:", err)
 	}
-	if title.String != "Public ticket" || serial.Valid {
-		t.Fatalf("public fields persisted title=%q serial=%#v", title.String, serial)
+	if !strings.Contains(answers, `"title":"Public ticket"`) || !strings.Contains(answers, `"utm_source":"newsletter"`) || strings.Contains(answers, "serial") {
+		t.Fatalf("public fields persisted answers=%s", answers)
 	}
 
 	payload, _ = json.Marshal(map[string]any{"doctype": "Task", "public_route": "/disabled", "data": map[string]any{"title": "Denied"}})
