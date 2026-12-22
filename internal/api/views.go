@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"math"
 	"net/http"
+	"net/url"
 	"sort"
 	"strconv"
 	"strings"
@@ -478,10 +479,20 @@ func (h *Handler) HandlePublicView(c *gin.Context) {
 	}
 
 	// Return stripped view config.
+	publicPathPrefix := ""
+	for _, comp := range filtered {
+		if comp.Type == "public_form" {
+			if siteID := strings.TrimSpace(c.GetString("site_id")); siteID != "" {
+				publicPathPrefix = "/s/" + url.PathEscape(siteID)
+			}
+			break
+		}
+	}
 	c.JSON(http.StatusOK, Response{Data: map[string]any{
-		"view":       view,
-		"components": filtered,
-		"is_public":  true,
+		"view":                view,
+		"components":          filtered,
+		"is_public":           true,
+		"public_path_prefix": publicPathPrefix,
 	}})
 }
 
