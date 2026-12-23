@@ -129,10 +129,8 @@ func (h *Handler) HandleFormResponseDetail(c *gin.Context) {
 
 func unwrapFormResponseAnswers(values map[string]any) map[string]any {
 	if answers, ok := values["answers_json"].(map[string]any); ok {
-		if hoja, exists := answers["__hoja"].(map[string]any); exists {
-			if nested, valid := hoja["answers"].(map[string]any); valid {
-				return nested
-			}
+		if nested, _, valid := publicFormAnswerEnvelope(answers); valid {
+			return nested
 		}
 		return answers
 	}
@@ -144,12 +142,8 @@ func formResponseURLContext(values map[string]any) map[string]string {
 	if !ok {
 		return nil
 	}
-	hoja, ok := answers["__hoja"].(map[string]any)
-	if !ok {
-		return nil
-	}
-	rawContext, ok := hoja["url_context"].(map[string]any)
-	if !ok || len(rawContext) == 0 {
+	_, rawContext, valid := publicFormAnswerEnvelope(answers)
+	if !valid || len(rawContext) == 0 {
 		return nil
 	}
 	context := make(map[string]string, len(rawContext))
@@ -162,6 +156,24 @@ func formResponseURLContext(values map[string]any) map[string]string {
 		return nil
 	}
 	return context
+}
+
+// publicFormAnswerEnvelope unwraps the optional schema-neutral answers and URL
+// context envelope. Its outer key is intentionally opaque to Engine.
+func publicFormAnswerEnvelope(values map[string]any) (map[string]any, map[string]any, bool) {
+	if len(values) != 1 {
+		return nil, nil, false
+	}
+	for _, value := range values {
+		envelope, ok := value.(map[string]any)
+		if !ok || len(envelope) != 2 {
+			return nil, nil, false
+		}
+		answers, answersOK := envelope["answers"].(map[string]any)
+		context, contextOK := envelope["url_context"].(map[string]any)
+		return answers, context, answersOK && contextOK
+	}
+	return nil, nil, false
 }
 
 func (h *Handler) HandleFormResponseExport(c *gin.Context) {
@@ -286,15 +298,12 @@ func exportAnswer(value any) string {
 
 func responseExportValues(values map[string]any) map[string]any {
 	if nested, ok := values["answers_json"].(map[string]any); ok {
-		if hoja, exists := nested["__hoja"].(map[string]any); exists {
-			result, _ := hoja["answers"].(map[string]any)
+		if result, context, valid := publicFormAnswerEnvelope(nested); valid {
 			if result == nil {
 				result = map[string]any{}
 			}
-			if context, valid := hoja["url_context"].(map[string]any); valid {
-				for key, value := range context {
-					result[key] = value
-				}
+			for key, value := range context {
+				result[key] = value
 			}
 			return result
 		}

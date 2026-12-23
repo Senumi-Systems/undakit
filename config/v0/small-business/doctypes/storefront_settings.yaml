@@ -1,0 +1,105 @@
+name: Storefront Settings
+module: Small Business
+sort_field: modified
+sort_order: DESC
+title_field: business_name
+
+public_access:
+  enabled: true
+  list: true
+  read: true
+  fields:
+    - business_name
+    - business_kind
+    - logo
+    - brand_color
+    - hero_eyebrow
+    - hero_title
+    - hero_description
+    - hero_action
+    - catalogue_eyebrow
+    - catalogue_title
+    - bag_title
+    - checkout_title
+    - contact_phone
+    - contact_email
+    - public_policies
+  filters:
+    - field: status
+      op: equals
+      value: published
+  sort_field: modified
+  sort_order: DESC
+  max_limit: 1
+  cache_max_age: 60
+
+fields:
+  - fieldname: business_name
+    fieldtype: Data
+    label: Business Name
+    reqd: true
+    in_list_view: true
+  - fieldname: storefront_slug
+    fieldtype: Data
+    label: Storefront Slug
+    reqd: true
+    unique: true
+  - fieldname: business_kind
+    fieldtype: Select
+    label: Business Type
+    options: |
+      dairy
+      bakery
+      general
+    reqd: true
+    default: general
+  - fieldname: logo
+    fieldtype: Attach Image
+    label: Storefront Logo
+  - fieldname: brand_color
+    fieldtype: Data
+    label: Brand Colour
+  - fieldname: hero_eyebrow
+    fieldtype: Data
+    label: Storefront Header Eyebrow
+  - fieldname: hero_title
+    fieldtype: Data
+    label: Storefront Header Title
+  - fieldname: hero_description
+    fieldtype: Text
+    label: Storefront Header Description
+  - fieldname: hero_action
+    fieldtype: Data
+    label: Storefront Header Action
+  - fieldname: catalogue_eyebrow
+    fieldtype: Data
+    label: Catalogue Eyebrow
+  - fieldname: catalogue_title
+    fieldtype: Data
+    label: Catalogue Title
+  - fieldname: bag_title
+    fieldtype: Data
+    label: Bag Title
+  - fieldname: checkout_title
+    fieldtype: Data
+    label: Checkout Title
+  - fieldname: contact_phone
+    fieldtype: Data
+    label: Public Contact Phone
+  - fieldname: contact_email
+    fieldtype: Data
+    label: Public Contact Email
+  - fieldname: public_policies
+    fieldtype: Text
+    label: Public Policies
+  - fieldname: status
+    fieldtype: Select
+    label: Publication Status
+    options: |
+      draft
+      published
+      paused
+      archived
+    default: draft
+    in_list_view: true
+    in_standard_filter: true

@@ -187,7 +187,7 @@ func TestPublicFormProjectionAndReplayAcrossDialects(t *testing.T) {
 			suffix := fmt.Sprintf("%x", time.Now().UnixNano())
 			siteName := "public-form-" + tc.driver + "-" + suffix
 			doctypeName := "PublicRequest" + suffix
-			dt := &doctype.DocType{Name: doctypeName, PublicAccess: &doctype.PublicAccess{Enabled: true, Fields: []string{"title"}}, Fields: []doctype.Field{
+			dt := &doctype.DocType{Name: doctypeName, PublicAccess: &doctype.PublicAccess{Enabled: true, AllowCreate: true, Fields: []string{"title"}, CreateFields: []string{"title"}}, Fields: []doctype.Field{
 				{Fieldname: "title", Fieldtype: "Data", Reqd: true},
 				{Fieldname: "serial", Fieldtype: "Data"},
 				{Fieldname: "status", Fieldtype: "Data"},
@@ -200,7 +200,7 @@ func TestPublicFormProjectionAndReplayAcrossDialects(t *testing.T) {
 			registry.Views.Register(&doctype.View{
 				Name: "Public request", Route: route, SourceDocType: doctypeName,
 				PublicAccess: &doctype.ViewPublicAccess{Enabled: true, AllowMutations: true, Components: []string{"form"}},
-				Components:   []doctype.ViewComponent{{ID: "form", Type: "public_form"}},
+				Components:   []doctype.ViewComponent{{ID: "form", Type: "public_form", Bindings: map[string]string{"questions": `[{"field":"title","kind":"short_text","required":true}]`}}},
 			})
 			cleanupKernelDialectRecords(t, database, dialect, siteName, doctypeName)
 			if err := schema.MigrateSiteFromRegistry(database, siteName, registry, dialect); err != nil {
@@ -216,7 +216,7 @@ func TestPublicFormProjectionAndReplayAcrossDialects(t *testing.T) {
 				Site: siteName, User: "public", Source: kernel.SourceHTTP, IdempotencyKey: "public-submit-" + suffix,
 				Actor: contract.ActorContext{PrincipalID: "public-form", PrincipalType: contract.PrincipalPublic, Site: siteName, AuthenticatedAt: time.Now()},
 			})
-			operation := kernel.Operation{Context: operationContext, Command: kernel.CommandPublicFormSubmit, Payload: payload}
+			operation := kernel.Operation{Context: operationContext, Command: kernel.CommandPublicRecordCreate, Payload: payload}
 			created, createErr := k.Execute(context.Background(), database, registry, operation)
 			if createErr != nil || created.Status != contract.StatusCompleted {
 				t.Fatalf("public form submit: result=%+v error=%+v", created, createErr)
@@ -242,8 +242,8 @@ func TestPublicFormProjectionAndReplayAcrossDialects(t *testing.T) {
 			if replayErr != nil || replay.Status != contract.StatusCompleted || !replay.Replayed || string(replay.Data) != string(created.Data) {
 				t.Fatalf("public form replay: result=%+v error=%+v", replay, replayErr)
 			}
-			if got := countDialectRows(t, database, dialect, "SELECT COUNT(*) FROM "+dialect.QuoteIdent(dt.RawTableName())); got != 0 {
-				t.Fatalf("public submit created %d generic records, want 0", got)
+			if got := countDialectRows(t, database, dialect, "SELECT COUNT(*) FROM "+dialect.QuoteIdent(dt.RawTableName())); got != 1 {
+				t.Fatalf("public submit created %d generic records, want 1", got)
 			}
 			if got := countDialectRows(t, database, dialect, "SELECT COUNT(*) FROM _undakit_form_response WHERE site = ? AND form_name = ?", siteName, "Public request"); got != 1 {
 				t.Fatalf("public replay created %d shared responses, want 1", got)
@@ -261,7 +261,7 @@ func TestPublicFormProjectionAndReplayAcrossDialects(t *testing.T) {
 			deniedContext := operationContext
 			deniedContext.IdempotencyKey = "disabled-submit-" + suffix
 			denied, deniedErr := k.Execute(context.Background(), database, registry, kernel.Operation{
-				Context: deniedContext, Command: kernel.CommandPublicFormSubmit, Payload: deniedPayload,
+				Context: deniedContext, Command: kernel.CommandPublicRecordCreate, Payload: deniedPayload,
 			})
 			if deniedErr == nil || deniedErr.Type != contract.CodePermissionDenied || denied.Status != contract.StatusRejected {
 				t.Fatalf("disabled public route: result=%+v error=%+v", denied, deniedErr)

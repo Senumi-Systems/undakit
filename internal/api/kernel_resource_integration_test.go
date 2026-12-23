@@ -2007,24 +2007,25 @@ func registerPOSIntegrationTypes(t *testing.T, db *sql.DB, site string, reg *doc
 func TestPublicCreateRouteUsesKernelAndKeepsPublicFieldProjection(t *testing.T) {
 	handler, db, reg, site := newResourceIntegrationHandler(t)
 	dt := reg.Get("TestDoc")
-	dt.PublicAccess = &doctype.PublicAccess{Enabled: true, Fields: []string{"title"}}
+	dt.PublicAccess = &doctype.PublicAccess{Enabled: true, AllowCreate: true, Fields: []string{"title"}, CreateFields: []string{"title"}}
 	reg.Register(dt)
 	reg.Views.Register(&doctype.View{
 		Name: "Public request", Route: "/request", SourceDocType: "TestDoc",
 		PublicAccess: &doctype.ViewPublicAccess{Enabled: true, AllowMutations: true, Components: []string{"form"}},
-		Components:   []doctype.ViewComponent{{ID: "form", Type: "public_form", Bindings: map[string]string{"fields": "title"}}},
+		Components:   []doctype.ViewComponent{{ID: "form", Type: "public_form", Bindings: map[string]string{"questions": `[{"field":"title","kind":"short_text","required":true}]`}}},
 	})
 	gin.SetMode(gin.TestMode)
 	recorder := httptest.NewRecorder()
 	ctx, _ := gin.CreateTestContext(recorder)
 	ctx.Request = httptest.NewRequest(http.MethodPost, "/api/v1/v?route=/request", strings.NewReader(`{"title":"Public request","status":"private","unlisted":"discard"}`))
 	ctx.Request.Header.Set("Content-Type", "application/json")
+	ctx.Request.Header.Set("Idempotency-Key", "public-request-1")
 	ctx.Set("site_name", site)
 	ctx.Set("site_db", db)
 	ctx.Set("site_registry", reg)
 	ctx.Set("site_db_type", "mysql")
 	handler.HandlePublicCreate(ctx)
-	if recorder.Code != http.StatusOK {
+	if recorder.Code != http.StatusCreated {
 		t.Fatalf("public create status = %d: %s", recorder.Code, recorder.Body.String())
 	}
 	var response Response
@@ -2048,7 +2049,7 @@ func TestPublicCreateRouteUsesKernelAndKeepsPublicFieldProjection(t *testing.T) 
 func TestPublicCreateSilentlyDropsHoneypotSubmission(t *testing.T) {
 	handler, db, reg, site := newResourceIntegrationHandler(t)
 	dt := reg.Get("TestDoc")
-	dt.PublicAccess = &doctype.PublicAccess{Enabled: true, Fields: []string{"title"}}
+	dt.PublicAccess = &doctype.PublicAccess{Enabled: true, AllowCreate: true, Fields: []string{"title"}, CreateFields: []string{"title"}}
 	reg.Register(dt)
 	reg.Views.Register(&doctype.View{
 		Name: "Public request", Route: "/request", SourceDocType: "TestDoc",

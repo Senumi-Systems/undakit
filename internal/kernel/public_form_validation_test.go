@@ -61,7 +61,7 @@ func TestValidatePublicFormAnswersAcceptsOnlyAllowlistedURLContext(t *testing.T)
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			answers := map[string]any{"feedback": "Useful"}
-			payload := map[string]any{"answers_json": map[string]any{"__hoja": map[string]any{"answers": answers, "url_context": test.context}}}
+			payload := map[string]any{"answers_json": map[string]any{"__public_form": map[string]any{"answers": answers, "url_context": test.context}}}
 			raw, err := json.Marshal(payload)
 			if err != nil {
 				t.Fatal(err)

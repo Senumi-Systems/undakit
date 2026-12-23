@@ -1,0 +1,74 @@
+name: Customer Flow
+module: Small Business
+sort_field: modified
+sort_order: DESC
+title_field: title
+
+public_access:
+  enabled: true
+  list: true
+  read: true
+  fields:
+    - flow_id
+    - flow_version
+    - flow_type
+    - title
+    - description
+    - fields_json
+    - confirmation
+  filters:
+    - field: status
+      op: equals
+      value: published
+  sort_field: modified
+  sort_order: DESC
+  max_limit: 100
+  cache_max_age: 60
+
+fields:
+  - fieldname: flow_id
+    fieldtype: Data
+    label: Stable Flow ID
+    reqd: true
+    in_list_view: true
+  - fieldname: flow_version
+    fieldtype: Int
+    label: Flow Version
+    reqd: true
+    default: "1"
+  - fieldname: flow_type
+    fieldtype: Select
+    label: Flow Type
+    options: |
+      product_order
+      custom_request
+      booking
+      registration
+      service_request
+    reqd: true
+    in_list_view: true
+  - fieldname: title
+    fieldtype: Data
+    label: Customer Flow Title
+    reqd: true
+    in_list_view: true
+  - fieldname: description
+    fieldtype: Text
+    label: Customer Flow Description
+  - fieldname: fields_json
+    fieldtype: JSON
+    label: Published Field Definitions
+    reqd: true
+  - fieldname: confirmation
+    fieldtype: Text
+    label: Customer Confirmation Content
+  - fieldname: status
+    fieldtype: Select
+    label: Publication Status
+    options: |
+      draft
+      published
+      paused
+      archived
+    default: draft
+    in_standard_filter: true

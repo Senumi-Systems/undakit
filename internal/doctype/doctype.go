@@ -208,7 +208,9 @@ type PublicAccess struct {
 	Enabled     bool           `yaml:"enabled" json:"enabled"`
 	List        bool           `yaml:"list" json:"list"`
 	Read        bool           `yaml:"read" json:"read"`
+	AllowCreate bool           `yaml:"allow_create" json:"allow_create"`
 	Fields      []string       `yaml:"fields" json:"fields"`
+	CreateFields []string      `yaml:"create_fields" json:"create_fields"`
 	Filters     []PublicFilter `yaml:"filters" json:"filters"`
 	SortField   string         `yaml:"sort_field" json:"sort_field"`
 	SortOrder   string         `yaml:"sort_order" json:"sort_order"`

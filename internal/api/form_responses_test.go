@@ -46,7 +46,7 @@ func TestFormResponseOwnerCanResolveUnpublishedFormAndExportBindings(t *testing.
 	if exportAnswer(nested["rating"]) != "5" {
 		t.Fatalf("unwrapped answers = %#v", nested)
 	}
-	wrapped := map[string]any{"answers_json": map[string]any{"__hoja": map[string]any{
+	wrapped := map[string]any{"answers_json": map[string]any{"__public_form": map[string]any{
 		"answers": map[string]any{"rating": 4}, "url_context": map[string]any{"utm_source": "newsletter"},
 	}}}
 	if exportAnswer(responseExportValues(wrapped)["rating"]) != "4" || exportAnswer(responseExportValues(wrapped)["utm_source"]) != "newsletter" || formResponseURLContext(wrapped)["utm_source"] != "newsletter" {

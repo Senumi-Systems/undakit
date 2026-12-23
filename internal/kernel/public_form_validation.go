@@ -69,16 +69,19 @@ func validatePublicFormAnswers(components []doctype.ViewComponent, raw json.RawM
 	if wrapped && !ok {
 		return contract.NewError(contract.CodeValidationFailed, "public form answers_json must be an object")
 	}
-	if wrapped {
-		if hojaValue, exists := answers["__hoja"]; exists {
-			hoja, valid := hojaValue.(map[string]any)
-			if !valid || len(answers) != 1 || len(hoja) != 2 {
-				return contract.NewError(contract.CodeValidationFailed, "public form URL context envelope is invalid")
+	if wrapped && len(answers) == 1 {
+		for _, envelopeValue := range answers {
+			envelope, valid := envelopeValue.(map[string]any)
+			if !valid || len(envelope) != 2 {
+				continue
 			}
-			answersValue, answersOK := hoja["answers"].(map[string]any)
-			contextValue, contextOK := hoja["url_context"].(map[string]any)
-			if !answersOK || !contextOK || !validPublicFormURLContext(contextValue) {
-				return contract.NewError(contract.CodeValidationFailed, "public form URL context is invalid")
+			answersValue, hasAnswers := envelope["answers"].(map[string]any)
+			contextValue, hasContext := envelope["url_context"].(map[string]any)
+			if !hasAnswers && !hasContext {
+				continue
+			}
+			if !hasAnswers || !hasContext || !validPublicFormURLContext(contextValue) {
+				return contract.NewError(contract.CodeValidationFailed, "public form URL context envelope is invalid")
 			}
 			answers = answersValue
 		}

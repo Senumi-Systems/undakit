@@ -50,7 +50,7 @@ const (
 	CommandRecordUpdate             = "record.update"
 	CommandRecordDelete             = "record.delete"
 	CommandWorkflowStatusTransition = "workflow.status_transition"
-	CommandPublicFormSubmit         = "public_form.submit"
+	CommandPublicRecordCreate       = "public_record.create"
 )
 
 // RecordCreatePayload is the typed payload for record.create. Field values
@@ -128,7 +128,7 @@ var commandRegistry = map[string]CommandDefinition{
 	CommandRecordUpdate:             {Name: CommandRecordUpdate, Version: 1, AuthorizesWith: "write", IdempotentByKey: true},
 	CommandRecordDelete:             {Name: CommandRecordDelete, Version: 1, AuthorizesWith: "delete", IdempotentByKey: true},
 	CommandWorkflowStatusTransition: {Name: CommandWorkflowStatusTransition, Version: 1, AuthorizesWith: "submit", IdempotentByKey: true},
-	CommandPublicFormSubmit:         {Name: CommandPublicFormSubmit, Version: 1, AuthorizesWith: "create", IdempotentByKey: true},
+	CommandPublicRecordCreate:       {Name: CommandPublicRecordCreate, Version: 1, AuthorizesWith: "create", IdempotentByKey: true},
 }
 
 // LookupCommand returns the canonical definition for a command name.

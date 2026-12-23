@@ -118,8 +118,8 @@ func RegisterApplicationRoutes(config ApplicationRouteConfig) (*auth.SessionMana
 	requestGroup.POST("/offline/intents", catalogHandler.HandleOfflineIntentsV2)
 	requestGroup.POST("/offline/bootstrap", catalogHandler.HandleOfflineBootstrapV2)
 	requestGroup.POST("/offline/pull", catalogHandler.HandleOfflinePullV2)
-	api.RegisterPublicRoutesOnGroupWithRuntimeServices(publicV1Group, config.Registry, config.Transactions, nil, nil)
-	api.RegisterPublicRoutesOnGroupWithRuntimeServices(publicLegacyGroup, config.Registry, config.Transactions, nil, nil)
+	api.RegisterPublicRoutesOnGroupWithRuntimeServices(publicV1Group, config.Registry, config.Transactions, nil, nil, config.ScriptRunner)
+	api.RegisterPublicRoutesOnGroupWithRuntimeServices(publicLegacyGroup, config.Registry, config.Transactions, nil, nil, config.ScriptRunner)
 
 	// The Engine is API-only. Path-based tenant access (/s/:site/api/...) is the only non-API route
 	// family, and the standalone UI is served by its own deployment.

@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"net/http"
 	"strings"
+	"unicode"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -23,11 +24,6 @@ const (
 	cloudHandoffPath             = "/api/auth/cloud/handoff"
 	cloudHandoffUnconfiguredCode = "auth.cloud_handoff_unconfigured"
 )
-
-// cloudHandoffAudiences are the only first-party clients allowed to exchange a
-// Cloud handoff for an Engine session. The selected audience is sent to Cloud
-// and must be echoed exactly by redemption.
-var cloudHandoffAudiences = map[string]struct{}{"studio": {}, "hoja": {}}
 
 type CloudHandoffConfig struct {
 	RedeemURL    string
@@ -74,7 +70,7 @@ func RegisterCloudHandoffRoute(router *gin.Engine, sm *SessionManager, db *sql.D
 		if audience == "" {
 			audience = "studio" // Preserve the existing Studio client contract.
 		}
-		if _, supported := cloudHandoffAudiences[audience]; !supported {
+		if !validCloudHandoffAudience(audience) {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "unsupported handoff audience"})
 			return
 		}
@@ -143,4 +139,18 @@ func RegisterCloudHandoffRoute(router *gin.Engine, sm *SessionManager, db *sql.D
 		c.JSON(http.StatusOK, gin.H{"data": gin.H{"name": user.Name, "email": user.Email, "full_name": user.FullName, "roles": user.Roles}})
 	})
 	return nil
+}
+
+// Cloud is the authority for which application audiences may redeem a code.
+// Engine only enforces a bounded, canonical audience token and exact echo.
+func validCloudHandoffAudience(value string) bool {
+	if len(value) == 0 || len(value) > 64 {
+		return false
+	}
+	for _, char := range value {
+		if !unicode.IsLetter(char) && !unicode.IsDigit(char) && char != '-' && char != '_' && char != '.' {
+			return false
+		}
+	}
+	return true
 }

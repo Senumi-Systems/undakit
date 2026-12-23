@@ -88,7 +88,7 @@ func (k *Kernel) executeInTx(ctx context.Context, run txRun, op Operation, def C
 	case CommandRecordMutateBundle:
 		stepErr = m.bundle(ctx)
 
-	case CommandRecordCreate, CommandPublicFormSubmit:
+	case CommandRecordCreate, CommandPublicRecordCreate:
 		stepErr = m.create(ctx)
 
 	case CommandRecordUpdate:

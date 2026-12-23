@@ -136,22 +136,16 @@ func (m *mutation) saveUpdate(ctx context.Context, doc, oldDoc *doctype.Document
 	return nil
 }
 
-// create inserts the record the payload describes. A public form submission
-// keeps only the fields the doctype publishes.
+// create inserts the record described by the generic create command. Public
+// record creation is bounded by the DocType public policy and, when submitted
+// through a public View, by the published View schema and question contract.
 func (m *mutation) create(ctx context.Context) *contract.Error {
-	if m.op.Command == CommandPublicFormSubmit {
-		return m.submitPublicForm(ctx)
+	if m.op.Command == CommandPublicRecordCreate {
+		return m.createPublicRecord(ctx)
 	}
 	var p RecordCreatePayload
 	if err := json.Unmarshal(m.op.Payload, &p); err != nil {
 		return contract.NewError(contract.CodeValidationFailed, "invalid record.create payload")
-	}
-	if m.op.Command == CommandPublicFormSubmit {
-		data, cerr := m.publicFormData(p.Data)
-		if cerr != nil {
-			return cerr
-		}
-		p.Data = data
 	}
 	doc, cerr := m.prepareCreate(ctx, p.Data)
 	if cerr != nil {
@@ -160,57 +154,57 @@ func (m *mutation) create(ctx context.Context) *contract.Error {
 	return m.insert(ctx, doc)
 }
 
-// submitPublicForm validates answers against the view's configured source
-// DocType, then stores them in the shared tenant response table. The receipt,
-// response and audit row share the command transaction.
-func (m *mutation) submitPublicForm(ctx context.Context) *contract.Error {
+// createPublicRecord inserts a schema-validated record. When a published View
+// route is supplied, it also maintains the form response projection used by
+// existing Forms response screens and exports. Both writes, the audit and the
+// idempotency receipt are committed in one kernel transaction.
+func (m *mutation) createPublicRecord(ctx context.Context) *contract.Error {
 	var p RecordCreatePayload
-	if err := json.Unmarshal(m.op.Payload, &p); err != nil || p.PublicRoute == "" {
-		return contract.NewError(contract.CodeValidationFailed, "invalid public form submission")
+	if err := json.Unmarshal(m.op.Payload, &p); err != nil {
+		return contract.NewError(contract.CodeValidationFailed, "invalid public record creation payload")
 	}
-	view := m.run.Reg.Views.GetByRoute(p.PublicRoute)
-	if view == nil || view.Name == "" || view.SourceDocType != m.dt.Name {
-		return ErrPermission
-	}
-	filtered, cerr := m.publicFormData(p.Data)
+	filtered, cerr := m.publicCreateData(p.Data)
 	if cerr != nil {
 		return cerr
 	}
-	if validationErr := validatePublicFormAnswers(view.Components, filtered); validationErr != nil {
-		return validationErr
+	var view *doctype.View
+	if p.PublicRoute != "" {
+		view = m.run.Reg.Views.GetByRoute(p.PublicRoute)
+		if view == nil || view.Name == "" || view.SourceDocType != m.dt.Name || view.PublicAccess == nil || !view.PublicAccess.Enabled || !view.PublicAccess.AllowMutations {
+			return ErrPermission
+		}
+		if validationErr := validatePublicFormAnswers(view.Components, filtered); validationErr != nil {
+			return validationErr
+		}
 	}
 	doc, cerr := m.prepareCreate(ctx, filtered)
 	if cerr != nil {
 		return cerr
 	}
-	if claimErr := m.claim(); claimErr != nil {
-		return claimErr
+	if insertErr := m.insert(ctx, doc); insertErr != nil {
+		return insertErr
 	}
-	responseID := contract.NewEventID()
-	version := m.op.Context.ConfigRevision
-	if version == 0 {
-		version = p.FormRevision
+	if view != nil {
+		version := m.op.Context.ConfigRevision
+		if version == 0 {
+			version = p.FormRevision
+		}
+		query := `INSERT INTO _undakit_form_response (id,site,form_name,route,form_version,answers,created_at) VALUES (?,?,?,?,?,?,?)`
+		if _, err := m.run.Tx.ExecContext(ctx, db.Rebind(m.k.dialect(), query), doc.Name, m.op.Context.Site, view.Name, view.Route, version, string(filtered), time.Now().UTC()); err != nil {
+			return contract.NewError(contract.CodeDependencyUnavailable, "could not store form response")
+		}
 	}
-	query := `INSERT INTO _undakit_form_response (id,site,form_name,route,form_version,answers,created_at) VALUES (?,?,?,?,?,?,?)`
-	if _, err := m.run.Tx.ExecContext(ctx, db.Rebind(m.k.dialect(), query), responseID, m.op.Context.Site, view.Name, view.Route, version, string(filtered), time.Now().UTC()); err != nil {
-		return contract.NewError(contract.CodeDependencyUnavailable, "could not store form response")
-	}
-	row := m.k.buildAuditRow(m.op, m.def, m.run.OpID, auditOutcome{Doctype: m.dt.Name, DocName: responseID, Status: contract.StatusCompleted})
-	auditID, err := m.k.writeAudit(m.run.Tx, row)
-	if err != nil {
-		return contract.NewError(contract.CodeInternal, "audit write failed")
-	}
-	m.result = &ResultData{Doctype: m.dt.Name, Name: responseID, Created: true, Document: doc.ToMap(), AuditID: auditID, Operation: m.run.OpID}
 	return nil
 }
 
-// publicFormData drops every submitted field the doctype does not publish.
-func (m *mutation) publicFormData(raw json.RawMessage) (json.RawMessage, *contract.Error) {
+// publicCreateData drops fields the DocType does not explicitly accept from
+// anonymous create operations.
+func (m *mutation) publicCreateData(raw json.RawMessage) (json.RawMessage, *contract.Error) {
 	var submitted map[string]any
 	if err := json.Unmarshal(raw, &submitted); err != nil {
 		return nil, contract.NewError(contract.CodeValidationFailed, "public form data must be an object")
 	}
-	publicFields := m.dt.PublicFieldSet()
+	publicFields := m.dt.PublicCreateFieldSet()
 	filtered := make(map[string]any, len(submitted))
 	for field, value := range submitted {
 		if publicFields[field] {

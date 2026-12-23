@@ -489,9 +489,9 @@ func (h *Handler) HandlePublicView(c *gin.Context) {
 		}
 	}
 	c.JSON(http.StatusOK, Response{Data: map[string]any{
-		"view":                view,
-		"components":          filtered,
-		"is_public":           true,
+		"view":               view,
+		"components":         filtered,
+		"is_public":          true,
 		"public_path_prefix": publicPathPrefix,
 	}})
 }
@@ -2258,8 +2258,18 @@ func (h *Handler) HandlePublicCreate(c *gin.Context) {
 	}
 
 	dt := reg.Get(view.SourceDocType)
-	if dt == nil || dt.PublicAccess == nil || !dt.PublicAccess.Enabled {
-		writeError(c, http.StatusBadRequest, "permission.denied", "Doctype not public", nil)
+	if dt == nil || dt.PublicAccess == nil || !dt.PublicAccess.Enabled || !dt.PublicAccess.AllowCreate {
+		writeError(c, http.StatusForbidden, "permission.denied", "Doctype public creation is not enabled", nil)
+		return
+	}
+	dt.NormalizePublicAccess()
+	if err := dt.ValidatePublicAccess(); err != nil {
+		writeError(c, http.StatusServiceUnavailable, "public_access.invalid", "Doctype public creation is not configured correctly", nil)
+		return
+	}
+	key := strings.TrimSpace(c.GetHeader("Idempotency-Key"))
+	if key == "" || len(key) > 256 {
+		writeError(c, http.StatusBadRequest, "validation.required_field", "Idempotency-Key is required", nil)
 		return
 	}
 
@@ -2276,7 +2286,8 @@ func (h *Handler) HandlePublicCreate(c *gin.Context) {
 		internalError(c, "encoding public form submission", err)
 		return
 	}
-	commandResult, cerr := h.executeKernelOperation(c, kernel.CommandPublicFormSubmit, kernelRequest{Payload: payload})
+	c.Set("public_record_create_route", true)
+	commandResult, cerr := h.executeKernelOperation(c, kernel.CommandPublicRecordCreate, kernelRequest{Payload: payload})
 	if cerr != nil {
 		h.writeKernelError(c, cerr)
 		return

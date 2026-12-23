@@ -154,13 +154,17 @@ func (h *Handler) buildKernelOperation(c *gin.Context, commandName string, req k
 	}
 	authType := c.GetString("auth_type")
 	execution, verified := requestExecution(c)
-	if commandName == kernel.CommandPublicFormSubmit {
+	if commandName == kernel.CommandPublicRecordCreate && !c.GetBool("public_record_create_route") {
+		return fail(contract.NewError(contract.CodePermissionDenied, "Public record creation must use the public resource endpoint"))
+	}
+	if commandName == kernel.CommandPublicRecordCreate {
 		tenantID := c.GetString("site_id")
 		if tenantID == "" {
 			tenantID = site
 		}
+		principalID := "public-record"
 		publicExecution, err := policy.NewVerifiedExecution(contract.TenantID(tenantID), contract.ActorContext{
-			PrincipalID: "public-form", PrincipalType: contract.PrincipalPublic, Site: site, AuthenticatedAt: time.Now().UTC(),
+			PrincipalID: principalID, PrincipalType: contract.PrincipalPublic, Site: site, AuthenticatedAt: time.Now().UTC(),
 		})
 		if err != nil {
 			return fail(contract.NewError(contract.CodeUnauthenticated, "public form execution identity is invalid"))
