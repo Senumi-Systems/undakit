@@ -65,6 +65,16 @@ func (d *DocType) ValidatePublicAccess() error {
 			return err
 		}
 	}
+	if pa.AllowCreate {
+		if len(pa.CreateFields) == 0 {
+			return fmt.Errorf("public_access.create_fields must list at least one field when allow_create is enabled")
+		}
+		for _, field := range pa.CreateFields {
+			if err := d.validatePublicField(field); err != nil {
+				return fmt.Errorf("invalid public create field: %w", err)
+			}
+		}
+	}
 	for _, filter := range pa.Filters {
 		if filter.Field == "" {
 			return fmt.Errorf("public_access filter is missing field")
@@ -129,6 +139,19 @@ func (d *DocType) PublicFieldSet() map[string]bool {
 		return set
 	}
 	for _, field := range d.PublicAccess.Fields {
+		set[field] = true
+	}
+	return set
+}
+
+// PublicCreateFieldSet returns the fields accepted by the anonymous create API.
+// Response/read fields stay separate so server-derived fields cannot be forged.
+func (d *DocType) PublicCreateFieldSet() map[string]bool {
+	set := make(map[string]bool)
+	if d.PublicAccess == nil || !d.PublicAccess.AllowCreate {
+		return set
+	}
+	for _, field := range d.PublicAccess.CreateFields {
 		set[field] = true
 	}
 	return set

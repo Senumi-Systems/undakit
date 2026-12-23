@@ -783,10 +783,13 @@ func healthPayload(c *gin.Context) gin.H {
 	}
 }
 
-func RegisterPublicRoutesOnGroupWithRuntimeServices(apiGroup *gin.RouterGroup, registry *doctype.Registry, txManager *orm.TxManager, siteStorages map[string]storage.Backend, runtimeServices *SiteRuntimeServices) {
+func RegisterPublicRoutesOnGroupWithRuntimeServices(apiGroup *gin.RouterGroup, registry *doctype.Registry, txManager *orm.TxManager, siteStorages map[string]storage.Backend, runtimeServices *SiteRuntimeServices, scriptRunners ...script.Runner) {
 	handler := NewHandler(registry, txManager)
 	handler.SiteStorages = siteStorages
 	handler.RuntimeServices = runtimeServices
+	if len(scriptRunners) > 0 {
+		handler.ScriptRunner = scriptRunners[0]
+	}
 	apiGroup.Use(WorkAdmissionMiddleware(runtimeServices))
 	public := apiGroup.Group("/public/resource")
 	{
@@ -801,6 +804,7 @@ func RegisterPublicRoutesOnGroupWithRuntimeServices(apiGroup *gin.RouterGroup, r
 	// per tenant and client IP. The general API limiter remains in place too.
 	publicFormSubmitLimiter := netlimit.NewRateLimiter(0.2, 5)
 	apiGroup.POST("/v", publicFormSubmitLimiter.Middleware(), handler.HandlePublicCreate)
+	apiGroup.POST("/public/resource/:doctype", publicFormSubmitLimiter.Middleware(), handler.HandlePublicCreateRecord)
 	apiGroup.POST("/v/forms/analytics", handler.HandlePublicFormAnalytics)
 	apiGroup.GET("/system/branding", handler.HandleSystemBranding)
 	apiGroup.GET("/public/files/*path", handler.HandlePublicFileServe)

@@ -11,6 +11,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/senumi-systems/undakit-engine/internal/doctype"
+	"github.com/senumi-systems/undakit-engine/internal/kernel"
 	"github.com/senumi-systems/undakit-engine/internal/orm"
 )
 
@@ -48,6 +49,55 @@ func (h *Handler) HandlePublicList(c *gin.Context) {
 	}
 	setPublicCacheHeaders(c, pa)
 	c.JSON(http.StatusOK, Response{Data: result, Meta: &Meta{DocType: dt.Name, Total: total}})
+}
+
+// HandlePublicCreateRecord creates a record only when the DocType explicitly
+// opts into the generic public creation surface.
+func (h *Handler) HandlePublicCreateRecord(c *gin.Context) {
+	dt := h.siteRegistry(c).Get(c.Param("doctype"))
+	if dt == nil || dt.ModuleOwnerID != "" || dt.PublicAccess == nil || !dt.PublicAccess.Enabled || !dt.PublicAccess.AllowCreate {
+		writeError(c, http.StatusForbidden, "permission.denied", "Public creation is not enabled", nil)
+		return
+	}
+	dt.NormalizePublicAccess()
+	if err := dt.ValidatePublicAccess(); err != nil {
+		writeError(c, http.StatusServiceUnavailable, "public_access.invalid", "Public creation is not configured correctly", nil)
+		return
+	}
+	var raw map[string]any
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 128<<10)
+	if err := c.ShouldBindJSON(&raw); err != nil {
+		writeError(c, http.StatusBadRequest, "validation.invalid_json", "Invalid JSON", nil)
+		return
+	}
+	allowed := dt.PublicCreateFieldSet()
+	data := map[string]any{}
+	for key, value := range raw {
+		if allowed[key] {
+			data[key] = value
+		}
+	}
+	key := strings.TrimSpace(c.GetHeader("Idempotency-Key"))
+	if key == "" || len(key) > 256 {
+		writeError(c, http.StatusBadRequest, "validation.required_field", "Idempotency-Key is required", nil)
+		return
+	}
+	c.Set("public_record_create_route", true)
+	dataJSON, err := json.Marshal(data)
+	if err != nil {
+		writeError(c, http.StatusBadRequest, "validation.invalid_json", "Invalid JSON", nil)
+		return
+	}
+	doc, cerr := h.runKernelResourceMutation(c, resourceMutation{Command: kernel.CommandPublicRecordCreate, DocType: dt.Name, Data: dataJSON, IdempotencyKey: key})
+	if cerr != nil {
+		h.writeKernelError(c, cerr)
+		return
+	}
+	if doc == nil {
+		internalError(c, "creating public record", errors.New("missing record"))
+		return
+	}
+	c.JSON(http.StatusCreated, Response{Data: h.publicDocToMap(c, doc, dt)})
 }
 
 func (h *Handler) HandlePublicGet(c *gin.Context) {

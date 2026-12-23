@@ -15,6 +15,48 @@ fields:
   - fieldname: source_record
     fieldtype: Data
     label: Source Record
+  - fieldname: flow_id
+    fieldtype: Data
+    label: Customer Flow
+  - fieldname: flow_version
+    fieldtype: Int
+    label: Flow Version
+  - fieldname: items_json
+    fieldtype: JSON
+    label: Purchased Items
+    reqd: true
+  - fieldname: total
+    fieldtype: Currency
+    label: Total
+    reqd: true
+  - fieldname: currency
+    fieldtype: Data
+    label: Currency
+    default: KES
+  - fieldname: contact_name
+    fieldtype: Data
+    label: Contact Name
+  - fieldname: contact_phone
+    fieldtype: Data
+    label: Contact Phone
+  - fieldname: fulfilment_method
+    fieldtype: Select
+    label: Fulfilment Method
+    options: |
+      Pickup
+      Delivery
+  - fieldname: fulfilment_address
+    fieldtype: Text
+    label: Delivery Address
+  - fieldname: payment_status
+    fieldtype: Select
+    label: Payment Status
+    options: |
+      Pending
+      Succeeded
+      Failed
+      Refunded
+    default: Pending
   - fieldname: assignee
     fieldtype: Data
     label: Assignee

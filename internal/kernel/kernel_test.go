@@ -1539,7 +1539,8 @@ func TestPublicFormSubmitUsesConfiguredAllowlistThroughKernel(t *testing.T) {
 	s := newSite(t, "site-public-form")
 	defer s.DB.Close()
 	dt := s.Registry.Get("Task")
-	dt.PublicAccess = &doctype.PublicAccess{Enabled: true, Fields: []string{"answers_json"}}
+	dt.Fields = append(dt.Fields, doctype.Field{Fieldname: "answers_json", Fieldtype: "JSON", Label: "Answers"})
+	dt.PublicAccess = &doctype.PublicAccess{Enabled: true, AllowCreate: true, Fields: []string{"answers_json", "title"}, CreateFields: []string{"answers_json", "title"}}
 	s.Registry.Register(dt)
 	s.Registry.Views.Register(&doctype.View{
 		Name: "Public request", Route: "/request", SourceDocType: "Task",
@@ -1549,15 +1550,15 @@ func TestPublicFormSubmitUsesConfiguredAllowlistThroughKernel(t *testing.T) {
 	k := newKernel(s)
 	payload, err := json.Marshal(map[string]any{
 		"doctype": "Task", "public_route": "/request",
-		"data": map[string]any{"answers_json": map[string]any{"__hoja": map[string]any{
-			"answers":     map[string]any{"title": "Public ticket", "serial": "must-be-discarded"},
+		"data": map[string]any{"title": "Public ticket", "serial": "must-be-discarded", "answers_json": map[string]any{"__public_form": map[string]any{
+			"answers":     map[string]any{"title": "Public ticket"},
 			"url_context": map[string]any{"utm_source": "newsletter", "event": "demo"},
 		}}},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	op := kernel.Operation{Command: kernel.CommandPublicFormSubmit, Payload: payload}
+	op := kernel.Operation{Command: kernel.CommandPublicRecordCreate, Payload: payload}
 	op.Context.Site = s.Name
 	op.Context.User = "public"
 	op.Context.Source = kernel.SourceHTTP
@@ -1581,6 +1582,9 @@ func TestPublicFormSubmitUsesConfiguredAllowlistThroughKernel(t *testing.T) {
 	}
 	if !strings.Contains(answers, `"title":"Public ticket"`) || !strings.Contains(answers, `"utm_source":"newsletter"`) || strings.Contains(answers, "serial") {
 		t.Fatalf("public fields persisted answers=%s", answers)
+	}
+	if s.taskCount(t) != 1 {
+		t.Fatalf("public create produced %d records, want one", s.taskCount(t))
 	}
 
 	payload, _ = json.Marshal(map[string]any{"doctype": "Task", "public_route": "/disabled", "data": map[string]any{"title": "Denied"}})

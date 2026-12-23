@@ -1,0 +1,54 @@
+name: Customer Request
+module: Small Business
+title_field: reference
+search_fields: reference, status, flow_id, customer_name
+sort_field: modified
+sort_order: DESC
+
+fields:
+  - fieldname: reference
+    fieldtype: Data
+    label: Reference
+    reqd: true
+    unique: true
+    in_list_view: true
+  - fieldname: source_record
+    fieldtype: Data
+    label: Source Record
+  - fieldname: flow_id
+    fieldtype: Data
+    label: Customer Flow
+    reqd: true
+    in_list_view: true
+  - fieldname: flow_version
+    fieldtype: Int
+    label: Flow Version
+    reqd: true
+  - fieldname: request_data_json
+    fieldtype: JSON
+    label: Customer Request Details
+    reqd: true
+  - fieldname: customer_name
+    fieldtype: Data
+    label: Customer Name
+  - fieldname: customer_phone
+    fieldtype: Data
+    label: Customer Phone
+  - fieldname: fulfilment_method
+    fieldtype: Data
+    label: Pickup or Delivery
+  - fieldname: fulfilment_address
+    fieldtype: Text
+    label: Delivery Address
+  - fieldname: status
+    fieldtype: Select
+    label: Request Status
+    options: |
+      Awaiting Review
+      Clarification Requested
+      Quoted
+      Accepted
+      Declined
+      Completed
+    default: Awaiting Review
+    in_list_view: true

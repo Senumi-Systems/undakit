@@ -75,13 +75,13 @@ func TestHTTPAndPublicFormCannotUseGenericMutationOnCommandOnlyResources(t *test
 	if err := database.QueryRow("SELECT COUNT(*) FROM " + dialect.QuoteIdent(protected.RawTableName())).Scan(&rows); err != nil {
 		t.Fatal("count protected resource rows:", err)
 	}
-	if err := database.QueryRow("SELECT COUNT(*) FROM _undakit_operation_audit WHERE site=? AND command_name IN ('record.create','public_form.submit') AND status='completed'", site).Scan(&completedAudits); err != nil {
+	if err := database.QueryRow("SELECT COUNT(*) FROM _undakit_operation_audit WHERE site=? AND command_name IN ('record.create','public_record.create') AND status='completed'", site).Scan(&completedAudits); err != nil {
 		t.Fatal("count completed generic mutation audits:", err)
 	}
 	if err := database.QueryRow("SELECT COUNT(*) FROM _undakit_outbox WHERE site=?", site).Scan(&outboxEvents); err != nil {
 		t.Fatal("count generic mutation outbox events:", err)
 	}
-	if err := database.QueryRow("SELECT COUNT(*) FROM _undakit_idempotency_receipt WHERE site=? AND command_name IN ('record.create','public_form.submit')", site).Scan(&receipts); err != nil {
+	if err := database.QueryRow("SELECT COUNT(*) FROM _undakit_idempotency_receipt WHERE site=? AND command_name IN ('record.create','public_record.create')", site).Scan(&receipts); err != nil {
 		t.Fatal("count generic mutation receipts:", err)
 	}
 	if rows != 0 || completedAudits != 0 || outboxEvents != 0 || receipts != 0 {

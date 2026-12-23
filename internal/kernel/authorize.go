@@ -37,9 +37,35 @@ func authorize(reg *doctype.Registry, op Operation, def CommandDefinition) *cont
 	}
 	if resolved := reg.Get(doctypeName); resolved != nil {
 		doctypeName = resolved.Name
-		if resolved.AppendOnly && op.Command != CommandRecordCreate && op.Command != CommandPublicFormSubmit && op.Command != CommandRecordMutateBundle {
+		if resolved.AppendOnly && op.Command != CommandRecordCreate && op.Command != CommandPublicRecordCreate && op.Command != CommandRecordMutateBundle {
 			return contract.NewError(contract.CodeValidationFailed, "append-only records cannot be changed")
 		}
+	}
+	if op.Command == CommandPublicRecordCreate {
+		if op.Context.Actor.PrincipalType != contract.PrincipalPublic {
+			return ErrPermission
+		}
+		var payload RecordCreatePayload
+		if json.Unmarshal(op.Payload, &payload) != nil || payload.Doctype != doctypeName {
+			return contract.NewError(contract.CodeValidationFailed, "invalid public record creation payload")
+		}
+		target := reg.Get(doctypeName)
+		if target == nil || target.PublicAccess == nil || !target.PublicAccess.Enabled || !target.PublicAccess.AllowCreate || target.BusinessScopePolicy == contract.ScopeEntityOwned {
+			return ErrPermission
+		}
+		if err := target.ValidatePublicAccess(); err != nil {
+			return contract.NewError(contract.CodeValidationFailed, "public record creation is misconfigured")
+		}
+		if payload.PublicRoute != "" {
+			if reg.Views == nil {
+				return ErrPermission
+			}
+			view := reg.Views.GetByRoute(payload.PublicRoute)
+			if view == nil || view.PublicAccess == nil || !view.PublicAccess.Enabled || !view.PublicAccess.AllowMutations || view.SourceDocType != doctypeName || !viewPublishesPublicForm(view.Components, view.PublicAccess) {
+				return ErrPermission
+			}
+		}
+		return nil
 	}
 	if op.Command == CommandWorkflowStatusTransition {
 		return authorizeWorkflowStatusTransition(op, reg.Get(doctypeName))
@@ -54,6 +80,18 @@ func authorize(reg *doctype.Registry, op Operation, def CommandDefinition) *cont
 	}
 	_, err = decideOperationResource(op, reg, target, permission)
 	return err
+}
+
+func viewPublishesPublicForm(components []doctype.ViewComponent, access *doctype.ViewPublicAccess) bool {
+	for _, component := range components {
+		if component.Type == "public_form" && access.AllowsComponent(component.ID) {
+			return true
+		}
+		if viewPublishesPublicForm(component.Components, access) {
+			return true
+		}
+	}
+	return false
 }
 
 // bundleAuthorizationPermission returns the permission a command is authorized by. A

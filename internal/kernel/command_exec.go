@@ -188,9 +188,6 @@ func authorizeOp(reg *doctype.Registry, op Operation, def CommandDefinition, dyn
 			return contract.NewError(contract.CodePermissionDenied, "module execution is not authorized for this domain command")
 		}
 	}
-	if op.Command == CommandPublicFormSubmit {
-		return authorizePublicForm(reg, op)
-	}
 	if op.Command == CommandRecordMutateBundle {
 		if reg == nil {
 			return ErrPermission
@@ -380,7 +377,7 @@ func mutationTouchesCommandOnly(reg *doctype.Registry, op Operation) bool {
 		return dt.ModuleOwnershipMode == string(contract.MutationCommands)
 	}
 	switch op.Command {
-	case CommandRecordCreate, CommandRecordUpdate, CommandRecordDelete, CommandWorkflowStatusTransition, CommandPublicFormSubmit:
+	case CommandRecordCreate, CommandRecordUpdate, CommandRecordDelete, CommandWorkflowStatusTransition, CommandPublicRecordCreate:
 		return check(payloadDoctype(op.Payload))
 	case CommandRecordMutateBundle:
 		var payload RecordMutationBundlePayload
@@ -391,40 +388,6 @@ func mutationTouchesCommandOnly(reg *doctype.Registry, op Operation) bool {
 			if check(record.Doctype) {
 				return true
 			}
-		}
-	}
-	return false
-}
-
-func authorizePublicForm(reg *doctype.Registry, op Operation) *contract.Error {
-	if reg == nil || op.Context.Actor.PrincipalType != contract.PrincipalPublic {
-		return ErrPermission
-	}
-	var payload RecordCreatePayload
-	if err := json.Unmarshal(op.Payload, &payload); err != nil || payload.PublicRoute == "" || payload.Doctype == "" {
-		return contract.NewError(contract.CodeValidationFailed, "public form route and doctype are required")
-	}
-	if reg.Views == nil {
-		return ErrPermission
-	}
-	view := reg.Views.GetByRoute(payload.PublicRoute)
-	dt := reg.Get(payload.Doctype)
-	if view == nil || view.PublicAccess == nil || !view.PublicAccess.Enabled || !view.PublicAccess.AllowMutations || view.SourceDocType != payload.Doctype || !viewPublishesPublicForm(view.Components, view.PublicAccess) || dt == nil || dt.PublicAccess == nil || !dt.PublicAccess.Enabled {
-		return ErrPermission
-	}
-	if dt.BusinessScopePolicy == contract.ScopeEntityOwned {
-		return ErrPermission
-	}
-	return nil
-}
-
-func viewPublishesPublicForm(components []doctype.ViewComponent, access *doctype.ViewPublicAccess) bool {
-	for _, component := range components {
-		if component.Type == "public_form" && access.AllowsComponent(component.ID) {
-			return true
-		}
-		if viewPublishesPublicForm(component.Components, access) {
-			return true
 		}
 	}
 	return false

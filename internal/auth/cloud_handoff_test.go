@@ -109,17 +109,17 @@ func TestCloudHandoffRejectsCloudTenantMismatchWithoutSession(t *testing.T) {
 	}
 }
 
-func TestCloudHandoffRedeemsHojaAudience(t *testing.T) {
+func TestCloudHandoffRedeemsGenericAudience(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	cloud := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var request map[string]string
 		if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
 			t.Error(err)
 		}
-		if request["audience"] != "hoja" || request["tenant_id"] != "tenant-1" {
+		if request["audience"] != "forms-client" || request["tenant_id"] != "tenant-1" {
 			t.Errorf("Cloud redemption request = %#v", request)
 		}
-		_, _ = w.Write([]byte(`{"user_id":"usr_stable","tenant_id":"tenant-1","audience":"hoja"}`))
+		_, _ = w.Write([]byte(`{"user_id":"usr_stable","tenant_id":"tenant-1","audience":"forms-client"}`))
 	}))
 	defer cloud.Close()
 	db, mock, err := sqlmock.New()
@@ -136,7 +136,7 @@ func TestCloudHandoffRedeemsHojaAudience(t *testing.T) {
 		t.Fatal(err)
 	}
 	recorder := httptest.NewRecorder()
-	router.ServeHTTP(recorder, httptest.NewRequest(http.MethodPost, "/api/auth/cloud/handoff", strings.NewReader(`{"code":"opaque-code","audience":"hoja"}`)))
+	router.ServeHTTP(recorder, httptest.NewRequest(http.MethodPost, "/api/auth/cloud/handoff", strings.NewReader(`{"code":"opaque-code","audience":"forms-client"}`)))
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("status %d: %s", recorder.Code, recorder.Body.String())
 	}
@@ -152,7 +152,7 @@ func TestCloudHandoffRejectsUnsupportedAudienceAndCloudAudienceMismatch(t *testi
 		wantStatus                           int
 	}{
 		{name: "unsupported request", requestAudience: "other-app", wantStatus: http.StatusBadRequest},
-		{name: "cloud audience mismatch", requestAudience: "hoja", cloudAudience: "studio", wantStatus: http.StatusUnauthorized},
+		{name: "cloud audience mismatch", requestAudience: "forms-client", cloudAudience: "studio", wantStatus: http.StatusUnauthorized},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			cloud := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {

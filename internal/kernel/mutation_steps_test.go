@@ -32,8 +32,8 @@ func TestActingRoles(t *testing.T) {
 	}
 }
 
-func TestPublicFormDataKeepsOnlyPublishedFields(t *testing.T) {
-	dt := &doctype.DocType{Name: "Lead", PublicAccess: &doctype.PublicAccess{Fields: []string{"name"}}}
+func TestPublicCreateDataKeepsOnlyConfiguredFields(t *testing.T) {
+	dt := &doctype.DocType{Name: "Lead", PublicAccess: &doctype.PublicAccess{Enabled: true, AllowCreate: true, CreateFields: []string{"name"}}}
 	tests := []struct {
 		name    string
 		raw     string
@@ -47,7 +47,7 @@ func TestPublicFormDataKeepsOnlyPublishedFields(t *testing.T) {
 	m := &mutation{dt: dt}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			got, cerr := m.publicFormData(json.RawMessage(tc.raw))
+			got, cerr := m.publicCreateData(json.RawMessage(tc.raw))
 			if tc.wantErr {
 				if cerr == nil || cerr.Type != contract.CodeValidationFailed {
 					t.Fatalf("err = %v, want validation failure", cerr)
