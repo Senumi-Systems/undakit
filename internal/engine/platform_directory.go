@@ -58,6 +58,13 @@ func openPlatformSiteDirectoryWithOpener(driver, dsn, dialectName, rawCellID str
 	}
 	tunePlatformDBPool(database, driver, maxOpen)
 	slog.Info("database connected", "type", driver)
+	// The platform database also serves the process-level authentication
+	// routes. Bootstrap its system schema before those routes start their
+	// session and magic-link cleanup workers. Tenant databases repeat this
+	// idempotent bootstrap when they are activated.
+	if err = site.BootstrapSystemTables(context.Background(), database, kdb.Resolve(dialectName)); err != nil {
+		return PlatformSiteDirectory{}, fmt.Errorf("bootstrapping platform system tables: %w", err)
+	}
 	if err = site.BootstrapPlatformRegistry(context.Background(), database, kdb.Resolve(dialectName)); err != nil {
 		return PlatformSiteDirectory{}, fmt.Errorf("bootstrapping platform registry: %w", err)
 	}
