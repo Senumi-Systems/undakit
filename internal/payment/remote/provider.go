@@ -351,10 +351,11 @@ func (p *Provider) authorizationToken(ctx context.Context, userID string) (strin
 		return p.Token, nil
 	}
 	userID = strings.TrimSpace(userID)
+	publicCheckout := userID == "public-view"
 	if userID == "" {
 		return "", errors.New("payment request has no authenticated user")
 	}
-	if p.UserIDResolver != nil {
+	if p.UserIDResolver != nil && !publicCheckout {
 		resolved, err := p.UserIDResolver(ctx, userID)
 		if err != nil {
 			return "", fmt.Errorf("resolve Cloud payment subject: %w", err)
@@ -364,7 +365,11 @@ func (p *Provider) authorizationToken(ctx context.Context, userID string) (strin
 			return "", errors.New("payment user has no Cloud identity")
 		}
 	}
-	body, err := json.Marshal(map[string]string{"tenant_id": p.TenantID, "user_id": userID})
+	requestBody := map[string]any{"tenant_id": p.TenantID, "user_id": userID}
+	if publicCheckout {
+		requestBody = map[string]any{"tenant_id": p.TenantID, "public_checkout": true}
+	}
+	body, err := json.Marshal(requestBody)
 	if err != nil {
 		return "", err
 	}
