@@ -39,6 +39,7 @@ type ActionContext struct {
 	Subject        contract.SubjectRef
 	IdempotencyKey contract.IdempotencyKey
 	PinnedDispatch *contract.PinnedDispatch
+	SignalData     json.RawMessage
 }
 
 type Action interface {

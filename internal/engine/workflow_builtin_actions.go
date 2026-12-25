@@ -114,8 +114,13 @@ func validateBuiltinWorkflowSchema(ref contract.SchemaRef, raw json.RawMessage) 
 			return fmt.Errorf("status action input must be an object")
 		}
 		for key := range fields {
-			if key != "state_field" && key != "initial_state" && key != "transition_action" && key != "from" && key != "to" && key != "allowed_roles" && key != "required_fields" && key != "condition" && key != "doc_status" {
+			if key != "state_field" && key != "initial_state" && key != "transition_action" && key != "from" && key != "to" && key != "allowed_roles" && key != "required_fields" && key != "condition" && key != "doc_status" && key != "signal_field_mappings" {
 				return fmt.Errorf("unsupported status action input field %q", key)
+			}
+		}
+		for target, source := range config.SignalFieldMappings {
+			if strings.TrimSpace(target) != target || target == "" || strings.TrimSpace(source) != source || source == "" || len(target) > 160 || len(source) > 160 {
+				return fmt.Errorf("signal field mappings require valid source and target field names")
 			}
 		}
 		return nil
@@ -319,7 +324,8 @@ func statusWorkflowOperation(_ context.Context, action workflow.ActionContext, i
 		return kernel.Operation{}, contract.NewError(contract.CodeValidationFailed, err.Error())
 	}
 	var config struct {
-		TransitionAction string `json:"transition_action"`
+		TransitionAction    string            `json:"transition_action"`
+		SignalFieldMappings map[string]string `json:"signal_field_mappings"`
 	}
 	if err := json.Unmarshal(input.Data, &config); err != nil {
 		return kernel.Operation{}, err
@@ -328,7 +334,19 @@ func statusWorkflowOperation(_ context.Context, action workflow.ActionContext, i
 	if err != nil || revision == 0 {
 		return kernel.Operation{}, contract.NewError(contract.CodeConflict, "record revision is unavailable for a status transition")
 	}
-	payload, err := json.Marshal(kernel.WorkflowStatusTransitionPayload{Doctype: action.Subject.Kind, Name: action.Subject.ID, Action: config.TransitionAction, ExpectedRevision: revision})
+	fieldValues := map[string]any{}
+	if len(config.SignalFieldMappings) > 0 {
+		var signal map[string]any
+		if len(action.SignalData) == 0 || json.Unmarshal(action.SignalData, &signal) != nil {
+			return kernel.Operation{}, contract.NewError(contract.CodeValidationFailed, "workflow signal data is unavailable for configured field mappings")
+		}
+		for target, source := range config.SignalFieldMappings {
+			if value, ok := signal[source]; ok && value != nil {
+				fieldValues[target] = value
+			}
+		}
+	}
+	payload, err := json.Marshal(kernel.WorkflowStatusTransitionPayload{Doctype: action.Subject.Kind, Name: action.Subject.ID, Action: config.TransitionAction, ExpectedRevision: revision, FieldValues: fieldValues})
 	if err != nil {
 		return kernel.Operation{}, contract.NewError(contract.CodeInternal, "could not encode status transition")
 	}

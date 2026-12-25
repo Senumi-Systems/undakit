@@ -37,8 +37,9 @@ type StatusTransition struct {
 // record.update_status step. Publishing the workflow publishes this policy and
 // its executable transition together.
 type StatusActionConfig struct {
-	StateField   string `json:"state_field"`
-	InitialState string `json:"initial_state"`
+	StateField          string            `json:"state_field"`
+	InitialState        string            `json:"initial_state"`
+	SignalFieldMappings map[string]string `json:"signal_field_mappings,omitempty"`
 	StatusTransition
 }
 

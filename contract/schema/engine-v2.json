@@ -6224,6 +6224,12 @@
           "maximum": 2678400,
           "minimum": 1,
           "type": "integer"
+        },
+        "capture_fields": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "required": [
@@ -12545,6 +12551,12 @@
           "maximum": 2678400,
           "minimum": 1,
           "type": "integer"
+        },
+        "capture_fields": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "required": [

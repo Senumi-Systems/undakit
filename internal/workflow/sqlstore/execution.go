@@ -671,6 +671,11 @@ func (s *ExecutionStore) CommitStepInTx(ctx context.Context, tx *sql.Tx, change 
 			return fmt.Errorf("check workflow event inbox during wait registration: %w", err)
 		}
 	}
+	if terminal {
+		if _, err = tx.ExecContext(ctx, db.Rebind(s.dialect, `DELETE FROM _undakit_workflow_signal_result WHERE tenant_id=? AND instance_id=?`), string(change.Claim.Tenant), string(change.Claim.InstanceID)); err != nil {
+			return fmt.Errorf("clear captured workflow signal fields: %w", err)
+		}
+	}
 	for _, event := range change.Events {
 		if err := s.events.Append(ctx, tx, event); err != nil {
 			return fmt.Errorf("append workflow event %s: %w", event.Type, err)

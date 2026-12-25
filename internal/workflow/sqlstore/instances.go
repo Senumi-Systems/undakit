@@ -402,8 +402,9 @@ func getInstanceTx(ctx context.Context, q interface {
 	var businessScopeJSON sql.NullString
 	var wakeRaw sql.NullTime
 	var wakeText sql.NullString
+	var signalData sql.NullString
 	if dialect.DriverName() == "libsql" {
-		err := q.QueryRowContext(ctx, db.Rebind(dialect, `SELECT id,revision,definition_id,definition_version,subject_kind,subject_id,subject_revision,business_scope_json,status,current_step,next_wake_at,created_at,updated_at FROM _undakit_workflow_instance WHERE tenant_id = ? AND id = ?`), string(tenant), string(id)).Scan(&value.ID, &revision, &value.DefinitionID, &value.DefinitionVersion, &value.Subject.Kind, &value.Subject.ID, &value.Subject.Revision, &businessScopeJSON, &value.Status, &value.CurrentStep, &wakeText, &createdRaw, &updatedRaw)
+		err := q.QueryRowContext(ctx, db.Rebind(dialect, `SELECT id,revision,definition_id,definition_version,subject_kind,subject_id,subject_revision,business_scope_json,status,current_step,next_wake_at,created_at,updated_at,(SELECT payload_json FROM _undakit_workflow_signal_result r WHERE r.tenant_id=_undakit_workflow_instance.tenant_id AND r.instance_id=_undakit_workflow_instance.id) FROM _undakit_workflow_instance WHERE tenant_id = ? AND id = ?`), string(tenant), string(id)).Scan(&value.ID, &revision, &value.DefinitionID, &value.DefinitionVersion, &value.Subject.Kind, &value.Subject.ID, &value.Subject.Revision, &businessScopeJSON, &value.Status, &value.CurrentStep, &wakeText, &createdRaw, &updatedRaw, &signalData)
 		if err != nil {
 			return contract.WorkflowInstance{}, err
 		}
@@ -415,13 +416,16 @@ func getInstanceTx(ctx context.Context, q interface {
 			value.NextWakeAt = &parsed
 		}
 	} else {
-		err := q.QueryRowContext(ctx, db.Rebind(dialect, `SELECT id,revision,definition_id,definition_version,subject_kind,subject_id,subject_revision,business_scope_json,status,current_step,next_wake_at,created_at,updated_at FROM _undakit_workflow_instance WHERE tenant_id = ? AND id = ?`), string(tenant), string(id)).Scan(&value.ID, &revision, &value.DefinitionID, &value.DefinitionVersion, &value.Subject.Kind, &value.Subject.ID, &value.Subject.Revision, &businessScopeJSON, &value.Status, &value.CurrentStep, &wakeRaw, &createdRaw, &updatedRaw)
+		err := q.QueryRowContext(ctx, db.Rebind(dialect, `SELECT id,revision,definition_id,definition_version,subject_kind,subject_id,subject_revision,business_scope_json,status,current_step,next_wake_at,created_at,updated_at,(SELECT payload_json FROM _undakit_workflow_signal_result r WHERE r.tenant_id=_undakit_workflow_instance.tenant_id AND r.instance_id=_undakit_workflow_instance.id) FROM _undakit_workflow_instance WHERE tenant_id = ? AND id = ?`), string(tenant), string(id)).Scan(&value.ID, &revision, &value.DefinitionID, &value.DefinitionVersion, &value.Subject.Kind, &value.Subject.ID, &value.Subject.Revision, &businessScopeJSON, &value.Status, &value.CurrentStep, &wakeRaw, &createdRaw, &updatedRaw, &signalData)
 		if err != nil {
 			return contract.WorkflowInstance{}, err
 		}
 		if wakeRaw.Valid {
 			value.NextWakeAt = &wakeRaw.Time
 		}
+	}
+	if signalData.Valid {
+		value.LastSignalData = json.RawMessage(signalData.String)
 	}
 	if businessScopeJSON.Valid {
 		storedContext, err := decodePersistedWorkflowBusinessContext(businessScopeJSON.String, tenant)

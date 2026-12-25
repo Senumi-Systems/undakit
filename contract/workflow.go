@@ -104,8 +104,9 @@ type HumanSpec struct {
 
 //contract:wire:v2
 type WaitSpec struct {
-	EventType        string `json:"event_type,omitempty"`
-	CorrelationField string `json:"correlation_field,omitempty"`
+	EventType        string   `json:"event_type,omitempty"`
+	CorrelationField string   `json:"correlation_field,omitempty"`
+	CaptureFields    []string `json:"capture_fields,omitempty"`
 	// OutcomeField optionally selects the event destination from a second
 	// registered string field in the matching event payload.
 	OutcomeField  string            `json:"outcome_field,omitempty"`
@@ -201,18 +202,19 @@ type StartWorkflow struct {
 
 //contract:wire:v2
 type WorkflowInstance struct {
-	ID                InstanceID     `json:"id"`
-	Revision          Revision       `json:"revision"`
-	DefinitionID      DefinitionID   `json:"definition_id"`
-	DefinitionVersion uint32         `json:"definition_version"`
-	Subject           SubjectRef     `json:"subject"`
-	BusinessScope     BusinessScope  `json:"business_scope,omitempty"`
-	CausationDepth    uint16         `json:"causation_depth,omitempty"`
-	Status            InstanceStatus `json:"status"`
-	CurrentStep       StepID         `json:"current_step"`
-	NextWakeAt        *time.Time     `json:"next_wake_at,omitempty"`
-	CreatedAt         time.Time      `json:"created_at"`
-	UpdatedAt         time.Time      `json:"updated_at"`
+	ID                InstanceID      `json:"id"`
+	Revision          Revision        `json:"revision"`
+	DefinitionID      DefinitionID    `json:"definition_id"`
+	DefinitionVersion uint32          `json:"definition_version"`
+	Subject           SubjectRef      `json:"subject"`
+	BusinessScope     BusinessScope   `json:"business_scope,omitempty"`
+	CausationDepth    uint16          `json:"causation_depth,omitempty"`
+	Status            InstanceStatus  `json:"status"`
+	CurrentStep       StepID          `json:"current_step"`
+	NextWakeAt        *time.Time      `json:"next_wake_at,omitempty"`
+	CreatedAt         time.Time       `json:"created_at"`
+	UpdatedAt         time.Time       `json:"updated_at"`
+	LastSignalData    json.RawMessage `json:"-"`
 }
 
 //contract:wire:v2

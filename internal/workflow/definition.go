@@ -130,6 +130,11 @@ func ValidateRecordActionFields(definition contract.WorkflowDefinition, schemas 
 					issues = append(issues, contract.ValidationIssue{Path: fmt.Sprintf("steps[%d].action.input.required_fields[%d]", i, j), Code: "unknown_field", Detail: "required field does not exist on the selected table"})
 				}
 			}
+			for field := range config.SignalFieldMappings {
+				if !workflowConditionField.MatchString(field) || !schemas.RecordFieldExists(definition.Trigger.Table, field) {
+					issues = append(issues, contract.ValidationIssue{Path: fmt.Sprintf("steps[%d].action.input.signal_field_mappings.%s", i, field), Code: "unknown_field", Detail: "signal mapping target must be a field on the selected table"})
+				}
+			}
 			continue
 		}
 		if step.Action.Name != "email.send" && step.Action.Name != "notification.send" {
@@ -417,6 +422,14 @@ func ValidateDefinition(def contract.WorkflowDefinition, catalog ActionResolver,
 				continue
 			}
 			wait := step.Wait
+			if len(wait.CaptureFields) > 100 {
+				add(path+".wait.capture_fields", "too_many_fields", "at most 100 event fields may be captured")
+			}
+			for j, field := range wait.CaptureFields {
+				if !workflowConditionField.MatchString(field) {
+					add(fmt.Sprintf("%s.wait.capture_fields[%d]", path, j), "invalid_field", "captured event field name is invalid")
+				}
+			}
 			if wait.TimeoutSeconds == 0 || wait.TimeoutSeconds > 2678400 {
 				add(path+".wait.timeout_seconds", "timeout_required", "wait timeout must be between 1 second and 31 days")
 			}

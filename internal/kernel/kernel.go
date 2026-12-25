@@ -105,10 +105,11 @@ type RecordUpdatePayload struct {
 // WorkflowStatusTransitionPayload applies a configured transition to one
 // record without exposing its workflow state as an ordinary field update.
 type WorkflowStatusTransitionPayload struct {
-	Doctype          string `json:"doctype"`
-	Name             string `json:"name"`
-	Action           string `json:"action"`
-	ExpectedRevision uint64 `json:"expected_revision,omitempty"`
+	Doctype          string         `json:"doctype"`
+	Name             string         `json:"name"`
+	Action           string         `json:"action"`
+	ExpectedRevision uint64         `json:"expected_revision,omitempty"`
+	FieldValues      map[string]any `json:"field_values,omitempty"`
 }
 
 // CommandDefinition is the single registered description of a command:

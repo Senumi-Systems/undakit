@@ -44,6 +44,12 @@ func (m *mutation) transition(ctx context.Context) *contract.Error {
 	if cerr != nil {
 		return cerr
 	}
+	for field, value := range p.FieldValues {
+		if m.dt.GetField(field) == nil || field == statusPolicy.StateField {
+			return contract.NewError(contract.CodeValidationFailed, "workflow signal mapping targets an invalid record field")
+		}
+		doc.Set(field, value)
+	}
 	return m.saveTransition(ctx, doc, oldDoc, scope)
 }
 

@@ -412,6 +412,22 @@ func (s *ExecutionStore) applySignalPairTx(ctx context.Context, tx *sql.Tx, tena
 			return false, fmt.Errorf("count resumed workflow event waits: %w", err)
 		}
 		if changed == 1 {
+			storeSignal := `INSERT INTO _undakit_workflow_signal_result (tenant_id,instance_id,payload_json) VALUES (?,?,?)`
+			switch s.dialect.DriverName() {
+			case "postgres":
+				storeSignal += ` ON CONFLICT (tenant_id,instance_id) DO UPDATE SET payload_json=EXCLUDED.payload_json`
+			case "mysql":
+				storeSignal += ` ON DUPLICATE KEY UPDATE payload_json=VALUES(payload_json)`
+			default:
+				storeSignal = `INSERT OR REPLACE INTO _undakit_workflow_signal_result (tenant_id,instance_id,payload_json) VALUES (?,?,?)`
+			}
+			captured, captureErr := capturedSignalData(step.Wait.CaptureFields, envelope.Data)
+			if captureErr != nil {
+				return false, captureErr
+			}
+			if _, err := tx.ExecContext(ctx, db.Rebind(s.dialect, storeSignal), string(tenant), pair.instanceID, string(captured)); err != nil {
+				return false, fmt.Errorf("persist matched workflow signal payload: %w", err)
+			}
 			if _, err := tx.ExecContext(ctx, db.Rebind(s.dialect, `DELETE FROM _undakit_workflow_process_timer WHERE tenant_id=? AND instance_id=? AND step_id=?`), string(tenant), pair.instanceID, pair.stepID); err != nil {
 				return false, fmt.Errorf("delete signalled workflow timer: %w", err)
 			}
@@ -452,6 +468,27 @@ func (s *ExecutionStore) applySignalPairTx(ctx context.Context, tx *sql.Tx, tena
 		return false, fmt.Errorf("record workflow signal receipt: %w", err)
 	}
 	return matched, nil
+}
+
+func capturedSignalData(fields []string, payload json.RawMessage) (json.RawMessage, error) {
+	if len(fields) == 0 {
+		return json.RawMessage(`{}`), nil
+	}
+	var source map[string]json.RawMessage
+	if err := json.Unmarshal(payload, &source); err != nil {
+		return nil, fmt.Errorf("decode workflow signal payload for capture: %w", err)
+	}
+	selected := make(map[string]json.RawMessage, len(fields))
+	for _, field := range fields {
+		if value, ok := source[field]; ok {
+			selected[field] = value
+		}
+	}
+	encoded, err := json.Marshal(selected)
+	if err != nil {
+		return nil, fmt.Errorf("encode captured workflow signal fields: %w", err)
+	}
+	return encoded, nil
 }
 
 func eventWaitDestination(wait *contract.WaitSpec, payload json.RawMessage) (contract.StepID, bool, error) {
