@@ -6,6 +6,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -25,14 +26,14 @@ func TestRequestSendsStableIntentKeyAndContext(t *testing.T) {
 		if r.Header.Get("Authorization") != "Bearer shared-token" {
 			t.Fatal("service credential missing")
 		}
-		if r.Header.Get("X-Undakit-Tenant-ID") != "tenant-a" {
-			t.Fatalf("tenant scope header = %q", r.Header.Get("X-Undakit-Tenant-ID"))
+		if r.Header.Get("X-Kora-Tenant-ID") != "tenant-a" {
+			t.Fatalf("tenant scope header = %q", r.Header.Get("X-Kora-Tenant-ID"))
 		}
 		var body map[string]any
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 			t.Fatal(err)
 		}
-		if body["intent_id"] != "01KINTENT000000000000000000" || body["purpose"] != "Sale SALE-7" || body["business_name"] != "Demo Shop" {
+		if body["intent_id"] != "01KINTENT000000000000000000" || body["purpose"] != "Sale SALE-7" || body["business_name"] != "Demo Shop" || body["contact"] != "254712345678" {
 			t.Fatalf("request context = %#v", body)
 		}
 		source := body["source"].(map[string]any)
@@ -45,9 +46,39 @@ func TestRequestSendsStableIntentKeyAndContext(t *testing.T) {
 	}))
 	defer server.Close()
 	p := &Provider{ProviderName: "daraja", BaseURL: server.URL, Token: "shared-token", TenantID: "tenant-a", Client: server.Client()}
-	out, err := p.Request(context.Background(), payment.Intent{ID: "01KINTENT000000000000000000", Provider: "daraja", Actor: "tenant-user", Amount: decimal.NewFromInt(10), Currency: "KES", Contact: "254700000000", SourceDoctype: "Sale", SourceID: "SALE-7", SourceRevision: "2", PaymentMethodID: "Main Till", DestinationType: "till", DestinationNumber: "1234567", BusinessName: "Demo Shop", Purpose: "Sale SALE-7"})
+	out, err := p.Request(context.Background(), payment.Intent{ID: "01KINTENT000000000000000000", Provider: "daraja", Actor: "tenant-user", Amount: decimal.NewFromInt(10), Currency: "KES", Contact: "0712 345 678", SourceDoctype: "Sale", SourceID: "SALE-7", SourceRevision: "2", PaymentMethodID: "Main Till", DestinationType: "till", DestinationNumber: "1234567", BusinessName: "Demo Shop", Purpose: "Sale SALE-7"})
 	if err != nil || out.State != payment.StatePending || out.ProviderRequestID != "co-1" {
 		t.Fatalf("outcome = %+v, %v", out, err)
+	}
+}
+
+func TestNormalizeKenyanContact(t *testing.T) {
+	for _, tc := range []struct{ input, want string }{
+		{"0712345678", "254712345678"},
+		{"01 2345 6789", "254123456789"},
+		{"+254 712-345-678", "254712345678"},
+		{"254712345678", "254712345678"},
+		{"712345678", "254712345678"},
+		{"00254712345678", "254712345678"},
+		{"12345", "12345"},
+		{"abc0712345678", "abc0712345678"},
+	} {
+		if got := normalizeKenyanContact(tc.input); got != tc.want {
+			t.Errorf("normalizeKenyanContact(%q) = %q, want %q", tc.input, got, tc.want)
+		}
+	}
+}
+
+func TestRejectedPaymentServiceMessageIsPreserved(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = w.Write([]byte(`{"error":"phone must be in Kenyan international format"}`))
+	}))
+	defer server.Close()
+	p := &Provider{ProviderName: "daraja", BaseURL: server.URL, Token: "shared-token", TenantID: "tenant-a", Client: server.Client()}
+	_, err := p.Request(context.Background(), payment.Intent{ID: "intent-1", Provider: "daraja", Amount: decimal.NewFromInt(10), Currency: "KES", Contact: "0712345678", SourceDoctype: "Sale", SourceID: "SALE-7", PaymentMethodID: "Till", DestinationType: "till", DestinationNumber: "1234567", BusinessName: "Demo Shop", Purpose: "Sale SALE-7"})
+	if err == nil || !strings.Contains(err.Error(), "phone must be in Kenyan international format") {
+		t.Fatalf("rejection error = %v", err)
 	}
 }
 
@@ -103,8 +134,8 @@ func TestReconcileMapsSucceededState(t *testing.T) {
 		if r.Method != http.MethodGet || r.URL.Path != "/v1/payment-intents/intent-1" {
 			t.Fatalf("reconcile request = %s %s", r.Method, r.URL.Path)
 		}
-		if r.Header.Get("X-Undakit-Tenant-ID") != "tenant-a" {
-			t.Fatalf("tenant scope header = %q", r.Header.Get("X-Undakit-Tenant-ID"))
+		if r.Header.Get("X-Kora-Tenant-ID") != "tenant-a" {
+			t.Fatalf("tenant scope header = %q", r.Header.Get("X-Kora-Tenant-ID"))
 		}
 		_, _ = w.Write([]byte(`{"intent_id":"intent-1","provider":"daraja","state":"succeeded","provider_reference":"RCPT1"}`))
 	}))
@@ -125,8 +156,8 @@ func TestCreateLinkUsesUndakitIntentIDForStableLink(t *testing.T) {
 		if r.Header.Get("Idempotency-Key") != id {
 			t.Fatalf("idempotency key = %q", r.Header.Get("Idempotency-Key"))
 		}
-		if r.Header.Get("X-Undakit-Tenant-ID") != "tenant-a" {
-			t.Fatalf("tenant scope header = %q", r.Header.Get("X-Undakit-Tenant-ID"))
+		if r.Header.Get("X-Kora-Tenant-ID") != "tenant-a" {
+			t.Fatalf("tenant scope header = %q", r.Header.Get("X-Kora-Tenant-ID"))
 		}
 		var body map[string]any
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {

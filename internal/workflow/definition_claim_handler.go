@@ -152,7 +152,7 @@ func (h *DefinitionClaimHandler) handleTimedWait(ctx context.Context, claim Clai
 	}
 	change.NextWakeAt = &wake
 	if step.Wait.EventType != "" {
-		if step.Wait.CorrelationField == "" || step.Wait.OnEvent == "" || instance.Subject.ID == "" || len(instance.Subject.ID) > 512 {
+		if step.Wait.CorrelationField == "" || (step.Wait.OnEvent == "" && len(step.Wait.OutcomeRoutes) == 0) || instance.Subject.ID == "" || len(instance.Subject.ID) > 512 {
 			return contract.NewError(contract.CodeValidationFailed, "pinned workflow event wait has invalid correlation")
 		}
 		change.EventWait = &EventWaitSubscription{

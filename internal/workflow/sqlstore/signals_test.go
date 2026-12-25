@@ -122,6 +122,22 @@ func TestWorkflowSignalCannotResumeWaitInAnotherEntityScope(t *testing.T) {
 	}
 }
 
+func TestEventWaitDestinationRoutesPaymentOutcome(t *testing.T) {
+	wait := &contract.WaitSpec{OutcomeField: "state", OutcomeRoutes: map[string]contract.StepID{
+		"confirmed": "paid", "failed": "not-paid", "cancelled": "not-paid", "expired": "not-paid",
+	}}
+	for _, tc := range []struct {
+		state string
+		want  contract.StepID
+		ok    bool
+	}{{"confirmed", "paid", true}, {"failed", "not-paid", true}, {"cancelled", "not-paid", true}, {"expired", "not-paid", true}, {"unknown", "", false}} {
+		got, ok, err := eventWaitDestination(wait, json.RawMessage(`{"state":"`+tc.state+`"}`))
+		if err != nil || got != tc.want || ok != tc.ok {
+			t.Fatalf("eventWaitDestination(%q) = (%q,%t,%v), want (%q,%t,nil)", tc.state, got, ok, err, tc.want, tc.ok)
+		}
+	}
+}
+
 func expectWorkflowSourceSequence(mock sqlmock.Sqlmock, tenant string, sequence int64) {
 	mock.ExpectExec("INSERT INTO _undakit_tenant_event_sequence").WillReturnResult(sqlmock.NewResult(0, 1))
 	mock.ExpectQuery("SELECT last_sequence FROM _undakit_tenant_event_sequence WHERE id = 1 FOR UPDATE").

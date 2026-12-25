@@ -79,7 +79,17 @@ func (selfHostedWorkflowSchemas) Validate(contract.SchemaRef, json.RawMessage) e
 
 type selfHostedWorkflowWaitFields struct{}
 
-func (selfHostedWorkflowWaitFields) RegisteredCorrelationField(string, string) bool { return false }
+func (selfHostedWorkflowWaitFields) RegisteredCorrelationField(eventType, field string) bool {
+	if eventType != "undakit.payment.outcome" {
+		return false
+	}
+	switch field {
+	case "intent_id", "source_doctype", "source_id", "state":
+		return true
+	default:
+		return false
+	}
+}
 
 type tenantWorkflowSchemas struct {
 	base     workflow.PayloadSchemaRegistry
@@ -184,44 +194,44 @@ type tenantWorkflowDeps struct {
 	humanWaits *sweep.Wake
 }
 
-func configureTenantWorkflow(ctx context.Context, cfg *WorkflowTenantConfig, loaded *knet.LoadedSite, deps tenantWorkflowDeps) (*workflow.ExecutionWorker, *workflow.Service, *workflow.InstanceService, error) {
+func configureTenantWorkflow(ctx context.Context, cfg *WorkflowTenantConfig, loaded *knet.LoadedSite, deps tenantWorkflowDeps) (*workflow.ExecutionWorker, *workflow.Service, *workflow.InstanceService, workflow.SignalStore, error) {
 	if loaded == nil || loaded.DB == nil || deps.dialect == nil || deps.admission == nil {
-		return nil, nil, nil, fmt.Errorf("tenant workflow requires runtime, database, dialect and active-work admission")
+		return nil, nil, nil, nil, fmt.Errorf("tenant workflow requires runtime, database, dialect and active-work admission")
 	}
 	if deps.domainKernel == nil {
-		return nil, nil, nil, fmt.Errorf("tenant workflow requires the tenant-scoped domain kernel")
+		return nil, nil, nil, nil, fmt.Errorf("tenant workflow requires the tenant-scoped domain kernel")
 	}
 	definitionStore, err := workflowsql.NewDefinitionStore(loaded.DB, deps.dialect)
 	if err != nil {
-		return nil, nil, nil, err
+		return nil, nil, nil, nil, err
 	}
 	deps.domainKernel.WorkflowStatusPolicies = definitionStore
 	instanceStore, err := workflowsql.NewInstanceStore(loaded.DB, deps.dialect)
 	if err != nil {
-		return nil, nil, nil, err
+		return nil, nil, nil, nil, err
 	}
 	if loaded.RuntimeServices != nil {
 		loaded.RuntimeServices.WorkflowOpenWorkInspector = instanceStore
 	}
 	executionStore, err := workflowsql.NewExecutionStore(loaded.DB, deps.dialect)
 	if err != nil {
-		return nil, nil, nil, err
+		return nil, nil, nil, nil, err
 	}
 	tenant, err := contract.ParseTenantID(loaded.SiteID)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("workflow stable tenant ID: %w", err)
+		return nil, nil, nil, nil, fmt.Errorf("workflow stable tenant ID: %w", err)
 	}
 	ensureCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	err = withTenantWorkAdmission(ensureCtx, deps.admission, "ensure durable workflow schema", func() error { return definitionStore.Ensure(ensureCtx) })
 	cancel()
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("ensure durable workflow schema: %w", err)
+		return nil, nil, nil, nil, fmt.Errorf("ensure durable workflow schema: %w", err)
 	}
 	if cfg == nil {
-		return nil, nil, nil, nil
+		return nil, nil, nil, executionStore, nil
 	}
 	if cfg.Schemas == nil || cfg.Waits == nil || cfg.Evaluator == nil {
-		return nil, nil, nil, fmt.Errorf("workflow runtime schema and evaluator dependencies are required")
+		return nil, nil, nil, nil, fmt.Errorf("workflow runtime schema and evaluator dependencies are required")
 	}
 	workflowSchemas := tenantWorkflowSchemas{base: cfg.Schemas, registry: loaded.Registry, mailer: cfg.Mailer != nil, bus: cfg.EventBus != nil}
 	registrations := append([]workflow.ActionRegistration(nil), cfg.Registrations...)
@@ -238,14 +248,14 @@ func configureTenantWorkflow(ctx context.Context, cfg *WorkflowTenantConfig, loa
 	serviceGrants := append([]policy.Grant(nil), cfg.ServiceGrants...)
 	for _, grant := range serviceGrants {
 		if !grant.Valid() {
-			return nil, nil, nil, fmt.Errorf("workflow service grant %q:%q is invalid", grant.Resource, grant.Operation)
+			return nil, nil, nil, nil, fmt.Errorf("workflow service grant %q:%q is invalid", grant.Resource, grant.Operation)
 		}
 	}
 	allGrants := append([]policy.Grant(nil), serviceGrants...)
 	actionGrants := make([]policy.Grant, 0, len(registrations))
 	for _, registration := range registrations {
 		if !registration.RequiredGrant.Valid() {
-			return nil, nil, nil, fmt.Errorf("workflow action %s@%d has no valid required grant", registration.Key.Name, registration.Key.Version)
+			return nil, nil, nil, nil, fmt.Errorf("workflow action %s@%d has no valid required grant", registration.Key.Name, registration.Key.Version)
 		}
 		actionGrants = append(actionGrants, registration.RequiredGrant)
 		allGrants = append(allGrants, registration.RequiredGrant)
@@ -256,21 +266,21 @@ func configureTenantWorkflow(ctx context.Context, cfg *WorkflowTenantConfig, loa
 	} else {
 		legacyIdentity, identityErr := cfg.Identity(tenant)
 		if identityErr != nil {
-			return nil, nil, nil, fmt.Errorf("assemble compatibility workflow identity: %w", identityErr)
+			return nil, nil, nil, nil, fmt.Errorf("assemble compatibility workflow identity: %w", identityErr)
 		}
 		identity, err = newScopedWorkflowIdentity(legacyIdentity, tenant, loaded.Name, allGrants)
 	}
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("assemble tenant workflow service identity: %w", err)
+		return nil, nil, nil, nil, fmt.Errorf("assemble tenant workflow service identity: %w", err)
 	}
 	if identity == nil {
-		return nil, nil, nil, fmt.Errorf("tenant workflow service identity is unavailable")
+		return nil, nil, nil, nil, fmt.Errorf("tenant workflow service identity is unavailable")
 	}
 	grantCtx, cancelGrants := context.WithTimeout(ctx, 5*time.Second)
 	err = identity.RequireActionGrants(grantCtx, tenant, actionGrants)
 	cancelGrants()
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("verify workflow service action grants: %w", err)
+		return nil, nil, nil, nil, fmt.Errorf("verify workflow service action grants: %w", err)
 	}
 	for _, registration := range registrations {
 		lease := registration.CapabilityLease
@@ -281,7 +291,7 @@ func configureTenantWorkflow(ctx context.Context, cfg *WorkflowTenantConfig, loa
 			continue
 		}
 		if cfg.CapabilityLeases == nil || lease == nil {
-			return nil, nil, nil, fmt.Errorf("pinned workflow capability %s@%d has no durable lease manager", registration.Key.Name, registration.Key.Version)
+			return nil, nil, nil, nil, fmt.Errorf("pinned workflow capability %s@%d has no durable lease manager", registration.Key.Name, registration.Key.Version)
 		}
 		leaseCtx, cancelLease := context.WithTimeout(ctx, 5*time.Second)
 		leaseErr := withTenantWorkAdmission(leaseCtx, deps.admission, "ensure pinned workflow capability lease", func() error {
@@ -289,23 +299,23 @@ func configureTenantWorkflow(ctx context.Context, cfg *WorkflowTenantConfig, loa
 		})
 		cancelLease()
 		if leaseErr != nil {
-			return nil, nil, nil, fmt.Errorf("ensure workflow capability lease for %s@%d: %w", registration.Key.Name, registration.Key.Version, leaseErr)
+			return nil, nil, nil, nil, fmt.Errorf("ensure workflow capability lease for %s@%d: %w", registration.Key.Name, registration.Key.Version, leaseErr)
 		}
 	}
 	localRegistrations := make([]workflow.ActionRegistration, 0, len(registrations))
 	for _, registration := range registrations {
 		if registration.Class == workflow.ActionLocal {
 			if registration.Local != nil || registration.External != nil {
-				return nil, nil, nil, fmt.Errorf("local workflow adapters must be assembled through registered domain-operation builders")
+				return nil, nil, nil, nil, fmt.Errorf("local workflow adapters must be assembled through registered domain-operation builders")
 			}
 			localRegistrations = append(localRegistrations, registration)
 		} else if registration.Class != workflow.ActionExternal || (registration.External == nil && registration.PinnedDispatcher == nil) || (registration.PinnedDispatcher != nil && registration.External != nil) || registration.Local != nil {
-			return nil, nil, nil, fmt.Errorf("external workflow registration has an invalid adapter")
+			return nil, nil, nil, nil, fmt.Errorf("external workflow registration has an invalid adapter")
 		}
 	}
 	transaction, err := process.NewTenantTransactionOpener(tenant, loaded.DB, deps.admission)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("construct workflow tenant transaction opener: %w", err)
+		return nil, nil, nil, nil, fmt.Errorf("construct workflow tenant transaction opener: %w", err)
 	}
 	var localExecutor workflow.LocalActionExecutor
 	if len(localRegistrations) > 0 {
@@ -315,10 +325,10 @@ func configureTenantWorkflow(ctx context.Context, cfg *WorkflowTenantConfig, loa
 		}
 		localExecutor, err = process.NewWorkflowLocalActionExecutor(deps.domainKernel, loaded.Registry, transaction, executionStore, workflowSchemas, localRegistrations, localBuilders, localLeaseAdmission)
 		if err != nil {
-			return nil, nil, nil, fmt.Errorf("construct workflow local domain executor: %w", err)
+			return nil, nil, nil, nil, fmt.Errorf("construct workflow local domain executor: %w", err)
 		}
 	} else if len(localBuilders) > 0 {
-		return nil, nil, nil, fmt.Errorf("workflow local builder supplied without a registered local action")
+		return nil, nil, nil, nil, fmt.Errorf("workflow local builder supplied without a registered local action")
 	}
 	catalog := workflow.NewCatalog()
 	for _, registration := range registrations {
@@ -326,22 +336,22 @@ func configureTenantWorkflow(ctx context.Context, cfg *WorkflowTenantConfig, loa
 			registration.Local = localExecutor
 		}
 		if err := catalog.Register(registration); err != nil {
-			return nil, nil, nil, fmt.Errorf("register workflow action %s@%d: %w", registration.Key.Name, registration.Key.Version, err)
+			return nil, nil, nil, nil, fmt.Errorf("register workflow action %s@%d: %w", registration.Key.Name, registration.Key.Version, err)
 		}
 	}
 	if err := catalog.Freeze(); err != nil {
-		return nil, nil, nil, fmt.Errorf("freeze tenant workflow action catalog: %w", err)
+		return nil, nil, nil, nil, fmt.Errorf("freeze tenant workflow action catalog: %w", err)
 	}
 	definitionAuthorizer := cfg.Definitions
 	instanceAuthorizer := cfg.Instances
 	if definitionAuthorizer == nil || instanceAuthorizer == nil {
 		authorizationStore, storeErr := workflowsql.NewAuthorizationStore(loaded.DB, deps.dialect, loaded.Registry)
 		if storeErr != nil {
-			return nil, nil, nil, fmt.Errorf("construct tenant workflow authorization store: %w", storeErr)
+			return nil, nil, nil, nil, fmt.Errorf("construct tenant workflow authorization store: %w", storeErr)
 		}
 		defaultAuthorizer, authErr := applicationworkflow.NewAuthorizer(authorizationStore, loaded.Registry)
 		if authErr != nil {
-			return nil, nil, nil, fmt.Errorf("construct tenant workflow policy: %w", authErr)
+			return nil, nil, nil, nil, fmt.Errorf("construct tenant workflow policy: %w", authErr)
 		}
 		if definitionAuthorizer == nil {
 			definitionAuthorizer = defaultAuthorizer
@@ -352,14 +362,14 @@ func configureTenantWorkflow(ctx context.Context, cfg *WorkflowTenantConfig, loa
 	}
 	definitionService, err := workflow.NewService(definitionStore, definitionAuthorizer, catalog, workflowSchemas, cfg.Waits, nil)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("construct workflow definition service: %w", err)
+		return nil, nil, nil, nil, fmt.Errorf("construct workflow definition service: %w", err)
 	}
 	definitionService.SetModuleSnapshotLookup(func(tenant contract.TenantID) (contract.ModuleSnapshot, error) {
 		return configstore.NewModuleStore(loaded.DB, deps.dialect).Load(tenant)
 	})
 	instanceService, err := workflow.NewInstanceService(definitionStore, instanceStore, instanceAuthorizer, catalog, workflowSchemas, cfg.Waits, nil, nil)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("construct workflow instance service: %w", err)
+		return nil, nil, nil, nil, fmt.Errorf("construct workflow instance service: %w", err)
 	}
 	var conditionScope workflow.ConditionScopeProvider
 	if cfg.Conditions != nil {
@@ -367,16 +377,16 @@ func configureTenantWorkflow(ctx context.Context, cfg *WorkflowTenantConfig, loa
 	} else {
 		conditionScope, err = newTenantWorkflowConditionScope(loaded, deps.dialect)
 		if err != nil {
-			return nil, nil, nil, fmt.Errorf("construct tenant workflow condition scope: %w", err)
+			return nil, nil, nil, nil, fmt.Errorf("construct tenant workflow condition scope: %w", err)
 		}
 	}
 	if conditionScope == nil {
-		return nil, nil, nil, fmt.Errorf("tenant workflow authorized condition scope is unavailable")
+		return nil, nil, nil, nil, fmt.Errorf("tenant workflow authorized condition scope is unavailable")
 	}
 	human := workflow.HumanWaitRuntime{Requests: deps.requests, Store: executionStore}
 	claimHandler, err := workflow.NewDefinitionClaimHandler(executionStore, instanceStore, definitionStore, catalog, workflowSchemas, identity, conditionScope, cfg.Evaluator, cfg.CapabilityLeases, human)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("construct tenant workflow claim handler: %w", err)
+		return nil, nil, nil, nil, fmt.Errorf("construct tenant workflow claim handler: %w", err)
 	}
 	concurrency, batch, lease, poll := cfg.Concurrency, cfg.Batch, cfg.Lease, cfg.PollInterval
 	if concurrency == 0 {
@@ -395,9 +405,9 @@ func configureTenantWorkflow(ctx context.Context, cfg *WorkflowTenantConfig, loa
 		logWorkflowExecutionPassFailure(tenant, err)
 	})
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("construct tenant workflow execution worker: %w", err)
+		return nil, nil, nil, nil, fmt.Errorf("construct tenant workflow execution worker: %w", err)
 	}
-	return worker, definitionService, instanceService, nil
+	return worker, definitionService, instanceService, executionStore, nil
 }
 
 // logWorkflowExecutionPassFailure skips background-busy passes, which are normal.

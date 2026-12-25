@@ -346,7 +346,7 @@ func (s *ExecutionStore) resumeEventSignalsTx(ctx context.Context, tx *sql.Tx, t
 }
 
 func (s *ExecutionStore) applySignalPairTx(ctx context.Context, tx *sql.Tx, tenant contract.TenantID, pair signalPair) (bool, error) {
-	if pair.revision < 1 || pair.definitionVersion < 1 || pair.field == "" || pair.expected == "" || pair.onEvent == "" {
+	if pair.revision < 1 || pair.definitionVersion < 1 || pair.field == "" || pair.expected == "" {
 		return false, contract.NewError(contract.CodeInternal, "stored workflow signal subscription is invalid")
 	}
 	var digest string
@@ -386,7 +386,14 @@ func (s *ExecutionStore) applySignalPairTx(ctx context.Context, tx *sql.Tx, tena
 	if err != nil {
 		return false, err
 	}
+	destination := contract.StepID(pair.onEvent)
 	matched := found && value == pair.expected
+	if matched {
+		destination, matched, err = eventWaitDestination(step.Wait, envelope.Data)
+		if err != nil {
+			return false, err
+		}
+	}
 	if matched {
 		var sequence uint64
 		if err := tx.QueryRowContext(ctx, db.Rebind(s.dialect, `SELECT COALESCE(MAX(sequence),0)+1 FROM _undakit_workflow_history WHERE tenant_id=? AND instance_id=?`), string(tenant), pair.instanceID).Scan(&sequence); err != nil {
@@ -396,7 +403,7 @@ func (s *ExecutionStore) applySignalPairTx(ctx context.Context, tx *sql.Tx, tena
 		if s.dialect.DriverName() == "mysql" {
 			stamp = "CURRENT_TIMESTAMP(6)"
 		}
-		result, err := tx.ExecContext(ctx, db.Rebind(s.dialect, `UPDATE _undakit_workflow_instance SET status='ready',current_step=?,revision=revision+1,lease_fence=lease_fence+1,next_wake_at=NULL,lease_owner=NULL,lease_until=NULL,updated_at=`+stamp+` WHERE tenant_id=? AND id=? AND current_step=? AND status='waiting' AND revision=?`), pair.onEvent, string(tenant), pair.instanceID, pair.stepID, pair.revision)
+		result, err := tx.ExecContext(ctx, db.Rebind(s.dialect, `UPDATE _undakit_workflow_instance SET status='ready',current_step=?,revision=revision+1,lease_fence=lease_fence+1,next_wake_at=NULL,lease_owner=NULL,lease_until=NULL,updated_at=`+stamp+` WHERE tenant_id=? AND id=? AND current_step=? AND status='waiting' AND revision=?`), string(destination), string(tenant), pair.instanceID, pair.stepID, pair.revision)
 		if err != nil {
 			return false, fmt.Errorf("resume workflow event wait: %w", err)
 		}
@@ -445,6 +452,21 @@ func (s *ExecutionStore) applySignalPairTx(ctx context.Context, tx *sql.Tx, tena
 		return false, fmt.Errorf("record workflow signal receipt: %w", err)
 	}
 	return matched, nil
+}
+
+func eventWaitDestination(wait *contract.WaitSpec, payload json.RawMessage) (contract.StepID, bool, error) {
+	if wait == nil {
+		return "", false, contract.NewError(contract.CodeInternal, "workflow event wait is missing")
+	}
+	if wait.OutcomeField == "" {
+		return wait.OnEvent, wait.OnEvent != "", nil
+	}
+	outcome, found, err := eventCorrelationValue(payload, wait.OutcomeField)
+	if err != nil || !found {
+		return "", false, err
+	}
+	destination, ok := wait.OutcomeRoutes[outcome]
+	return destination, ok && destination != "", nil
 }
 
 func eventCorrelationValue(payload json.RawMessage, field string) (string, bool, error) {

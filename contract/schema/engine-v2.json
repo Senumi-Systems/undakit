@@ -6211,6 +6211,15 @@
         "on_timeout": {
           "type": "string"
         },
+        "outcome_field": {
+          "type": "string"
+        },
+        "outcome_routes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
         "timeout_seconds": {
           "maximum": 2678400,
           "minimum": 1,
@@ -12522,6 +12531,15 @@
         },
         "on_timeout": {
           "type": "string"
+        },
+        "outcome_field": {
+          "type": "string"
+        },
+        "outcome_routes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
         },
         "timeout_seconds": {
           "maximum": 2678400,

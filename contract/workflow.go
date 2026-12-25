@@ -106,6 +106,10 @@ type HumanSpec struct {
 type WaitSpec struct {
 	EventType        string `json:"event_type,omitempty"`
 	CorrelationField string `json:"correlation_field,omitempty"`
+	// OutcomeField optionally selects the event destination from a second
+	// registered string field in the matching event payload.
+	OutcomeField  string            `json:"outcome_field,omitempty"`
+	OutcomeRoutes map[string]StepID `json:"outcome_routes,omitempty"`
 	//contract:min=1
 	//contract:max=2678400
 	TimeoutSeconds uint32 `json:"timeout_seconds"`

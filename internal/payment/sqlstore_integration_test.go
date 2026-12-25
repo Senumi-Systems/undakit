@@ -7,6 +7,7 @@ import (
 	"database/sql"
 	"errors"
 	"os"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -65,6 +66,16 @@ func TestSQLStore(t *testing.T) {
 			}
 			if !b.Amount.Equal(a.Amount) {
 				t.Fatalf("amount %s", b.Amount)
+			}
+			if err := st.BindPublicStatusCapability(ctx, "s1", strings.Repeat("a", 64), in.IdempotencyKey); err != nil {
+				t.Fatalf("bind public status capability: %v", err)
+			}
+			capabilityKey, err := st.PublicIdempotencyKeyByStatusCapability(ctx, "s1", strings.Repeat("a", 64))
+			if err != nil || capabilityKey != in.IdempotencyKey {
+				t.Fatalf("public status capability: key=%q err=%v", capabilityKey, err)
+			}
+			if _, err := st.PublicIdempotencyKeyByStatusCapability(ctx, "s2", strings.Repeat("a", 64)); err != ErrNotFound {
+				t.Fatalf("public status capability crossed tenants: %v", err)
 			}
 			var ce *contract.Error
 			in.Amount = decimal.NewFromInt(1)

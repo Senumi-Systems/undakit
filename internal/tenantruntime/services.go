@@ -75,6 +75,7 @@ type Services struct {
 	ApprovalApplier           ApprovalApplier
 	WorkflowDefinitions       *workflow.Service
 	WorkflowInstances         *workflow.InstanceService
+	WorkflowSignals           workflow.SignalStore
 	WorkflowStatusPolicies    workflow.StatusPolicyRepository
 	WorkflowOpenWorkInspector interface {
 		InspectOpenWork(context.Context, contract.TenantID, contract.ModuleID, uint16) ([]contract.ModuleBlocker, error)

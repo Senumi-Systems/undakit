@@ -805,6 +805,12 @@ func RegisterPublicRoutesOnGroupWithRuntimeServices(apiGroup *gin.RouterGroup, r
 	publicFormSubmitLimiter := netlimit.NewRateLimiter(0.2, 5)
 	apiGroup.POST("/v", publicFormSubmitLimiter.Middleware(), handler.HandlePublicCreate)
 	apiGroup.POST("/public/resource/:doctype", publicFormSubmitLimiter.Middleware(), handler.HandlePublicCreateRecord)
+	// Public checkout status is polled while an STK request is on the phone.
+	// Permit one poll per second (with a small startup burst) so normal status
+	// refreshes do not trip the abuse limiter.
+	publicCheckoutLimiter := netlimit.NewRateLimiter(1, 5)
+	apiGroup.POST("/v/checkout", publicCheckoutLimiter.Middleware(), handler.HandlePublicCheckoutStart)
+	apiGroup.POST("/v/checkout/status", publicCheckoutLimiter.Middleware(), handler.HandlePublicCheckoutStatus)
 	apiGroup.POST("/v/forms/analytics", handler.HandlePublicFormAnalytics)
 	apiGroup.GET("/system/branding", handler.HandleSystemBranding)
 	apiGroup.GET("/public/files/*path", handler.HandlePublicFileServe)

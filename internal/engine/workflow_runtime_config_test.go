@@ -28,8 +28,18 @@ func TestSelfHostedWorkflowConfigIsDomainNeutral(t *testing.T) {
 	if cfg.Schemas.Registered(contract.SchemaRef{ID: "unregistered", Version: 1}) {
 		t.Fatal("self-hosted workflow accepted an unregistered payload schema")
 	}
-	if cfg.Waits.RegisteredCorrelationField("invoice.paid", "invoice_id") {
-		t.Fatal("self-hosted workflow accepted an unregistered event correlation field")
+	for _, field := range []string{"intent_id", "source_doctype", "source_id", "state"} {
+		if !cfg.Waits.RegisteredCorrelationField("undakit.payment.outcome", field) {
+			t.Errorf("self-hosted workflow rejected payment outcome correlation field %q", field)
+		}
+	}
+	for _, tc := range []struct{ event, field string }{
+		{"undakit.payment.outcome", "contact"},
+		{"invoice.paid", "invoice_id"},
+	} {
+		if cfg.Waits.RegisteredCorrelationField(tc.event, tc.field) {
+			t.Errorf("self-hosted workflow accepted unrelated correlation field %s.%s", tc.event, tc.field)
+		}
 	}
 }
 
@@ -61,7 +71,7 @@ func TestConfigureTenantWorkflowRequiresItsDependencies(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			worker, definitions, instances, err := configureTenantWorkflow(context.Background(), nil, tt.loaded, tt.deps(complete))
+			worker, definitions, instances, _, err := configureTenantWorkflow(context.Background(), nil, tt.loaded, tt.deps(complete))
 			if err == nil || worker != nil || definitions != nil || instances != nil {
 				t.Fatalf("configureTenantWorkflow = (%v, %v, %v, %v), want an error and no services", worker, definitions, instances, err)
 			}

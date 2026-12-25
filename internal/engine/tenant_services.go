@@ -517,12 +517,13 @@ func installTenantServices(config TenantServiceConfig, info site.DBSiteInfo, loa
 		}
 		workflowRuntimeConfig = &workflowConfigCopy
 	}
-	workflowWorker, definitionService, instanceService, err := configureTenantWorkflow(config.ProcessContext, workflowRuntimeConfig, loaded, tenantWorkflowDeps{dialect: dialect, requests: requestService, admission: workAdmission, domainKernel: domainKernel, workflows: services.Wakes.Workflow, humanWaits: services.Wakes.HumanWait})
+	workflowWorker, definitionService, instanceService, workflowSignals, err := configureTenantWorkflow(config.ProcessContext, workflowRuntimeConfig, loaded, tenantWorkflowDeps{dialect: dialect, requests: requestService, admission: workAdmission, domainKernel: domainKernel, workflows: services.Wakes.Workflow, humanWaits: services.Wakes.HumanWait})
 	if err != nil {
 		return fmt.Errorf("compose durable workflow runtime for tenant %s: %w", loaded.Name, err)
 	}
 	services.WorkflowDefinitions = definitionService
 	services.WorkflowInstances = instanceService
+	services.WorkflowSignals = workflowSignals
 	services.WorkflowStatusPolicies = domainKernel.WorkflowStatusPolicies
 	services.WorkflowApprovalPoliciesByTable = make(map[string][]string)
 	for policyID, approval := range config.WorkflowApprovals {

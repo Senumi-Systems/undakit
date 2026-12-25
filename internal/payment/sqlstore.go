@@ -214,6 +214,57 @@ func (s *SQLStore) GetByProviderRequest(ctx context.Context, site, provider, req
 	return s.one(ctx, "site = ? AND provider = ? AND provider_request_id = ?", site, provider, reqID)
 }
 
+// BindPublicStatusCapability stores only a hash of an unguessable, public
+// status capability. It points to the stable payment idempotency key so the
+// capability can be persisted before the provider side effect starts. The
+// caller must supply a SHA-256 hex digest.
+func (s *SQLStore) BindPublicStatusCapability(ctx context.Context, site, tokenHash, idempotencyKey string) error {
+	if len(tokenHash) != 64 || site == "" || idempotencyKey == "" {
+		return errors.New("payment: invalid public status capability binding")
+	}
+	if err := s.ensurePublicCapabilities(ctx); err != nil {
+		return err
+	}
+	now := time.Now().UTC()
+	if _, err := s.DB.ExecContext(ctx, s.q(`DELETE FROM _undakit_payment_public_capability WHERE site = ? AND expires_at <= ?`), site, now); err != nil {
+		return fmt.Errorf("payment: expire public status capabilities: %w", err)
+	}
+	_, err := s.DB.ExecContext(ctx, s.q(`INSERT INTO _undakit_payment_public_capability (site, token_hash, idempotency_key, created_at, expires_at) VALUES (?, ?, ?, ?, ?)`), site, tokenHash, idempotencyKey, now, now.Add(7*24*time.Hour))
+	if err != nil {
+		// A token collision/replay must never be rebound to a different intent.
+		var existing string
+		lookupErr := s.DB.QueryRowContext(ctx, s.q(`SELECT idempotency_key FROM _undakit_payment_public_capability WHERE site = ? AND token_hash = ?`), site, tokenHash).Scan(&existing)
+		if lookupErr == nil && existing == idempotencyKey {
+			return nil
+		}
+		return fmt.Errorf("payment: bind public status capability: %w", err)
+	}
+	return nil
+}
+
+// PublicIdempotencyKeyByStatusCapability resolves a capability within one tenant.
+func (s *SQLStore) PublicIdempotencyKeyByStatusCapability(ctx context.Context, site, tokenHash string) (string, error) {
+	if len(tokenHash) != 64 || site == "" {
+		return "", ErrNotFound
+	}
+	if err := s.ensurePublicCapabilities(ctx); err != nil {
+		return "", err
+	}
+	var id string
+	err := s.DB.QueryRowContext(ctx, s.q(`SELECT idempotency_key FROM _undakit_payment_public_capability WHERE site = ? AND token_hash = ? AND expires_at > ?`), site, tokenHash, time.Now().UTC()).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", ErrNotFound
+	}
+	return id, err
+}
+
+func (s *SQLStore) ensurePublicCapabilities(ctx context.Context) error {
+	_, err := s.DB.ExecContext(ctx, s.q(`CREATE TABLE IF NOT EXISTS _undakit_payment_public_capability (
+		site VARCHAR(140) NOT NULL, token_hash CHAR(64) NOT NULL, idempotency_key VARCHAR(255) NOT NULL,
+		created_at TIMESTAMP NOT NULL, expires_at TIMESTAMP NOT NULL, PRIMARY KEY (site, token_hash))`))
+	return err
+}
+
 // Transition moves a still-pending intent to o.State; it reports false when the
 // row was already terminal (or missing), so concurrent confirms apply once.
 func (s *SQLStore) Transition(ctx context.Context, site, id string, o Outcome) (bool, error) {

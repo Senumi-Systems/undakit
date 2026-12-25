@@ -422,17 +422,38 @@ func ValidateDefinition(def contract.WorkflowDefinition, catalog ActionResolver,
 			}
 			addEdge("wait.on_timeout", wait.OnTimeout, true)
 			if wait.EventType == "" {
-				if wait.OnEvent != "" || wait.CorrelationField != "" {
+				if wait.OnEvent != "" || wait.CorrelationField != "" || wait.OutcomeField != "" || len(wait.OutcomeRoutes) > 0 {
 					add(path+".wait", "event_registration", "event routing requires a registered event type")
 				}
 			} else {
-				if wait.OnEvent == "" {
+				if wait.OnEvent == "" && len(wait.OutcomeRoutes) == 0 {
 					add(path+".wait.on_event", "destination_required", "event destination is required")
-				} else {
+				} else if wait.OnEvent != "" {
 					addEdge("wait.on_event", wait.OnEvent, true)
 				}
 				if wait.CorrelationField == "" || waits == nil || !waits.RegisteredCorrelationField(wait.EventType, wait.CorrelationField) {
 					add(path+".wait.correlation_field", "unregistered_correlation", "event correlation field must be registered")
+				}
+				if wait.OutcomeField != "" {
+					if waits == nil || !waits.RegisteredCorrelationField(wait.EventType, wait.OutcomeField) {
+						add(path+".wait.outcome_field", "unregistered_outcome", "event outcome field must be registered")
+					}
+					if len(wait.OutcomeRoutes) == 0 {
+						add(path+".wait.outcome_routes", "routes_required", "event outcome routing requires at least one route")
+					}
+				} else if len(wait.OutcomeRoutes) > 0 {
+					add(path+".wait.outcome_field", "field_required", "event outcome routes require an outcome field")
+				}
+				keys := make([]string, 0, len(wait.OutcomeRoutes))
+				for outcome := range wait.OutcomeRoutes {
+					keys = append(keys, outcome)
+				}
+				sort.Strings(keys)
+				for _, outcome := range keys {
+					if strings.TrimSpace(outcome) == "" || len(outcome) > 160 || strings.TrimSpace(outcome) != outcome {
+						add(path+".wait.outcome_routes."+outcome, "invalid_outcome", "event outcome route key is invalid")
+					}
+					addEdge("wait.outcome_routes."+outcome, wait.OutcomeRoutes[outcome], true)
 				}
 			}
 		case contract.StepEnd:

@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/shopspring/decimal"
@@ -28,6 +29,7 @@ import (
 	"github.com/senumi-systems/undakit-engine/internal/payment/remote"
 	"github.com/senumi-systems/undakit-engine/internal/policy"
 	"github.com/senumi-systems/undakit-engine/internal/secret"
+	"github.com/senumi-systems/undakit-engine/internal/workflow"
 )
 
 // PaymentServiceFactory builds the payment service for one site database. The
@@ -573,7 +575,7 @@ func (h *Handler) HandlePaymentCallback(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid callback"})
 		return
 	}
-	_, res, err := svc.Confirm(c.Request.Context(), site, conf)
+	it, res, err := svc.Confirm(c.Request.Context(), site, conf)
 	if errors.Is(err, payment.ErrNotFound) {
 		c.JSON(http.StatusNotFound, gin.H{"error": "payment not found"})
 		return
@@ -584,6 +586,9 @@ func (h *Handler) HandlePaymentCallback(c *gin.Context) {
 	}
 	if res == payment.ConfirmConflict {
 		slog.Warn("payment callback conflicts with settled intent", "site", site, "provider", conf.Provider)
+	} else if err := h.acceptPaymentWorkflowOutcome(c, it); err != nil {
+		internalError(c, "payment workflow signal failed", err)
+		return
 	}
 	c.JSON(http.StatusOK, gin.H{"ResultCode": 0, "ResultDesc": "Accepted"})
 }
@@ -651,7 +656,7 @@ func (h *Handler) HandlePaymentServiceCallback(c *gin.Context) {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "site database unavailable"})
 		return
 	}
-	_, result, err := svc.Confirm(c.Request.Context(), site, payment.Confirmation{
+	it, result, err := svc.Confirm(c.Request.Context(), site, payment.Confirmation{
 		IntentID: event.IntentID, Provider: event.Provider, ProviderRequestID: event.ProviderRequestID,
 		State: state, Success: state == payment.StateConfirmed,
 		ProviderReference: event.ProviderReference, FailureReason: event.FailureReason,
@@ -666,8 +671,57 @@ func (h *Handler) HandlePaymentServiceCallback(c *gin.Context) {
 	}
 	if result == payment.ConfirmConflict {
 		slog.Warn("payment service callback conflicts with settled intent", "site", site, "provider", event.Provider, "event_id", event.EventID)
+	} else if err := h.acceptPaymentWorkflowOutcome(c, it); err != nil {
+		internalError(c, "payment workflow signal failed", err)
+		return
 	}
 	c.JSON(http.StatusOK, gin.H{"result": result})
+}
+
+// acceptPaymentWorkflowOutcome records a generic, tenant-scoped event for
+// durable workflow waits. Repeated callbacks use the same event identity, so
+// a provider retry can recover if payment confirmation committed but signal
+// acceptance did not.
+func (h *Handler) acceptPaymentWorkflowOutcome(c *gin.Context, intent payment.Intent) error {
+	switch intent.State {
+	case payment.StateConfirmed, payment.StateFailed, payment.StateCancelled, payment.StateExpired:
+	default:
+		return nil
+	}
+	if c == nil {
+		return errors.New("payment workflow signal requires request context")
+	}
+	services := h.runtimeService(c, c.GetString("site_name"))
+	if services.WorkflowSignals == nil {
+		return nil
+	}
+	tenant, err := contract.ParseTenantID(c.GetString("site_id"))
+	if err != nil {
+		return errors.New("payment workflow signal tenant is unavailable")
+	}
+	data, err := json.Marshal(struct {
+		IntentID          string        `json:"intent_id"`
+		SourceDoctype     string        `json:"source_doctype,omitempty"`
+		SourceID          string        `json:"source_id,omitempty"`
+		State             payment.State `json:"state"`
+		ProviderReference string        `json:"provider_reference,omitempty"`
+	}{intent.ID, intent.SourceDoctype, intent.SourceID, intent.State, intent.ProviderReference})
+	if err != nil {
+		return err
+	}
+	identity := sha256.Sum256([]byte(string(tenant) + "\x00" + intent.ID + "\x00" + string(intent.State)))
+	event := contract.EventEnvelope{
+		ID: "payment-outcome-" + hex.EncodeToString(identity[:]), Type: "undakit.payment.outcome", Version: 1,
+		Source: "undakit.payment", Site: c.GetString("site_name"),
+		BusinessScope: contract.BusinessScope{TenantID: tenant, Kind: contract.ScopeKindTenant},
+		AggregateType: "payment_intent", AggregateID: intent.ID, OccurredAt: intent.UpdatedAt,
+		CorrelationID: intent.ID, Data: data,
+	}
+	if event.OccurredAt.IsZero() {
+		event.OccurredAt = time.Now().UTC()
+	}
+	_, err = services.WorkflowSignals.AcceptSignal(c.Request.Context(), workflow.Signal{Tenant: tenant, Event: event})
+	return err
 }
 
 func requestBaseURL(r *http.Request) string {

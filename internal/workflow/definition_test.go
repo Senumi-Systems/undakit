@@ -31,7 +31,7 @@ func (testSchemas) Validate(ref contract.SchemaRef, data json.RawMessage) error 
 type testWaits struct{}
 
 func (testWaits) RegisteredCorrelationField(event, field string) bool {
-	return event == "invoice.updated" && field == "invoice_id"
+	return event == "invoice.updated" && field == "invoice_id" || event == "undakit.payment.outcome" && (field == "source_id" || field == "state")
 }
 
 func frozenTestCatalog(t *testing.T) *Catalog {
@@ -57,6 +57,18 @@ func TestValidateDefinitionAcceptsRegisteredActionAndBoundedGraph(t *testing.T) 
 	result := ValidateDefinition(validTestDefinition(), frozenTestCatalog(t), testSchemas{}, testWaits{})
 	if !result.Valid || len(result.Issues) != 0 {
 		t.Fatalf("unexpected validation result: %+v", result)
+	}
+}
+
+func TestValidateDefinitionAcceptsPaymentOutcomeRoutes(t *testing.T) {
+	definition := contract.WorkflowDefinition{ID: "payment-flow", Version: 1, Entry: "wait", Steps: []contract.StepDefinition{
+		{ID: "wait", Kind: contract.StepWait, Wait: &contract.WaitSpec{EventType: "undakit.payment.outcome", CorrelationField: "source_id", OutcomeField: "state", OutcomeRoutes: map[string]contract.StepID{"confirmed": "paid", "failed": "not-paid"}, TimeoutSeconds: 300, OnTimeout: "not-paid"}},
+		{ID: "paid", Kind: contract.StepEnd, End: &contract.EndSpec{Outcome: "paid"}},
+		{ID: "not-paid", Kind: contract.StepEnd, End: &contract.EndSpec{Outcome: "not-paid"}},
+	}}
+	result := ValidateDefinition(definition, frozenTestCatalog(t), testSchemas{}, testWaits{})
+	if !result.Valid || len(result.Issues) != 0 {
+		t.Fatalf("payment outcome routing did not validate: %+v", result)
 	}
 }
 

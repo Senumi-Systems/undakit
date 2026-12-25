@@ -443,7 +443,7 @@ func assembleServiceRequestWorkflow(t *testing.T, loaded *knet.LoadedSite, diale
 		{Resource: servicerequest.WorkflowApprovalSubmitGrant, Operation: "submit"},
 		{Resource: servicerequest.WorkflowAssignmentSubmitGrant, Operation: "submit"},
 	}
-	worker, definitions, instances, err := configureTenantWorkflow(t.Context(), cfg, loaded, tenantWorkflowDeps{dialect: dialect, requests: requestService, admission: admission, domainKernel: domainKernel})
+	worker, definitions, instances, _, err := configureTenantWorkflow(t.Context(), cfg, loaded, tenantWorkflowDeps{dialect: dialect, requests: requestService, admission: admission, domainKernel: domainKernel})
 	if err != nil {
 		t.Fatal("configure tenant Service Request workflow:", err)
 	}

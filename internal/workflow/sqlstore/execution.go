@@ -524,11 +524,15 @@ func (s *ExecutionStore) CommitStepInTx(ctx context.Context, tx *sql.Tx, change 
 	}
 	if change.EventWait != nil {
 		wait := change.EventWait
-		if change.Status != contract.InstanceWaiting || change.NextWakeAt == nil || wait.EventType == "" || len(wait.EventType) > 160 || wait.CorrelationField == "" || len(wait.CorrelationField) > 160 || wait.CorrelationValue == "" || len(wait.CorrelationValue) > 512 || wait.OnEvent == "" {
+		if change.Status != contract.InstanceWaiting || change.NextWakeAt == nil || wait.EventType == "" || len(wait.EventType) > 160 || wait.CorrelationField == "" || len(wait.CorrelationField) > 160 || wait.CorrelationValue == "" || len(wait.CorrelationValue) > 512 {
 			return contract.NewError(contract.CodeValidationFailed, "workflow event wait subscription is invalid")
 		}
-		if _, err := contract.ParseStepID(string(wait.OnEvent)); err != nil {
-			return fmt.Errorf("workflow event wait destination: %w", err)
+		// Outcome-routed waits choose their destination from the trusted event
+		// payload and therefore intentionally have no static OnEvent step.
+		if wait.OnEvent != "" {
+			if _, err := contract.ParseStepID(string(wait.OnEvent)); err != nil {
+				return fmt.Errorf("workflow event wait destination: %w", err)
+			}
 		}
 	}
 	if len(change.Failure) > 8192 {

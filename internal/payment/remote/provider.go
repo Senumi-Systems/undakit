@@ -107,7 +107,7 @@ func (p *Provider) Request(ctx context.Context, in payment.Intent) (payment.Outc
 		PaymentMethod: method{ID: in.PaymentMethodID, Label: in.PaymentMethodID, Provider: p.ProviderName,
 			DestinationType: in.DestinationType, DestinationNumber: in.DestinationNumber, AccountReference: accountReference,
 			AccountReferencePolicy: "intent_reference", Currency: in.Currency},
-		Amount: in.Amount.String(), Currency: in.Currency, Contact: in.Contact,
+		Amount: in.Amount.String(), Currency: in.Currency, Contact: normalizeKenyanContact(in.Contact),
 		Purpose: in.Purpose, PaymentLinkID: in.PaymentLinkID,
 	})
 	if err != nil {
@@ -122,7 +122,7 @@ func (p *Provider) Request(ctx context.Context, in payment.Intent) (payment.Outc
 		return payment.Outcome{}, err
 	}
 	req.Header.Set("Authorization", "Bearer "+token)
-	req.Header.Set("X-Undakit-Tenant-ID", p.TenantID)
+	req.Header.Set("X-Kora-Tenant-ID", p.TenantID)
 	req.Header.Set("Idempotency-Key", in.ID)
 	req.Header.Set("Content-Type", "application/json")
 	res, err := p.client().Do(req)
@@ -149,7 +149,7 @@ func (p *Provider) Reconcile(ctx context.Context, in payment.Intent) (payment.Ou
 		return payment.Outcome{}, err
 	}
 	req.Header.Set("Authorization", "Bearer "+token)
-	req.Header.Set("X-Undakit-Tenant-ID", p.TenantID)
+	req.Header.Set("X-Kora-Tenant-ID", p.TenantID)
 	res, err := p.client().Do(req)
 	if err != nil {
 		return payment.Outcome{State: payment.StateUnknown, FailureReason: "payment service status is temporarily unavailable"}, nil
@@ -198,7 +198,7 @@ func (p *Provider) CreateLink(ctx context.Context, in payment.Intent) (payment.L
 		return payment.LinkOutcome{}, err
 	}
 	req.Header.Set("Authorization", "Bearer "+token)
-	req.Header.Set("X-Undakit-Tenant-ID", p.TenantID)
+	req.Header.Set("X-Kora-Tenant-ID", p.TenantID)
 	req.Header.Set("Idempotency-Key", linkID)
 	req.Header.Set("Content-Type", "application/json")
 	res, err := p.client().Do(req)
@@ -256,6 +256,19 @@ func (p *Provider) decode(res *http.Response) (payment.Outcome, error) {
 		return payment.Outcome{State: payment.StateUnknown, FailureReason: "payment service outcome is unknown"}, nil
 	}
 	if res.StatusCode < 200 || res.StatusCode >= 300 {
+		var rejected struct {
+			Error string `json:"error"`
+		}
+		message := ""
+		if json.Unmarshal(raw, &rejected) == nil {
+			message = strings.TrimSpace(rejected.Error)
+		}
+		if len(message) > 240 {
+			message = message[:240]
+		}
+		if message != "" {
+			return payment.Outcome{}, contract.NewError(contract.CodeValidationFailed, fmt.Sprintf("payment service rejected request: %s", message))
+		}
 		return payment.Outcome{}, contract.NewError(contract.CodeValidationFailed, fmt.Sprintf("payment service rejected request (HTTP %d)", res.StatusCode))
 	}
 	var envelope struct {
@@ -287,6 +300,36 @@ func (p *Provider) decode(res *http.Response) (payment.Outcome, error) {
 		return payment.Outcome{State: payment.StateUnknown, FailureReason: "payment service returned an unrecognized state"}, nil
 	}
 	return payment.Outcome{State: state, ProviderRequestID: r.ProviderRequestID, ProviderReference: r.ProviderReference, FailureReason: r.FailureReason}, nil
+}
+
+// normalizeKenyanContact accepts common Kenyan mobile formats at the Engine
+// boundary and sends the international format required by the integration
+// service. Invalid or non-Kenyan input is left intact for the service to reject.
+func normalizeKenyanContact(raw string) string {
+	trimmed := strings.TrimSpace(raw)
+	var digits strings.Builder
+	digits.Grow(len(trimmed))
+	for _, r := range trimmed {
+		if r >= '0' && r <= '9' {
+			digits.WriteRune(r)
+			continue
+		}
+		if r == '+' || r == ' ' || r == '-' || r == '(' || r == ')' || r == '.' {
+			continue
+		}
+		return raw
+	}
+	value := digits.String()
+	if len(value) == 10 && value[0] == '0' && (value[1] == '7' || value[1] == '1') {
+		return "254" + value[1:]
+	}
+	if len(value) == 9 && (value[0] == '7' || value[0] == '1') {
+		return "254" + value
+	}
+	if len(value) == 14 && strings.HasPrefix(value, "00254") {
+		value = value[2:]
+	}
+	return value
 }
 
 func (p *Provider) validate() error {

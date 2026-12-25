@@ -83,7 +83,7 @@ func TestSelfHostedWorkflowConfigAssemblesTenantRuntimeOnMySQL(t *testing.T) {
 	if err != nil {
 		t.Fatal("create workflow active-work admission:", err)
 	}
-	worker, definitions, instances, err := configureTenantWorkflow(t.Context(), SelfHostedWorkflowConfig(), loaded, tenantWorkflowDeps{
+	worker, definitions, instances, _, err := configureTenantWorkflow(t.Context(), SelfHostedWorkflowConfig(), loaded, tenantWorkflowDeps{
 		dialect: dialect, requests: requestService, admission: admission, domainKernel: kernel.New(dialect, outbox.NewSQLWriter(dialect)),
 	})
 	if err != nil {
